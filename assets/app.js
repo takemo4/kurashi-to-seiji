@@ -63,14 +63,14 @@ const CATEGORIES = [
       { id: 'climate', name: '気候と暑さ', kind: 'prepared' },
       { id: 'electricity', name: '電気を作る方法', kind: 'prepared' },
       { id: 'pollution', name: '自然と公害', kind: 'prepared' }] },
-  { name: '選挙と参加', sub: '投票・自分の選挙区・議員の人数・政治のお金', view: 'politicians',
+  { name: '選挙と参加', sub: '投票・政治への関わり方・自分の選挙区・議員の人数・政治のお金', view: 'politicians',
     themes: [
       { id: 'voting', name: '投票', kind: 'guide-page' },
       { id: 'my-district', name: '自分の選挙区の議員', kind: 'list' },
-      { id: 'petition', name: '意見を伝える（請願の仕組みを含む）', kind: 'guide', guideId: 'petition' },
+      { id: 'participate', name: '政治への関わり方（立候補・請願・パブリックコメント・直接請求など）', kind: 'participate' },
       { id: 'ledger-all', name: '国会で今起きていること（議論の一覧）', kind: 'all-ledger' },
       { id: 'seats', name: '議員の人数と選挙区', kind: 'detail', topicId: 'topic-seats' },
-      { id: 'political-money', name: '政治のお金とルール（裁判と公式記録で確かめる）', kind: 'records' }] },
+      { id: 'political-money', name: '政治のお金に不正はあるのか（裁判と公式記録で確かめる）', kind: 'records' }] },
   { name: '外交と戦争・平和', sub: '外国との関係・条約・国際協力・防衛費・自衛隊',
     themes: [
       { id: 'peace', name: '戦争と平和（何が決められているか）', kind: 'detail', topicId: 'topic-peace' },
@@ -82,7 +82,7 @@ const CATEGORIES = [
       { id: 'constitution', name: '憲法はどう変えられるのか', kind: 'ledger' },
       { id: 'diet-cabinet-court', name: '国会・内閣・裁判所', kind: 'prepared' },
       { id: 'court-rights', name: '裁判と権利', kind: 'prepared' },
-      { id: 'records', name: '裁判と公式記録で確かめる', kind: 'records' },
+      { id: 'records', name: '確定したこと、していないこと（裁判と公式記録）', kind: 'records' },
       { id: 'foreign-residents', name: '日本で暮らす外国人のルール', kind: 'ledger' },
       { id: 'imperial', name: '天皇と皇室', kind: 'ledger' },
       { id: 'municipality', name: '住む自治体の仕組み', kind: 'prepared' }] },
@@ -286,13 +286,13 @@ let PEOPLE = [
   { name: '議員D', prefectureCode: 1, region: '北海道', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
 ];
 
-const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'topic', 'categories', 'category', 'politicians', 'voting', 'records'];
+const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'topic', 'categories', 'category', 'politicians', 'voting', 'records', 'participate'];
 const TITLES = {
   home: 'くらしと政治 — 試作', tax: '税金と社会保険料 | くらしと政治',
   housing: '家賃と土地の値段 | くらしと政治', health: '医療費の負担割合 | くらしと政治',
   ledger: '国会の議論の一覧（台帳・試作） | くらしと政治', voting: '投票の仕組み | くらしと政治', topic: 'トピック | くらしと政治',
   categories: '生活テーマ12分類 | くらしと政治', category: '生活テーマ | くらしと政治',
-  politicians: '政治家一覧 | くらしと政治', records: '裁判と公式記録で確かめる | くらしと政治',
+  politicians: '政治家一覧 | くらしと政治', records: '裁判と公式記録で確かめる | くらしと政治', participate: '政治への関わり方 | くらしと政治',
 };
 
 const $ = (id) => document.getElementById(id);
@@ -475,6 +475,18 @@ document.addEventListener('click', (e) => {
     }
     return;
   }
+  const jump = e.target.closest('[data-jump]');
+  if (jump) {
+    const target = document.getElementById(jump.dataset.jump);
+    if (target) target.scrollIntoView({ block: 'start' });
+    return;
+  }
+  const openMethod = e.target.closest('[data-open-method]');
+  if (openMethod) {
+    const method = document.getElementById(openMethod.dataset.openMethod);
+    if (method) { method.open = true; method.scrollIntoView({ block: 'start' }); }
+    return;
+  }
   const openGuide = e.target.closest('[data-open-guide]');
   if (openGuide) {
     go('category', { param: '10' });
@@ -597,11 +609,6 @@ const GUIDES = {
     title: '保育園と学校の仕組み（決まっていること）',
     body: '<p class="note">出典はまだ付けられていません。理由は、公式資料でまだ確認できていないからです。</p><p>保育園の申込み・保育料・入れるかどうかの決め方は、住んでいる市区町村ごとに違います。国の制度では、市区町村から「保育が必要」と認められる認定を受けて、住民票のある市区町村に申し込み、市区町村が希望と保育の必要性の程度を踏まえて利用調整をします。保育料は、認定の区分と保護者の所得に応じて、国が定める上限の範囲内で市区町村が定めます。申込みの時期も市区町村で異なります。時期と保育料は、住んでいる市区町村の案内で確認してください。</p>',
   },
-  petition: {
-    title: '意見を伝える仕組み（請願）',
-    body: '<p>国会への請願は、紹介議員を通じて衆議院または参議院へ請願書を提出する仕組みです。請願する人の国籍や年齢に制限はありません。受理されると委員会で審査され、採択されて内閣へ送るのが適当と認められたものは内閣に送られ、処理の経過が報告されます。紹介議員が必要であること、採択されることと実現することは同じではないことに注意してください。</p>' +
-      '<p class="note">出典・調べ方：<a href="https://ndlsearch.ndl.go.jp/rnavi/politics/post_1115" target="_blank" rel="noopener">国立国会図書館 リサーチ・ナビ「日本-請願の調べ方」→</a></p>',
-  },
   scholarship: {
     title: '大学と奨学金の仕組み',
     body: '<p>高等教育の修学支援新制度は、授業料等の減免と給付型奨学金を組み合わせた制度です。高校生は、進学する前年の春頃から、在籍する学校を通じて日本学生支援機構へ予約採用を申し込みます。学力と家計の基準があり、時期と方法は学校で異なります。金額や年収の目安は区分と世帯の構成で変わるため、ここでは固定して書きません。学校の窓口で確認してください。</p>' +
@@ -644,6 +651,9 @@ function renderCategory(index) {
     } else if (theme.kind === 'records') {
       row = '<button type="button" class="theme-row" data-go="records">' +
         nameSpan + '<span class="theme-action">記録を見る →</span></button>';
+    } else if (theme.kind === 'participate') {
+      row = '<button type="button" class="theme-row" data-go="participate">' +
+        nameSpan + '<span class="theme-action">経路を見る →</span></button>';
     } else if (theme.kind === 'guide-page') {
       row = '<button type="button" class="theme-row" data-go="voting">' +
         nameSpan + '<span class="theme-action">仕組みを見る →</span></button>';
@@ -1214,7 +1224,8 @@ function renderTopic(id) {
     '<section class="topic-section" id="topic-sec-next"><h3 tabindex="-1">次に何が起きるか</h3><p>' + esc(t.next) + '</p></section>' +
 
     '<section class="topic-section" id="topic-sec-join"><h3 tabindex="-1">参加の入口</h3>' +
-    '<p>意見募集や自分の選挙区の議員への連絡先は、まだ置けていません。理由は、国会の公式情報とまだつながっていないからです。請願の仕組みは分類ページで読めます。送るかどうかは、あなたが決めることです。</p>' +
+    '<p>意見募集や自分の選挙区の議員への連絡先は、まだ置けていません。理由は、国会の公式情報とまだつながっていないからです。意見を伝える経路（請願・パブリックコメントなど）は「政治への関わり方」で読めます。送るかどうかは、あなたが決めることです。</p>' +
+    '<button type="button" class="detail-link" data-go="participate">政治への関わり方を見る →</button>' +
     '<button type="button" class="detail-link" data-go="politicians">政治家一覧を見る →</button></section>' +
 
     '<section class="topic-section" id="topic-sec-sources"><h3 tabindex="-1">出典</h3>' +
