@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261220-19">
+<link rel="stylesheet" href="assets/styles.css?v=20261220-20">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -31,6 +31,7 @@
   <div class="hero">
     <div>
       <p class="section-label">試作・数字はサンプル</p>
+      <p class="note sample-reason">国会や省庁の公式情報とまだつながっていない部分があるため、つながっていない数字と人物は形を示すサンプルです。理由は各ページに書きます。</p>
       <h1>政治は、あなたの<br class="br-small"><span class="hl">生活</span>の<br class="br-mid">どこに<br class="br-small"><span class="hl-coral">触れている？</span></h1>
     </div>
     <figure class="hero-art">
@@ -57,22 +58,42 @@
       <label for="homeIncome"><b>年収</b>　<span id="homeIncomeLabel">420万円</span></label>
       <input id="homeIncome" type="range" min="150" max="1200" step="10" value="420">
       <div class="range-ends" aria-hidden="true"><span>150万円</span><span>1,200万円</span></div>
+      <p class="permission-note">自分の年収でなくても大丈夫です。家族のうち1人分の年収で動かしてみてください。父母の合計ではありません。扶養家族がいる人の税金は、この独身・扶養なしの概算より下がることがあるため、家の実額ではありません。</p>
       <div class="home-sim-result" aria-live="polite">
-        <span>税金と社会保険料</span>
+        <span>税金と社会保険料（概算）</span>
         <strong id="homeTotalPay">年 約87万円</strong>
         <span id="homeMonthlyPay">月にすると約7.3万円</span>
       </div>
       <div class="stack-wrap">
-        <p class="stack-caption">棒の長さは「引かれる合計」の中の割合、%は年収の何%かです</p>
+        <p class="stack-caption">棒の長さと最初の%は「引かれる合計」の中の割合です。括弧の中は年収の何%かです</p>
         <div class="stack-bar" id="homeStackBar" role="img" aria-label="税金と社会保険料の内訳の積み上げグラフ"></div>
         <p class="stack-legend" id="homeStackLegend"></p>
-        <button type="button" class="detail-link" data-go="tax" data-scroll-to="taxSources">出典と前提を見る →</button>
+        <section class="budget-use budget-use-home" aria-labelledby="homeBudgetTitle">
+          <h3 id="homeBudgetTitle">国全体の予算は、何に使う計画か <span class="sample">公式の予算数字</span></h3>
+          <p><b>下の図は国全体の予算の配分です。あなたの負担額を分けた図でも、引かれた合計に下の%を掛けた金額でもありません。</b>国の一般会計という中心の予算では、計画として社会保障関係費が約3割で一番大きく、次が過去の借金の返済と利子（国債費）で約2割半、自治体へ配る地方交付税が約1割半強、その他が約1割です。社会保障関係費は国の負担分で、あなたの保険料そのものではありません。地方交付税は国の予算から自治体へ配る分で、住民税とは別です。</p>
+          <ul class="plain-list route-list">
+            <li>所得税 → 国全体のお金へ（使い道は1対1で追えません）</li>
+            <li>住民税 → 住んでいる自治体へ（下の棒には入っていません）</li>
+            <li>年金・健康保険などの保険料 → それぞれの制度へ（下の棒には入っていません）</li>
+          </ul>
+          <p class="stack-caption">国全体の計画（2026年度の予算）です。年収バーでは変わりません。棒の長さと%は国の予算全体に対する割合で、上の図とは%の意味が違います。実際に使った額は、年度が終わって決算が出るまで分かりません。</p>
+          <div class="stack-bar" id="homeBudgetBar" role="img" aria-label="国の予算の使い道の積み上げグラフ"></div>
+          <p class="stack-legend" id="homeBudgetLegend"></p>
+          <p class="note">入ってくるお金全体のうち、税金など66.8%、国の借金（国債の発行）26.1%、その他収入7.2%です。税金だけで賄う計画ではありません。借りた分は、将来の返済（国債費）になります。「その他」10.4%には、使い道を決めずに置く予備費なども含まれます。「その他」の中で一番大きい「その他の事項経費」6.3兆円の中身は、このサイトではまだ示せていません。理由は、公式資料のこの表ではそれ以上分かれていないからです。</p>
+          <details class="budget-details">
+            <summary>「その他」の中身と、分かっていないことを見る ↓</summary>
+            <p class="note">「その他」13.1兆円の中身は、その他の事項経費6.3兆円（名前からは中身が分からない項目）／中東情勢等対応予備費2.5兆円・予備費1.5兆円（使い道を決めずに置くお金）／食料安定供給1.3兆円（食料の安定供給）／エネルギー対策0.8兆円／経済協力0.5兆円（外国への協力）／中小企業対策0.2兆円／恩給0.05兆円（恩給の支払い）です。予備費は使い道を決めずに置くお金なので、予算の時点では最終的な使い道が分かりません。理由は、必要になった時に使うために置かれているからです。</p>
+            <p class="note">仕組み上分からないこと：あなたが払った分が何に使われたかは、1対1では追えません。理由は、税金が1人分ずつ分けられず、全体の財源としてまとめて使われるからです。所得税などは使い道を決めずに集めて全体に入る一般財源が中心です。</p>
+          </details>
+          <p class="note">出典：<a href="https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202610_01.pdf" target="_blank" rel="noopener">財務省「令和8年度一般会計予算（補正後予算）」↗</a>（2026年度・補正予算成立後、歳出125兆4,228億円。2026年12月20日確認）</p>
+        </section>
+        <button type="button" class="detail-link" data-go="tax" data-scroll-to="taxSources">内訳と使い道の出典と前提を見る →</button>
       </div>
       <button type="button" class="connect-link" data-go="topic" data-topic-id="topic-payroll">この金額は、国会で決まります →</button>
-      <p class="permission-note">自分の年収でなくても大丈夫です。家族の年収で動かしてみてください。</p>
-      <p class="note premise-note">会社員1人・独身・扶養なし・40歳未満の概算（サンプル）／入力は保存しません</p>
+            <p class="note premise-note">料率は公式の値ですが、会社員1人・独身・扶養なし・40歳未満で、扶養や賞与などを入れていない概算です。理由は、給与明細の金額が勤務先や自治体で細かく変わるからです。入力は保存しません</p>
       <div class="sim-links">
         <button type="button" class="detail-link" data-go="tax" data-scroll-to="outsideRange">150万円未満の人はこちら →</button>
+        <button type="button" class="detail-link" data-go="tax" data-scroll-to="outsideRange">1,200万円を超える人はこちら →</button>
         <button type="button" class="detail-link" data-go="tax" data-scroll-to="incomeMeasure">内訳と物差し →</button>
       </div>
     </div>
@@ -81,28 +102,28 @@
   <div class="columns">
     <div class="col politics">
       <div class="col-head"><span class="no" aria-hidden="true">1</span><h2 id="politicsNowTitle">政治で<wbr>今起きていること</h2></div>
-      <p class="note picked-note">サンプルの一覧から選んだ3件です　<button type="button" class="inline-link" data-go="ledger" data-open-criteria="1">選び方の基準 →</button></p>
+      <p class="note picked-note">サンプルの一覧から選んだ3件です。国会の公式ページとまだつながっていないため、実際の議案ではなく形を示すサンプルで、出典も付けられていません。　<button type="button" class="inline-link" data-go="ledger" data-open-criteria="1">選び方の基準 →</button></p>
       <button type="button" class="topic" data-go="topic" data-topic-id="topic-medical">
         <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12v24M12 24h24" stroke="#c93a12" stroke-width="5"/></svg></span>
         <span class="body"><span class="status discuss">委員会で議論中</span> <span class="meta-inline">直近の動き：<span class="date-nowrap">2026年12月16日</span></span>
         <h3>医療費の<wbr>負担割合を<wbr>どうするか</h3>
-        <span class="impact">決まれば、病院の窓口で払う金額が変わります。</span><span class="reason">選んだ理由：病院にかかる人全員に関わり、直近に委員会で動きがあったため</span><span class="meta">サンプル表示／出典：未設定</span></span>
+        <span class="impact">決まれば、病院の窓口で払う金額が変わります。</span><span class="reason">選んだ理由：病院にかかる人全員に関わり、直近に委員会で動きがあったため</span><span class="meta">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</span></span>
       <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="topic" data-go="topic" data-topic-id="topic-seats">
         <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38a17 17 0 0 1 32 0"/><path d="M15 38a10 10 0 0 1 18 0" stroke="#c93a12"/><path d="M6 42h36"/><circle cx="14" cy="24" r="1.8" fill="#211a16" stroke="none"/><circle cx="24" cy="19" r="1.8" fill="#211a16" stroke="none"/><circle cx="34" cy="24" r="1.8" fill="#211a16" stroke="none"/></svg></span>
         <span class="body"><span class="status discuss">委員会で議論中</span> <span class="meta-inline">直近の動き：<span class="date-nowrap">2026年12月18日</span></span>
         <h3>議員の人数と選挙区は、<wbr>誰がどう決めるのか</h3>
-        <span class="impact">決まれば、選挙区ごとの議員の人数や投票の重みが変わります。</span><span class="reason">選んだ理由：選挙制度は投票する全員に関わり、直近に動きがあったため</span><span class="meta">サンプル表示／出典：未設定</span></span>
+        <span class="impact">決まれば、選挙区ごとの議員の人数や投票の重みが変わります。</span><span class="reason">選んだ理由：選挙制度は投票する全員に関わり、直近に動きがあったため</span><span class="meta">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</span></span>
       <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="topic" data-go="topic" data-topic-id="topic-peace">
         <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c4 4 6 9 6 15s-2 11-6 15c-4-4-6-9-6-15s2-11 6-15" stroke="#c93a12"/></svg></span>
         <span class="body"><span class="status discuss">委員会で議論中</span> <span class="meta-inline">直近の動き：<span class="date-nowrap">2026年12月17日</span></span>
         <h3>戦争と平和について、<wbr>国会で何が<wbr>決められているか</h3>
-        <span class="impact">防衛費や自衛隊の役割など、国の決めごとが変わりえます。</span><span class="reason">選んだ理由：分類の偏りを避ける基準で選んだため、外交と戦争・平和の議論を入れています</span><span class="meta">サンプル表示／出典：未設定</span></span>
+        <span class="impact">防衛費や自衛隊の役割など、国の決めごとが変わりえます。</span><span class="reason">選んだ理由：分類の偏りを避ける基準で選んだため、外交と戦争・平和の議論を入れています</span><span class="meta">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</span></span>
       <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="topic ledger-entry" data-go="ledger">
         <span class="body"><h3>国会の議論の一覧を見る</h3>
-        <span class="impact">分類や状態で絞れます。今はサンプル12件だけです。</span><span class="meta">サンプル表示／出典：未設定</span></span>
+        <span class="impact">分類や状態で絞れます。今はサンプル12件だけです。</span><span class="meta">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</span></span>
       <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="shortcut-link" data-scroll-home="homeCategories">生活テーマ12分類へ ↓</button>
     </div>
@@ -113,13 +134,13 @@
         <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24 24 10l16 14"/><path d="M15 21v19h18V21"/><path d="M21 40V30h6v10" stroke="#c93a12"/></svg></span>
         <span class="body"><span class="q">東京都で一人暮らしの家賃</span>
         <span class="num">月 約8.5万円</span>
-        <span class="note">東京都・一人暮らし向けを想定したサンプル値です。広さ・築年数などの条件はまだ示せていません。</span><span class="note card-next">家賃の地図と土地の値段へ</span></span>
+        <span class="note">広さや築年数などの条件をそろえた家賃の統計をまだ確認できていないため、この金額は形を示すサンプルです。</span><span class="note card-next">家賃の地図と土地の値段へ</span></span>
       <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="metric" data-go="health">
         <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20v36l-3.3-2.6L27.4 42l-3.4-2.6L20.6 42l-3.3-2.6L14 42z"/><path d="M20 16h8M20 23h8" stroke="#c93a12"/><path d="M20 30h5"/></svg></span>
         <span class="body"><span class="q">病院の窓口で払う割合</span>
         <span class="num">3割</span>
-        <span class="note">一般的な会社員の場合。年齢や収入で変わります。子どもの医療費は、自治体によって助成があり、実際の負担は下がることがあります。自分の割合へ</span></span>
+        <span class="note">年齢や収入で割合が変わるため、これは一般的な会社員の場合の目安です。出典はまだ付けられていません。理由は、割合の公式資料でまだ確認できていないからです。子どもの医療費は、自治体によって助成があり、実際の負担は下がることがあります。自分の割合へ</span></span>
       <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="shortcut-link" data-go="category" data-cat="3">子育てのお金・<wbr>保育園と学校は<wbr>「子育てと教育」へ →</button>
     </div>
@@ -127,7 +148,7 @@
 
   <div class="section" id="homeCategories">
     <div class="section-head"><h2>生活テーマ<wbr>12分類</h2><span class="rule" aria-hidden="true"></span></div>
-    <p class="note">身近なものから並べています。重要さの順位ではありません。どれも開けます。</p>
+    <p class="note">身近なものから並べています。重要さの順位ではありません。分類はどれも開けますが、中のテーマにはまだ作れていないものがあります。理由は、公式情報を確認して説明を作る作業が終わっていないからです。</p>
     
     <div class="grid10" id="catGrid"></div>
   </div>
@@ -144,8 +165,8 @@
     <label for="income"><b>年収</b>　<span id="incomeLabel">420万円</span></label><br>
     <input id="income" type="range" min="150" max="1200" step="10" value="420">
     <div class="range-ends range-ends-tax" aria-hidden="true"><span>150万円</span><span>1,200万円</span></div>
-    <p class="note">自分の年収でなくても大丈夫です。家族の年収で動かしてみてください。会社員・独身・扶養なし・40歳未満の概算（サンプル）なので、家庭の金額とは少し違います。入力は保存しません。扶養する家族がいる場合は、税金はこの概算より下がることがあります。</p>
-    <p class="note">開始値の420万円は試作で決めた金額で、平均や中央値ではありません。年収150万円未満と1,200万円を超える場合は、この概算の範囲外です。</p>
+    <p class="note">自分の年収でなくても大丈夫です。家族の年収で動かしてみてください。料率は公式の値ですが、会社員・独身・扶養なし・40歳未満の概算なので、家庭の金額とは少し違います。理由は、扶養や賞与などを入れていないからです。入力は保存しません。扶養する家族がいる場合は、税金はこの概算より下がることがあります。</p>
+    <p class="note">開始値の420万円は試作で決めた金額で、平均や中央値ではありません。年収150万円未満と1,200万円を超える場合は、扶養や社会保険料の上限などで前提が変わるため、この概算では数字を出しません。境目の150万円と1,200万円は試作で決めた範囲で、制度の境目ではありません。</p>
   </div>
   <div class="big" id="totalPay">年 約87万円</div>
   <p class="sub" id="monthlyPay">月にすると約7.3万円です。</p>
@@ -155,10 +176,69 @@
   <p class="stack-legend" id="taxStackLegend"></p>
   <button type="button" class="detail-link" data-go="tax" data-scroll-to="taxSources">出典と前提を見る ↓</button>
   <div class="bars" id="taxBars"></div>
+
+  <section class="budget-use" id="budgetUse" aria-labelledby="budgetUseTitle">
+    <h3 id="budgetUseTitle">国全体の予算は、何に使う計画か</h3>
+    <p><b>下の図は国全体の予算の配分です。あなたの負担額を分けた図でも、引かれた合計に下の%を掛けた金額でもありません。</b>国の一般会計という中心の予算では、計画として社会保障関係費が約3割で一番大きく、次が過去の借金の返済と利子（国債費）で約2割半、自治体へ配る地方交付税が約1割半強、その他が約1割です。社会保障関係費は国の負担分で、あなたの保険料そのものではありません。地方交付税は国の予算から自治体へ配る分で、住民税とは別です。引かれたお金の行き先は、所得税は国全体のお金へ、住民税は住んでいる自治体へ、年金・健康保険などの保険料はそれぞれの制度へ分かれ、下の棒には入っていません。</p>
+    <p>分かっていないことも書きます。<b>あなたが払った税金が何に使われたかは、1対1では分かりません。</b>理由は、所得税などの多くが使い道を決めずに集められ、国全体の財源としてまとめて配られる一般財源だからです。法律で使い道が決められた税もありますが、その分はこのサイトではまだ示せていません。理由は、税目ごとの使い道を公式資料でまだ確認できていないからです。</p>
+    <p>そのため、あなたの負担額に国の予算の割合を掛けて「あなたの○円は防衛費へ」のような金額は出しません。理由は、住民税は自治体のお金で、社会保険料は制度ごとのお金であり、国の一般会計とは範囲が違うからです。年収バーを動かしても、下の国の割合は変わりません。</p>
+
+    <h4>国の中心になるお金の計画（一般会計）は、何に使われるか</h4>
+    <p class="note">2026年度（令和8年度）一般会計・補正予算（年度の途中で直した予算。第1号）成立後の予算です。歳出総額は125兆4,228億円です。これは計画額で、実際に使われた金額ではありません。理由は、2026年度が終わっておらず決算が出ていないからです。第2次補正予算は、財務省が2026年11月27日に編成中と説明しており、成立後の数字を確認できていないため含めていません。</p>
+    <p class="stack-caption">国全体の計画です。年収バーでは変わりません。棒の長さと%は国の予算全体に対する割合で、上の内訳の図とは%の意味が違います</p>
+    <div class="stack-bar stack-bar-large" id="taxBudgetBar" role="img" aria-label="国の一般会計の使い道の積み上げグラフ"></div>
+    <p class="stack-legend" id="taxBudgetLegend"></p>
+    <ul class="plain-list">
+      <li><b>社会保障関係費</b>は、年金・医療・介護・少子化対策などへの国の負担です。社会保障の給付全体ではありません。理由は、給付には保険料や自己負担なども使われるからです。</li>
+      <li><b>国債費</b>は、過去に発行した国債の返済と利払いです。今の行政サービスに使われるお金ではありません。</li>
+      <li><b>地方交付税交付金等</b>は、地方自治体へ配る財源です。配られた先で何に使われたかは、この割合では分かりません。理由は、使い道を自治体ごとに決めるからです。</li>
+      <li><b>その他13兆806億円</b>の中身は次のとおりです。
+        <ul class="plain-list">
+          <li>その他の事項経費 6兆2,640億円（重点支援地方交付金の追加1,000億円を含む）。名前からは中身が分からない項目で、このサイトではまだ示せていません。理由は、公式資料のこの表ではそれ以上分かれていないからです。</li>
+          <li>中東情勢等対応予備費 2兆5,000億円、予備費 1兆5,135億円（使い道を決めずに置くお金）</li>
+          <li>食料安定供給関係費 1兆2,729億円（食料の安定供給）</li>
+          <li>エネルギー対策費 8,001億円</li>
+          <li>経済協力費 5,108億円（外国への協力）</li>
+          <li>中小企業対策費 1,700億円</li>
+          <li>恩給関係費 493億円（恩給の支払い）</li>
+        </ul>
+      </li>
+      <li>予備費と中東情勢等対応予備費は、使い道をあらかじめ決めずに置くお金です。予算の時点では最終的な使い道が分かりません。理由は、必要になった時に使うために置かれているからです。</li>
+    </ul>
+    <p class="note">出典：<a href="https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202610_01.pdf" target="_blank" rel="noopener">財務省「令和8年度一般会計予算（補正後予算）歳出・歳入内訳」↗</a>、<a href="https://www.mof.go.jp/public_relations/finance/202607/202607d.html" target="_blank" rel="noopener">財務省「令和8年度補正予算（第1号）について」↗</a>（2026年12月20日確認）</p>
+
+    <h4>国のお金は、どこから来る計画か</h4>
+    <p>国のお金は税金だけではありません。約4分の1は国債（国の借金）の発行でまかなう計画です。借りた分は、将来の国債費として返していきます。棒の長さと%は、入ってくるお金全体に対する割合です。</p>
+    <div class="stack-bar stack-bar-large" id="taxRevenueBar" role="img" aria-label="国の一般会計の歳入の積み上げグラフ"></div>
+    <p class="stack-legend" id="taxRevenueLegend"></p>
+    <p class="note">「その他収入」の中身の内訳は、このサイトではまだ示せていません。理由は、内訳の公式表をまだ確認できていないからです。（細かい注記：歳入の3項目を足すと公式総額と1億円違います。理由は、億円未満の四捨五入です。割合も合計が100.0%にならないことがあります。）</p>
+
+    <h4>社会保険料と住民税は、国の一般会計とは別です</h4>
+    <ul class="plain-list">
+      <li><b>厚生年金保険料</b>は、年金給付の財源になります。<a href="https://www.mhlw.go.jp/stf/nenkin_shikumi_004.html" target="_blank" rel="noopener">厚生労働省「年金制度の仕組みと考え方」↗</a></li>
+      <li><b>健康保険料</b>は、加入者の医療費や傷病手当金などの給付、高齢者医療への拠出金などに使われます。<a href="https://www.kyoukaikenpo.or.jp/assets/%E7%AC%AC1%E7%AB%A0_%E5%8D%94%E4%BC%9A%E3%81%91%E3%82%93%E3%81%BD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.pdf" target="_blank" rel="noopener">協会けんぽ「協会けんぽについて」↗</a></li>
+      <li><b>雇用保険料</b>は、失業等給付と育児休業給付に使われます。<a href="https://www.mhlw.go.jp/content/11601000/001761893.pdf" target="_blank" rel="noopener">厚生労働省「雇用保険制度の概要」↗</a></li>
+      <li><b>子ども・子育て支援金</b>は、児童手当など法律で定めた子育て支援の給付に充てられます。<a href="https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/caced149-9e77-4b1f-9ade-99232146f572/0c8ca380/20251226councils-shingikai-kodomo_kosodate-kanri-caced149-02.pdf" target="_blank" rel="noopener">こども家庭庁「子ども・子育て支援金制度について」↗</a></li>
+      <li><b>住民税</b>は、住んでいる自治体のお金です。この画面では自治体の使い道の割合を示していません。理由は、自治体ごとに予算が違い、全国一律の割合で示すと誤解になるからです。</li>
+    </ul>
+    <p class="note">分かっていないこと：あなたが払った社会保険料が、誰の給付になったかは分かりません。理由は、保険料をみんなで出し合い、事業主の負担や国の負担、積立金も合わせて給付する仕組みだからです。自分の分が自分の名前で積み立てられているわけではありません。</p>
+
+    <h4>公式の文面だけでは分からないこと</h4>
+    <p>ここからは別の話です。これは「記録に載らないお金がある」という意味ではありません。公式の記録で確かめられる範囲と、記録だけでは決められない範囲を分けています。</p>
+    <p>公式の予算は「使う計画」、決算は「記録された実績」、政治資金収支報告書は「提出され公表された記録」です。どれも、記録に載らない流れがないことの証明ではありません。理由は、記録に載らないものは公式文書だけでは追えないからです。確かめるには、会計検査院の検査、報道、司法の確認が別に要ります。</p>
+    <p>政治資金の記録をここに置くのは、国の予算の記録とは別に、政治団体のお金の記録を確かめる入口だからです。このサイトでは、調査・処分・裁判などで確定した事実と、確認できていない疑いを分けます。確認できていない疑いは、事実として書きません。</p>
+    <ul class="plain-list">
+      <li><a href="https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/index.html" target="_blank" rel="noopener">総務省「政治資金収支報告書及び政党交付金使途等報告書」↗</a>：総務大臣届出分の報告書が見られます。都道府県の選挙管理委員会へ届け出る分は、ここでは見られません。理由は、提出先が分かれているからです。明細を書く基準があるため、基準未満の明細は報告書だけでは分かりません。</li>
+      <li><a href="https://www.jbaudit.go.jp/report/" target="_blank" rel="noopener">会計検査院「検査結果」↗</a>：国の決算を検査し、法令・予算に違反した事項や不当と認めた事項などが、確定した事態として掲げられます。ここに無いものは、この入口では確認できていないということです。</li>
+      <li><a href="https://www.mof.go.jp/policy/budget/index.html" target="_blank" rel="noopener">財務省「予算・決算（国のお金の使い道）」↗</a>：毎年度の予算と決算への入口です。予算は見積もりと使う権限、決算は予算に対する実績です。</li>
+    </ul>
+    <p>予算の配分と出典は、ここまで確かめられます。確かめられないのは、個人分が何に使われたかと、記録の外側です。</p>
+  </section>
+
   <div class="two">
     <div class="panel"><h3>この数字が変わる時</h3><p>税率や保険料率、控除の金額が変わると、この概算も変わります。国会で議論されている変更は、決まったかどうかを分けて表示します。</p></div>
     <div class="panel" id="taxSources"><h3>出典と前提</h3>
-      <p>料率と計算式は公式文書で確認した値を使い、簡略化した概算です（標準報酬月額の等級、賞与、扶養、自治体の違いは入れていません）。数字と計算式は、出典と確認日を付けた管理表で管理しています。</p>
+      <p>料率と計算式は公式文書で確認した値を使い、簡略化した概算です。給与明細の金額は勤務先や自治体で細かく変わるため、標準報酬月額の等級、賞与、扶養、自治体の違いは入れていません。住民税は本来前年の所得で決まりますが、ここでは同じ年として扱います。健康保険は協会けんぽ・東京都の料率で、他の所得控除は入れていません。数字と計算式は、出典と確認日を付けた管理表で管理しています。</p>
       <ul class="source-list">
         <li>所得税の税率：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm" target="_blank" rel="noopener">国税庁 No.2260 所得税の税率 ↗</a></li>
         <li>給与所得控除：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm" target="_blank" rel="noopener">国税庁 No.1410 給与所得控除 ↗</a></li>
@@ -183,9 +263,9 @@
     <h2>年収150万円未満の人へ</h2>
     <p class="note">この概算は会社員の給与（年収150万円〜1,200万円）を前提にしています。150万円未満では前提そのものが変わるため、同じ式では数字を出しません。代わりに、状況ごとの入口を用意します。</p>
     <div class="two">
-      <div class="panel"><h3>学生・パートで働く人</h3><p>「年収の壁」は1つではありません。税金がかかり始める目安、家族の健康保険の扶養に入れる範囲、勤務先の社会保険に入る条件は、それぞれ別の制度で、金額と条件は年によって変わります。そのため、ここでは金額を固定して書きません。働く前に、次の3つを確認してください。①自分は家族の扶養に入っているか　②週に何時間働くか　③勤務先の条件はどうなっているか。金額は、勤務先と公式の案内で「いつの時点の、どの制度の金額か」を確かめてください。（サンプル表示／出典：未設定。公式案内へのリンクは実データ化で付けます）</p></div>
+      <div class="panel"><h3>学生・パートで働く人</h3><p>「年収の壁」は1つではありません。税金がかかり始める目安、家族の健康保険の扶養に入れる範囲、勤務先の社会保険に入る条件は、それぞれ別の制度で、金額と条件は年によって変わります。そのため、ここでは金額を固定して書きません。働く前に、次の3つを確認してください。①自分は家族の扶養に入っているか　②週に何時間働くか　③勤務先の条件はどうなっているか。金額は、勤務先と公式の案内で「いつの時点の、どの制度の金額か」を確かめてください。公式案内へのリンクは、どの制度のいつの金額かを確認してから付けるため、まだ付けていません。</p></div>
       <div class="panel"><h3>年金で暮らす人</h3><p>年金で暮らす場合、税金と保険料の関係は給与とは前提が違います。年金の目安（2026年度、日本年金機構）：老齢基礎年金は、40年間保険料を納めた場合の満額で月70,608円です（昭和31年4月1日以前生まれは月70,408円）。納めた期間などで実際の額は変わります。自分の年金額は、年金事務所や公式の案内で確認できます。<br><a href="https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html" target="_blank" rel="noopener">出典：日本年金機構「令和8年4月分からの年金額等に<span class="keep-tail">ついて」→</span></a></p></div>
-      <div class="panel"><h3>育児・介護・休職などで収入が下がった／ない期間の人</h3><p>育児・介護・休職・失業などで収入が下がった期間に使える制度は、理由や、雇用保険に入っていたかどうか、住む自治体によって違います。使える制度と相談先を、公式の案内への導線としてここに置きます。（サンプル表示／出典：未設定）</p></div>
+      <div class="panel"><h3>育児・介護・休職などで収入が下がった／ない期間の人</h3><p>育児・介護・休職・失業などで収入が下がった期間に使える制度は、理由や、雇用保険に入っていたかどうか、住む自治体によって違います。使える制度と相談先への導線はまだ置けていません。理由は、間違った案内をしないよう、公式案内を確認してから置くためです。</p></div>
     </div>
     <p class="note">年収1,200万円を超える場合は、この概算の範囲外です。社会保険料には上限があり、前提が変わるため、同じ式では数字を出しません。</p>
   </div>
@@ -202,7 +282,7 @@
     <div>
       <div class="tile-map" id="rentMap" role="group" aria-labelledby="rentMapLabel"></div>
       <div class="map-legend" id="rentLegend" aria-label="家賃の色の凡例"></div>
-      <p class="note">地図は都道府県を同じ大きさの四角で並べた模式図です。色が濃いほど家賃が高いことを表します（サンプル値）。</p>
+      <p class="note">地図は都道府県を同じ大きさの四角で並べた模式図です。色が濃いほど家賃が高いことを表します。条件をそろえた家賃の統計をまだ確認できていないため、金額はすべて形を示すサンプルです。</p>
     </div>
     <div>
       <label class="filter-label" for="rentPrefSelect">一覧から選ぶ</label>
@@ -211,14 +291,14 @@
       <p class="note" id="rentSelectedName">東京都</p>
     </div>
   </div>
-  <p class="sub" id="rentNote">東京都・一人暮らし向けを想定したサンプル値です。広さ・築年数などの条件はまだ示せていません。</p>
+  <p class="sub" id="rentNote">広さや築年数などの条件をそろえた家賃の統計をまだ確認できていないため、この金額は形を示すサンプルです。</p>
   <details class="criteria" id="rentTableWrap"><summary>47都道府県の数値を一覧で見る</summary><div id="rentTable"></div></details>
-  <p class="note">この金額はサンプルです。本番では、国の統計（総務省「住宅・土地統計調査」、2023年10月時点）から、地域・借家の種類（民営など）・世帯人数・広さ・建築時期をそろえた平均家賃を、共益費を含むかどうかと一緒に示します。統計の家賃は住んでいる人の家賃で、今募集している部屋の値段ではありません。駅からの距離はこの統計では示せません。</p>
+  <p class="note">この金額はサンプルです。理由は、広さ・築年数・借家の種類などの条件をそろえた家賃の統計をまだ確認できていないからです。国の統計で条件をそろえて示せるかは、まだ確認できていません。統計の家賃は住んでいる人の家賃で、今募集している部屋の値段ではありません。駅からの距離は、確認できている統計では示せません。</p>
   <div class="section">
     <h2>土地の値段の上がり下がり</h2>
     <div class="bars" id="landBars"></div>
   </div>
-  <div class="panel"><h3>政治とのつながり</h3><p>住宅支援、固定資産税、空き家対策、都市計画が、住まいの費用に関わります。決まったことと、まだ決まっていないことを分けて表示します。</p></div>
+  <div class="panel"><h3>政治とのつながり</h3><p>住宅支援、固定資産税、空き家対策、都市計画が、住まいの費用に関わります。決まったことと、まだ決まっていないことは、ここではまだ示せていません。理由は、国会の公式情報とまだつながっていないからです。</p></div>
   <section class="comments" data-comments="housing" aria-label="家賃ページへのコメント"></section>
 </section>
 
@@ -230,9 +310,9 @@
   <p class="filter-label">年齢を選ぶ</p>
   <div class="controls" id="ageChips" role="group" aria-label="年齢区分を選ぶ"></div>
   <div class="big" id="copayBig">3割</div>
-  <p class="sub" id="copayNote">1万円の医療を受けた場合、窓口では3,000円です。サンプル表示です。</p>
+  <p class="sub" id="copayNote">1万円の医療を受けた場合、窓口では3,000円です。出典はまだ付けられていません。理由は、割合の公式資料でまだ確認できていないからです。目安として見てください。</p>
   <p class="note">子どもの医療費は、自治体によって助成があり、実際の負担は下がることがあります。</p>
-  <div class="panel"><h3>高額になった時</h3><p>医療費が高額な月には、支払いに上限が設けられる仕組みがあります。収入の区分ごとの上限を、金額で見せます。</p></div>
+  <div class="panel"><h3>高額になった時</h3><p>医療費が高額な月には、支払いに上限が設けられる仕組みがあります。上限の金額はまだ示していません。理由は、収入の区分ごとの正確な表を公式出典で確認できていないからです。</p></div>
   <div class="panel"><h3>政治とのつながり</h3><p>負担割合や上限は制度で決まります。見直しが議論されている時は、誰の支払いがどう変わるかを、決まる前と決まった後で分けて書きます。</p></div>
   <section class="comments" data-comments="health" aria-label="医療費ページへのコメント"></section>
 </section>
@@ -241,7 +321,7 @@
 <section id="view-ledger" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
   <h2 class="page-title">国会の議論の<wbr>一覧（台帳・試作）</h2>
-  <p class="ledger-range"><span id="ledgerRangeText">試作のサンプル12件だけです。全部ではありません。</span>　<button type="button" class="inline-link" id="ledgerScopeJump">表示範囲と選び方の基準 ↓</button></p>
+  <p class="ledger-range"><span id="ledgerRangeText">試作のサンプル12件だけです。全部ではありません。国会の公式ページとまだつながっていないため、実際の議案はまだ載せられていません。</span>　<button type="button" class="inline-link" id="ledgerScopeJump">表示範囲と選び方の基準 ↓</button></p>
   <label class="ledger-search-label" for="ledgerSearch">言葉で探す（議案名・委員会名・生活の言葉）</label>
   <input id="ledgerSearch" class="ledger-search" type="search" autocomplete="off" placeholder="例：医療費、憲法、予算委員会">
   <div class="filter-summary">
@@ -267,7 +347,7 @@
     <p>試作では、サンプル12件の中から次の基準で3件を選んでいます。本番では、国会公式ページから取得した範囲（対象の会期・種別を明記します）の中から、同じ基準で選びます。分類できないものは「その他・まだ分類していないもの」として表示します。</p>
     <p>①生活への影響の範囲が広い、または影響を受ける人の生活が大きく変わる　②直近に動きがあった（提出・審議・決定など日付のある動き）　③決まる時期が近い、または決まったばかりで手続きが始まる　④分類の偏りを避けるため、生活テーマだけでなく外交・憲法・選挙制度なども候補に入れる。</p>
     <p>特定の政党・政治家を推したり批判したりする目的で選ぶことはしません。選んだ理由は各トピックに一文で書きます。生活の言葉で見出しを付けられない国会運営の事項は、台帳にのみ載せます。誤りがあれば訂正し、訂正履歴を残します。</p>
-    <p class="note">サンプル表示／出典：未設定</p>
+    <p class="note">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</p>
   </details>
   <section class="comments" data-comments="ledger" aria-label="議論の一覧へのコメント"></section>
 </section>
@@ -284,7 +364,7 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">生活テーマ</p>
   <h2 class="page-title">12分類、全部ここに。</h2>
-  <p class="note">身近なものから並べています。重要さの順位ではありません。どれも開けます。</p>
+  <p class="note">身近なものから並べています。重要さの順位ではありません。分類はどれも開けますが、中のテーマにはまだ作れていないものがあります。理由は、公式情報を確認して説明を作る作業が終わっていないからです。</p>
   <div class="grid10" id="catGrid2"></div>
   <div class="panel"><h3>どのページも同じ順番</h3><p>何が起きているか → 生活への影響 → どこまで進んだか → 誰が何と言っているか（同じ条件で並べる）→ 次に何が起きるか → 参加の入口 → 出典。</p></div>
   <section class="comments" data-comments="categories" aria-label="生活テーマ一覧へのコメント"></section>
@@ -300,7 +380,7 @@
   <p class="note" id="catThemeNote">国会の議論の詳細、台帳の件数、決まっている仕組みの説明、まだ準備中のものがあります。</p>
   <ul class="theme-list" id="catThemes"></ul>
   <button type="button" class="detail-link" id="catLedgerLink" data-go="ledger">この分類の議論を台帳で見る →</button>
-  <p class="note">サンプル表示／出典：未設定</p>
+  <p class="note">台帳の件数はサンプル表示で、出典はまだ付けられていません。理由は、国会の公式ページとまだつながっていないからです。</p>
   <section class="comments" id="catComments" aria-label="この分類へのコメント"></section>
 </section>
 
@@ -350,6 +430,7 @@
 <section id="view-politicians" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">政治家を見る <span class="sample">試作・人物はサンプル</span></p>
+  <p class="note">衆議院・参議院の公式の議員一覧とまだつながっていないため、人物は形を示すサンプルです。</p>
   <h2 class="page-title">誰が国会議員なのか、分かるように。</h2>
   <p class="filter-label" id="partyFilterLabel">政党で絞る</p>
   <div class="controls filter-chips" id="partyChips" role="group" aria-labelledby="partyFilterLabel"></div>
@@ -385,10 +466,10 @@
         <text x="96" y="155" font-size="12" fill="#211a16">同じ委員会（破線）</text>
         <text x="262" y="150" font-size="12" fill="#655c55">共同提出（点線）</text>
       </svg></div>
-      <div class="panel" id="personDetail"><h3>議員を選んでください</h3><p>公約、プロフィール、発言、投票結果への導線をここに出します。</p></div>
+      <div class="panel" id="personDetail"><h3>議員を選んでください</h3><p>公約とプロフィールは、公式情報とつながってからここに出します。発言と投票結果は、公式の記録を確認できる形が決まっていないため、まだ出せていません。</p></div>
     </div>
   </div>
-  <p class="note">人物はサンプルです。出典：未設定。コメントはこのページ全体へのものだけを置き、議員個人ごとには付けません。公約や制度への意見は、各トピックのコメント欄で受け付けます。</p>
+  <p class="note">人物はサンプルです。理由は、衆議院・参議院の公式の議員一覧とまだつながっていないからです。関係図も形を示すサンプルで、実際の議員同士の関係ではありません。コメントはこのページ全体へのものだけを置き、議員個人ごとには付けません。公約や制度への意見は、各トピックのコメント欄で受け付けます。</p>
   <section class="comments" data-comments="politicians" aria-label="政治家一覧ページへのコメント"></section>
 </section>
 </main>
@@ -396,9 +477,9 @@
 <footer><div class="footer-inner">
   <button type="button" class="foot-logo" data-go="home">くらし<span>と</span>政治 ↑</button>
   目的は、日本で暮らす人が政治の決めごとを知り、参加できる入口を増やすことです。参加には、調べることや意見を伝えることも含みます。特定の政党・政治家を推したり批判したりしません。<br>
-  出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。表示中の数字と人物は試作サンプルです。
+  出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字と人物は試作サンプルです。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261220-19" defer></script>
+<script src="assets/app.js?v=20261220-20" defer></script>
 </body>
 </html>
