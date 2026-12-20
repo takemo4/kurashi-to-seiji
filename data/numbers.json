@@ -272,6 +272,199 @@
         }
       ],
       "source_hash": "093069703279b6ce"
+    },
+    {
+      "id": "national_budget_2026_supplementary_1",
+      "item": "国の一般会計の歳出・歳入構成（令和8年度・補正予算第1号成立後）",
+      "value": "歳出総額125兆4,228億円。社会保障31.1%、国債費24.9%、地方交付税交付金等16.6%、防衛7.2%、公共事業4.9%、文教・科学4.8%、その他10.4%。歳入は租税及び印紙収入66.8%、その他収入7.2%、公債金26.1%",
+      "unit": "億円・%",
+      "assumptions": "2026年6月5日成立の補正予算（第1号）後の計画額で、決算ではない。第2次補正予算は編成中と財務省が2026年11月27日に説明し、成立後の数字を確認できていないため含めていない。歳入項目の合計は四捨五入で公式総額と1億円違う",
+      "source_name": "財務省「令和8年度一般会計予算（補正後予算）歳出・歳入内訳」財政状況資料（2026年10月）",
+      "source_url": "https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202610_01.pdf",
+      "source_update_frequency": "予算・補正予算・決算の公表時。月1回確認",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-01",
+      "formula_location": "data/numbers.json national_budget_2026 → assets/app.js renderBudgetUse（割合は金額÷総額で計算。個人の負担額には掛けない）",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "内訳グラフの下に国の使い道を追加。当初予算ではなく、成立済みの補正予算第1号後の数字を採用"
+        }
+      ],
+      "source_hash": "cd0b36da0abd262a"
+    },
+    {
+      "id": "national_budget_supplementary_status",
+      "item": "令和8年度補正予算の成立状況",
+      "value": "補正予算（第1号）は2026年6月5日成立。第2次補正予算は2026年11月27日時点で編成中と財務省が説明",
+      "unit": "状態",
+      "assumptions": "第2次補正予算の成立後の数字は2026-12-20時点で確認できていないため、画面の数字に含めていない",
+      "source_name": "財務省「令和8年度補正予算（第1号）について」／片山財務大臣閣議後記者会見（2026年11月27日）",
+      "source_url": "https://www.mof.go.jp/public_relations/finance/202607/202607d.html",
+      "source_update_frequency": "月1回確認",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-01",
+      "formula_location": "index.html 税金ページ「分かっていないこと」",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "補正後予算を採用する根拠として台帳化"
+        }
+      ],
+      "source_hash": "c9b9a6f28ce6a032"
+    },
+    {
+      "id": "social_insurance_uses",
+      "item": "社会保険料と子ども・子育て支援金の使い道（説明）",
+      "value": "厚生年金は年金給付、健康保険は医療給付・高齢者医療への拠出金等、雇用保険は失業等給付・育児休業給付、子ども・子育て支援金は法律で定めた子育て支援給付に充てる",
+      "unit": "説明（数字ではない）",
+      "assumptions": "個人が払った分が誰の給付になったかは特定できない。理由は、保険料をみんなで出し合い、事業主負担・国庫負担・積立金も合わせて給付するため",
+      "source_name": "厚生労働省「年金制度の仕組みと考え方」",
+      "source_url": "https://www.mhlw.go.jp/stf/nenkin_shikumi_004.html",
+      "source_update_frequency": "年1回確認",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-12",
+      "formula_location": "index.html 税金ページ「社会保険料と住民税は、国の一般会計とは別」",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "使い道説明の出典として台帳化。健康保険・雇用保険・支援金の出典リンクも画面に併記"
+        }
+      ],
+      "source_hash": "65a489553c11f35c"
+    },
+    {
+      "id": "official_verification_entrances",
+      "item": "確かめるための公式の入口（政治資金収支報告書・会計検査院・決算）",
+      "value": "総務省の政治資金収支報告書公開ページ、会計検査院の検査結果、財務省の予算・決算ページへの導線",
+      "unit": "導線（数字ではない）",
+      "assumptions": "公式予算・決算・収支報告書は計画と記録された使い道を示すもので、記録外の流れがないことの証明ではない。記録に載らないものは公式文書だけでは追えないため、検査・報道・司法の確認が別に要る",
+      "source_name": "総務省「政治資金収支報告書及び政党交付金使途等報告書」",
+      "source_url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/index.html",
+      "source_update_frequency": "年1回確認（リンク切れ確認は月1回の出典チェック）",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-01",
+      "formula_location": "index.html 税金ページ「公式の文面だけでは分からないこと」",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "確かめる入口として台帳化。会計検査院・財務省決算のURLも画面に併記"
+        }
+      ],
+      "source_hash": "7ebb5bb0114a965b"
     }
-  ]
+  ],
+  "national_budget_2026": {
+    "label": "令和8年度（2026年度）一般会計・補正予算（第1号）成立後の予算",
+    "status": "2026年6月5日に補正予算（第1号）が成立した後の計画額。決算ではない",
+    "total_oku_yen": 1254228,
+    "expenditure": [
+      {
+        "id": "social_security",
+        "label": "社会保障関係費",
+        "amount_oku_yen": 390559,
+        "color": "#211a16",
+        "note": "年金・医療・介護・少子化対策などへの国の負担。社会保障給付全体ではない"
+      },
+      {
+        "id": "debt_service",
+        "label": "国債費",
+        "amount_oku_yen": 312758,
+        "color": "#8a7f76",
+        "note": "過去に発行した国債の返済と利払い"
+      },
+      {
+        "id": "local_allocation",
+        "label": "地方交付税交付金等",
+        "amount_oku_yen": 208778,
+        "color": "#b8aa9d",
+        "note": "地方自治体へ配る財源。配られた先の最終的な使い道はこの割合では分からない"
+      },
+      {
+        "id": "defense",
+        "label": "防衛関係費",
+        "amount_oku_yen": 89843,
+        "color": "#3f3a36"
+      },
+      {
+        "id": "public_works",
+        "label": "公共事業関係費",
+        "amount_oku_yen": 61078,
+        "color": "#7a6a53"
+      },
+      {
+        "id": "education_science",
+        "label": "文教及び科学振興費",
+        "amount_oku_yen": 60406,
+        "color": "#c9b458"
+      },
+      {
+        "id": "other",
+        "label": "その他",
+        "amount_oku_yen": 130806,
+        "color": "#cbbfae",
+        "components": [
+          {
+            "label": "その他の事項経費（重点支援地方交付金の追加1,000億円を含む）",
+            "amount_oku_yen": 62640
+          },
+          {
+            "label": "中東情勢等対応予備費",
+            "amount_oku_yen": 25000
+          },
+          {
+            "label": "予備費",
+            "amount_oku_yen": 15135
+          },
+          {
+            "label": "食料安定供給関係費",
+            "amount_oku_yen": 12729
+          },
+          {
+            "label": "エネルギー対策費",
+            "amount_oku_yen": 8001
+          },
+          {
+            "label": "経済協力費",
+            "amount_oku_yen": 5108
+          },
+          {
+            "label": "中小企業対策費",
+            "amount_oku_yen": 1700
+          },
+          {
+            "label": "恩給関係費",
+            "amount_oku_yen": 493
+          }
+        ]
+      }
+    ],
+    "revenue": [
+      {
+        "id": "tax_stamp",
+        "label": "租税及び印紙収入",
+        "amount_oku_yen": 837350,
+        "color": "#211a16"
+      },
+      {
+        "id": "other_income",
+        "label": "その他収入",
+        "amount_oku_yen": 89902,
+        "color": "#b8aa9d",
+        "note": "この画面では中身の内訳まで示していない。理由は、内訳の公式表をまだ台帳に取り込んでいないため"
+      },
+      {
+        "id": "public_bonds",
+        "label": "公債金（国債の発行）",
+        "amount_oku_yen": 326975,
+        "color": "#8a7f76"
+      }
+    ],
+    "rounding_note": "歳入の3項目を足すと125兆4,227億円で、公式総額125兆4,228億円と1億円違う。億円未満の四捨五入による差で、割合も合計が100.0%にならないことがある",
+    "unknowns": [
+      "第2次補正予算は2026年11月27日に財務省が編成中と説明しており、成立後の数字を確認できていないため含めていない",
+      "2026年度はまだ終わっておらず決算が出ていないため、実際にいくら使われたかはまだ分からない",
+      "予備費は使い道をあらかじめ決めずに置くお金なので、予算の時点では最終的な使い道が分からない"
+    ]
+  }
 }
