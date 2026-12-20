@@ -1,25 +1,21 @@
-/* 色の役割: 藍=確定した事実と主要導線 / 朱=生活への影響と「まずここ」 /
-   黄=未定・注意 / 桃・空色=分類の識別だけ。政党色は識別にだけ使い、政党名を併記する。 */
+/* 色の役割: 白（地）／墨色（文字）／朱色（基調・主要導線と現在地）／
+   山吹色（未定と小さな強調だけ）。分類や政党ごとの色分けはしない。 */
 :root{
-  --ink:#1d2138;
-  --muted:#565d78;
-  --line:#d9dcea;
-  --bg:#fffdf8;
+  --ink:#211a16;
+  --muted:#655c55;
+  --line:#ddd5cf;
+  --bg:#ffffff;
   --paper:#ffffff;
-  --soft:#f2f3fa;
-  --accent:#2b3a8f;
-  --accent-deep:#1f2a6b;
-  --accent-soft:#e9ebf7;
-  --coral:#c24327;
-  --coral-soft:#fde9e2;
-  --sun:#e9a820;
-  --sun-soft:#fdf0d2;
-  --pink:#b03a63;
-  --pink-soft:#fbe7ef;
-  --sky:#2f6fb2;
-  --sky-soft:#e3eef8;
+  --soft:#f4f1ee;
+  --accent:#c93a12;
+  --accent-deep:#9c2b0d;
+  --accent-soft:#fdeee7;
+  --coral:#c93a12;
+  --coral-soft:#fdeee7;
+  --sun:#e89b00;
+  --sun-soft:#fff1d2;
   --warn:#8a5200;
-  --warn-soft:#fff3df;
+  --warn-soft:#fff1d2;
   --radius:18px;
   --head-font:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Hiragino Sans","Noto Sans JP",sans-serif;
 }
@@ -29,9 +25,7 @@ body{
   margin:0;
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
   color:var(--ink);
-  background:
-    radial-gradient(circle,#e7eaf6 1px,transparent 1.2px) 0 0/30px 30px,
-    var(--bg);
+  background:var(--bg);
   line-height:1.7;
   font-size:16px;
 }
@@ -42,7 +36,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .skip:focus{left:0}
 
 /* ---------- header ---------- */
-header{position:sticky;top:0;background:rgba(255,253,248,.96);border-bottom:2px solid var(--ink);z-index:20}
+header{position:sticky;top:0;background:rgba(255,255,255,.97);border-bottom:2px solid var(--ink);z-index:20}
 .bar{max-width:1220px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--head-font);font-weight:800;font-size:22px;letter-spacing:.01em;white-space:nowrap;text-decoration:none;color:var(--ink)}
 .logo-mark{width:38px;height:38px;flex:none}
@@ -84,36 +78,25 @@ h1 .hl-coral{
   padding:0 .06em;
 }
 .page-title{font-size:clamp(30px,4.4vw,48px);line-height:1.28;margin:0 0 12px;font-weight:800}
-.lead{font-size:18px;color:#343a55;max-width:720px;margin:0}
-.sample{
-  display:inline-block;background:var(--warn-soft);color:var(--warn);
-  border:1.5px dashed #d9a441;border-radius:8px;padding:1px 9px;font-size:13px;font-weight:800;
-  transform:rotate(-1deg);
-}
+.lead{font-size:18px;color:#453b34;max-width:720px;margin:0}
+/* 注意書きは札で囲わず、普通の小さい文字で書く */
+.sample{display:inline;color:var(--muted);font-size:13px;font-weight:600}
+.sample::before{content:"（"}
+.sample::after{content:"）"}
 .hero-art{
-  background:var(--accent);border:2px solid var(--ink);border-radius:26px;
-  padding:22px 22px 14px;color:#fff;transform:rotate(.6deg);
+  background:var(--accent);
+  padding:22px 22px 14px;color:#fff;
 }
 .hero-art svg{display:block;width:100%;height:auto}
-.hero-art figcaption{font-size:13.5px;color:#dfe3fb;padding:8px 2px 4px}
-.hero-points{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.hero-points span{
-  background:var(--paper);border:2px solid var(--ink);border-radius:12px;
-  padding:6px 13px;font-weight:700;font-size:14.5px;
-}
-.hero-points span:nth-child(1){box-shadow:3px 3px 0 var(--sun)}
-.hero-points span:nth-child(2){box-shadow:3px 3px 0 var(--pink-soft);border-color:var(--pink)}
-.hero-points span:nth-child(3){box-shadow:3px 3px 0 var(--sky-soft);border-color:var(--sky)}
 
 /* ---------- two columns: life / politics ---------- */
 .columns{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;padding:8px 0 6px}
 .col-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
 .col-head .no{
-  font-family:var(--head-font);font-weight:800;color:#fff;background:var(--coral);
-  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;
-  transform:translateY(6px) rotate(-4deg);font-size:17px;
+  font-family:var(--head-font);font-weight:800;color:var(--accent-deep);flex:none;
+  font-size:20px;line-height:1.2;border-bottom:3px solid var(--sun);padding-bottom:2px;
 }
-.col.politics .col-head .no{background:var(--accent)}
+.col.politics .col-head .no{color:var(--ink)}
 h2{font-family:var(--head-font);font-size:26px;margin:0 0 4px;font-weight:800}
 h3{font-size:18.5px;margin:0 0 4px;line-height:1.45}
 .sub{color:var(--muted);margin:0 0 18px}
@@ -134,41 +117,18 @@ h3{font-size:18.5px;margin:0 0 4px;line-height:1.45}
 }
 .metric .thumb svg{width:42px;height:42px}
 .topic .thumb{font-family:var(--head-font);font-size:32px;font-weight:800;color:var(--ink)}
-.t-indigo{background:var(--accent-soft)} .t-coral{background:var(--coral-soft)}
-.t-sun{background:var(--sun-soft)} .t-pink{background:var(--pink-soft)} .t-sky{background:var(--sky-soft)}
 .metric .body,.topic .body{min-width:0}
 .metric .q{display:block;font-weight:800;font-size:16.5px}
 .metric .num{display:block;font-family:var(--head-font);font-size:36px;font-weight:800;line-height:1.25;color:var(--accent-deep)}
 .metric .note{display:block;color:var(--muted);font-size:14px;line-height:1.55}
-.status{
-  display:inline-block;font-size:12.5px;font-weight:800;color:var(--accent);
-  border:1.5px solid currentColor;border-radius:7px;padding:0 8px;margin-bottom:6px;
-  transform:rotate(-1.2deg);background:#fff;
-}
+.status{display:inline-block;font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:6px}
 .status.discuss{color:var(--warn)}
-.status.undecided{color:var(--muted)}
-.impact{display:block;font-size:16px;color:#343a55}
+.impact{display:block;font-size:16px;color:#453b34}
 
 /* ---------- sections / flow ---------- */
 .section{padding:40px 0 8px}
 .section-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.section-head .rule{flex:1;border-top:3px dotted #b9bfe0;min-width:60px;transform:translateY(-6px)}
-.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin:20px 0 14px}
-.step{
-  position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);
-  padding:20px 18px 16px;
-}
-.step::before{
-  content:attr(data-step);position:absolute;top:-15px;left:16px;
-  font-family:var(--head-font);font-weight:800;font-size:14px;color:#fff;
-  background:var(--coral);border:2px solid var(--ink);border-radius:999px;padding:1px 12px;
-  transform:rotate(-2deg);
-}
-.step:nth-of-type(3)::before{background:var(--sun);color:var(--ink)}
-.step:nth-of-type(5)::before{background:var(--accent)}
-.step b{display:block;margin-bottom:5px;font-size:17px}
-.step p{margin:0;color:#343a55}
-.flow .arr{align-self:center;font-size:26px;color:var(--coral);font-weight:800}
+.section-head .rule{flex:1;border-top:2px solid var(--line);min-width:60px;transform:translateY(-6px)}
 
 /* ---------- categories ---------- */
 .grid10{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:20px 0 8px}
@@ -179,22 +139,14 @@ h3{font-size:18.5px;margin:0 0 4px;line-height:1.45}
 }
 .cat:hover{transform:translateY(-3px) rotate(-.4deg)}
 .cat .cat-no{font-family:var(--head-font);font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.08em}
-.cat .cat-mark{
-  position:absolute;right:10px;top:8px;font-family:var(--head-font);
-  font-size:30px;font-weight:800;line-height:1;opacity:.9;
-}
-.cat b{display:block;font-size:17.5px;margin-top:20px;line-height:1.4}
-.cat span{color:#454c68;font-size:13.5px;line-height:1.5;display:block;margin-top:3px}
+.cat b{display:block;font-size:17.5px;margin-top:6px;line-height:1.4}
+.cat span{color:var(--muted);font-size:13.5px;line-height:1.5;display:block;margin-top:3px}
 .cat .first{
-  display:inline-block;margin-top:9px;font-size:12px;font-weight:800;color:#fff;
-  background:var(--coral);border-radius:7px;padding:0 8px;transform:rotate(-1.5deg);
+  display:inline-block;margin-top:9px;font-size:12.5px;font-weight:800;color:var(--accent-deep);
+  border-bottom:2px solid var(--sun);padding-bottom:1px;
 }
-.cat.c0{background:var(--accent-soft)} .cat.c1{background:var(--coral-soft)}
-.cat.c2{background:var(--pink-soft)} .cat.c3{background:var(--sun-soft)}
-.cat.c4{background:var(--sky-soft)}
 
 /* ---------- sub pages ---------- */
-.page-head{padding:38px 0 6px}
 .controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:20px 0}
 .chip{
   border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 16px;font-weight:700;
@@ -234,19 +186,16 @@ th{width:130px;color:var(--accent-deep)}
   box-shadow:4px 4px 0 var(--accent-soft);
 }
 .person:hover{transform:translate(-2px,-2px)}
-.avatar{
-  flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);
-  display:grid;place-items:center;font-family:var(--head-font);font-weight:800;font-size:19px;
-}
+.person-icon{flex:none;width:44px;height:44px;display:grid;place-items:center}
+.person-icon svg{width:36px;height:36px}
 .person .who{flex:1;min-width:0}
 .party{color:var(--muted);font-size:14px}
-.party-dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);margin-right:6px;vertical-align:-1px}
 .relation{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:10px}
 svg text{font-family:inherit}
 
 footer{
-  margin-top:20px;background:var(--accent-deep);color:#e6e9fb;
-  border-top:3px dotted var(--sun);
+  margin-top:20px;background:#2a1c14;color:#f3ece5;
+  border-top:3px solid var(--sun);
 }
 .footer-inner{max-width:1220px;margin:0 auto;padding:30px 22px 36px;font-size:14.5px}
 .footer-inner .foot-logo{font-family:var(--head-font);font-weight:800;font-size:20px;color:#fff;margin-bottom:8px}
@@ -262,18 +211,10 @@ footer{
 @media(max-width:820px){
   .columns,.two{grid-template-columns:1fr}
   .grid10{grid-template-columns:repeat(2,1fr)}
-  .flow{grid-template-columns:1fr}
-  .flow .arr{transform:rotate(90deg);justify-self:center}
   .bar-row{grid-template-columns:112px 1fr 90px;gap:9px}
-  .bar{flex-wrap:wrap;gap:4px 12px;padding:10px 16px}
-  nav{margin-left:0}
-  nav button{padding:7px 8px;font-size:14px}
-  .logo{font-size:19px}.logo-mark{width:32px;height:32px}
   main{padding:0 16px 52px}
   .big{font-size:40px}
   .metric .num{font-size:30px}
-  .metric .thumb,.topic .thumb{width:58px;height:58px}
-  .topic .thumb{font-size:25px}
   .lead{font-size:16.5px}
   th{width:96px}
 }
@@ -286,11 +227,10 @@ footer{
 .col .metric:first-of-type .num{font-size:44px}
 .col .metric:first-of-type .thumb{width:88px;height:88px}
 .col .topic:first-of-type h3{font-size:22px}
-.col .topic:first-of-type .thumb{width:88px;height:88px;font-size:38px}
+.col .topic:first-of-type .thumb{width:88px;height:88px}
 @media(max-width:820px){
   .col .metric:first-of-type .num{font-size:34px}
   .col .metric:first-of-type .thumb,.col .topic:first-of-type .thumb{width:64px;height:64px}
-  .hero-points span{font-size:13.5px;padding:5px 10px}
   .hero-art{padding:16px 16px 10px}
 }
 
@@ -307,32 +247,13 @@ footer{
 }
 .view .lead{margin-bottom:8px}
 @media(max-width:480px){
-  .person{gap:10px;padding:12px}
-  .avatar{width:44px;height:44px;font-size:16px}
+  .person{gap:10px}
+  .person-icon{width:38px;height:38px}
   .grid10{gap:10px}
-  .cat{min-height:118px;padding:13px 12px}
-  .metric,.topic{gap:12px;padding:14px}
+  .metric,.topic{gap:12px}
 }
 
-/* ラウンド4: 可愛さの部品を盛りすぎたため、信頼感側へ戻す調整。
-   残す可愛さは丸い見出し・色面サムネイル・大きな数字・ロゴの円。
-   外すものはドット地・傾き・マーカーの重ね・淡色タイルの全面塗り。 */
-body{background:var(--bg)}
-.hero-art{transform:none;border-radius:20px}
 h1 .hl-coral{background:none;padding:0}
-.sample,.status,.cat .first,.step::before,.col-head .no{transform:none}
-.hero-points span{box-shadow:none!important;border-width:1.5px}
-.metric,.topic{box-shadow:3px 3px 0 var(--accent-soft)}
-.topic{box-shadow:3px 3px 0 var(--sun-soft)}
-.metric:hover,.topic:hover{transform:translateY(-2px)}
-.metric:hover{box-shadow:5px 5px 0 var(--accent-soft)}
-.topic:hover{box-shadow:5px 5px 0 var(--sun-soft)}
-.cat{background:var(--paper);border-top-width:7px}
-.cat.c0{border-top-color:var(--accent)} .cat.c1{border-top-color:var(--coral)}
-.cat.c2{border-top-color:var(--pink)} .cat.c3{border-top-color:var(--sun)}
-.cat.c4{border-top-color:var(--sky)}
-.cat:hover{transform:translateY(-3px)}
-.panel,.diet-card,.person{box-shadow:3px 3px 0 var(--accent-soft)}
 .chip:hover{transform:translateY(-1px)}
 
 /* ラウンド5: 外部批評のP0対応（スマホヘッダー・色の意味・記事の体裁） */
@@ -340,36 +261,15 @@ h1 .hl-coral{background:none;padding:0}
 nav button{min-height:44px}
 .metric .num,.big,.bar-row,.cat-no{font-variant-numeric:tabular-nums}
 .meta{display:block;color:var(--muted);font-size:13px;margin-top:6px}
-.status{background:var(--accent-soft)}
-.status.discuss{background:var(--sun-soft);color:var(--ink)}
-.fill{background:var(--sky)}
-.fill.tax{background:var(--accent)}
-.cat{border-top-color:#c9cede}
-.cat.priority.c0{border-top-color:var(--accent)}
-.cat.priority.c1{border-top-color:var(--coral)}
-.cat.priority.c2{border-top-color:var(--pink)}
-.cat.priority.c4{border-top-color:var(--sky)}
 .page-title{-webkit-box-decoration-break:clone;box-decoration-break:clone}
-@media(max-width:820px){
-  .bar{flex-wrap:nowrap;gap:10px;padding:8px 14px}
-  .logo{font-size:17px;gap:7px}
-  .logo-mark{width:30px;height:30px}
-  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:auto}
-  nav::-webkit-scrollbar{display:none}
-  nav button{white-space:nowrap;padding:8px 9px}
-  .cta{padding:8px 12px!important}
-}
 
 /* 本人フィードバック対応: 年収バーをトップへ、スマホはハンバーガーメニュー。
    PCは横並びナビ、スマホはロゴ＋メニューボタンだけを常時表示する。 */
-.menu-toggle{display:none}
+.menu-toggle,.header-politicians{display:none}
 .home-sim{
   display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr);gap:30px;align-items:center;
-  background:var(--paper);border:2px solid var(--ink);border-radius:22px;
-  padding:26px 28px;margin:6px 0 30px;box-shadow:6px 6px 0 var(--sun-soft);
 }
 .home-sim h2{font-size:clamp(24px,3vw,34px);line-height:1.35}
-.home-sim-copy p:last-child{color:#343a55;margin:8px 0 0}
 .home-sim-control label{font-size:17px}
 .home-sim-control input[type=range]{width:100%;height:44px}
 .home-sim-result{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:2px 0 8px}
@@ -384,127 +284,85 @@ nav button{min-height:44px}
 .detail-link:hover{text-decoration:underline}
 nav button[aria-current="page"]{background:var(--accent-soft)}
 nav button.cta[aria-current="page"]{background:var(--accent-deep)!important;box-shadow:inset 0 0 0 3px var(--sun)}
+/* スマホのヘッダーはロゴ・政治家一覧・メニューの3要素だけを常時表示する。
+   3要素とも折り返さず（flex:none + nowrap）、幅は下の480px指定で320pxにも収める。 */
 @media(max-width:820px){
-  .bar{position:relative;flex-wrap:nowrap;padding:8px 14px}
-  .menu-toggle{
-    display:grid;place-content:center;gap:5px;margin-left:auto;flex:none;
-    width:48px;height:48px;border:2px solid var(--ink);border-radius:13px;background:var(--paper);
+  .bar{position:relative;flex-wrap:nowrap;gap:10px;padding:8px 14px}
+  .logo{flex:none;font-size:16px;gap:7px}
+  .logo-mark{width:30px;height:30px}
+  .header-politicians{
+    display:block;flex:none;margin-left:auto;border:0;background:none;font-weight:800;
+    color:var(--accent-deep);padding:10px 4px;min-height:44px;white-space:nowrap;
   }
-  .menu-toggle span{display:block;width:22px;height:3px;border-radius:2px;background:var(--ink)}
+  .menu-toggle{display:flex;align-items:center;gap:6px;flex:none;height:48px;padding:0 10px;border:0;border-radius:0;background:none;font-weight:800;white-space:nowrap}
+  .menu-bars{display:grid;gap:4px;width:20px}
+  .menu-bars i{display:block;width:20px;height:3px;border-radius:2px;background:var(--ink)}
+  .menu-label{font-size:14px;line-height:1;white-space:nowrap}
   .menu-toggle[aria-expanded="true"]{background:var(--accent-soft)}
   nav{
     display:none;position:absolute;top:calc(100% + 2px);left:12px;right:12px;
-    margin:0;padding:10px;background:var(--paper);border:2px solid var(--ink);
-    border-radius:18px;box-shadow:6px 6px 0 var(--accent-soft);z-index:30;
+    margin:0;padding:10px;background:var(--paper);border:1px solid var(--line);
+    border-radius:12px;box-shadow:none;z-index:30;
   }
   nav.open{display:grid;grid-template-columns:1fr;gap:6px;overflow:visible}
   nav button{width:100%;text-align:left;white-space:normal;padding:13px 14px;font-size:16px}
   nav button[aria-current="page"]::after{display:none}
   .cta{text-align:left!important}
-  .home-sim{grid-template-columns:1fr;gap:14px;padding:22px 18px}
+  .home-sim{grid-template-columns:1fr;gap:14px}
   .home-sim-result{gap:6px 10px}
+}
+@media(max-width:480px){
+  .bar{padding:8px 10px;gap:6px}
+  .logo{font-size:15px;gap:5px}
+  .logo-mark{width:24px;height:24px}
+  .header-politicians{font-size:14px;padding:10px 2px}
+  .menu-toggle{padding:0 6px;gap:5px}
+  .menu-bars{width:18px}
+  .menu-bars i{width:18px}
+  .menu-label{font-size:13px}
+}
+/* 320px幅でもフォント差で溢れないよう、ごく狭い画面だけさらに細くする */
+@media(max-width:360px){
+  .bar{padding:8px;gap:5px}
+  .logo{font-size:14px;gap:4px}
+  .logo-mark{width:22px;height:22px}
+  .header-politicians{font-size:13px;padding:10px 1px}
+  .menu-toggle{padding:0 5px;gap:4px}
 }
 
 
-/* 本人フィードバック: 政治家一覧は常時濃い青にしない。
-   強調は白地＋枠＋影で行い、濃い青の塗りは現在表示中の画面だけに使う。 */
+/* 政治家一覧は常時塗らない。強調は山吹の下線で、塗りは現在表示中の画面だけに使う。 */
 nav button.cta{
   background:var(--paper)!important;color:var(--accent-deep)!important;
-  border:2px solid var(--ink);box-shadow:3px 3px 0 var(--sun);
+  border:0;box-shadow:none;border-bottom:3px solid var(--sun);border-radius:0;
 }
 nav button.cta:hover{background:var(--sun-soft)!important}
 nav button.cta[aria-current="page"]{
   background:var(--accent)!important;color:#fff!important;box-shadow:inset 0 0 0 3px var(--sun);
 }
-@media(max-width:820px){
-  .menu-toggle{
-    display:flex;align-items:center;gap:8px;width:auto;height:48px;padding:0 14px;
-    border-radius:999px;font-weight:800;
-  }
-  .menu-bars{display:grid;gap:4px}
-  .menu-bars i{display:block;width:20px;height:3px;border-radius:2px;background:var(--ink)}
-  .menu-label{font-size:14px;line-height:1}
-}
 
 
-/* 本人指摘: 点線で囲った「試作・数字はサンプル」の札はAIっぽいのでやめる。
-   注意書きは囲わず、普通の小さい文字で書く。 */
-.sample{
-  display:inline;background:none;border:0;border-radius:0;padding:0;
-  color:var(--muted);font-size:13px;font-weight:600;transform:none;
-}
-.sample::before{content:"（"}
-.sample::after{content:"）"}
 
-
-/* 本人指摘による配色の作り直し（2026-12-20）。
-   クリーム色の地＋多色はAIっぽい。色は役割で絞る:
-   白（地・約70%）／墨色（文字）／朱色（基調・主要導線と現在地）／山吹色（未定と小さな強調だけ）。
-   分類ごとの色分けはやめ、無彩色でそろえる。 */
-:root{
-  --ink:#211a16; --muted:#655c55; --line:#ddd5cf;
-  --bg:#ffffff; --paper:#ffffff; --soft:#f4f1ee;
-  --accent:#c93a12; --accent-deep:#9c2b0d; --accent-soft:#fdeee7;
-  --coral:#c93a12; --coral-soft:#fdeee7;
-  --sun:#e89b00; --sun-soft:#fff1d2;
-  --pink:#7a6f66; --pink-soft:#f1ece8;
-  --sky:#6f6a66; --sky-soft:#eeeeec;
-  --warn:#8a5200; --warn-soft:#fff1d2;
-}
-body{background:var(--bg)}
-header{background:rgba(255,255,255,.97)}
-.hero-art{background:var(--accent)}
-.hero-art figcaption{color:#ffe9df}
-.metric,.topic,.panel,.diet-card,.person{box-shadow:3px 3px 0 var(--soft)}
-.metric:hover,.topic:hover{box-shadow:5px 5px 0 var(--accent-soft)}
-.home-sim{box-shadow:6px 6px 0 var(--sun-soft)}
-.t-indigo,.t-coral,.t-sun,.t-pink,.t-sky{background:var(--soft)}
-.cat{border-top-color:#cfc6bf}
-.cat.priority{border-top-color:var(--accent)}
-.cat .first{background:var(--accent)}
+/* バーの色: 税金は朱、社会保険料などは無彩色 */
 .fill{background:#b9aca2}
 .fill.tax{background:var(--accent)}
-.status{background:var(--soft);color:var(--ink)}
-.status.discuss{background:var(--sun-soft);color:var(--ink)}
-footer{background:#2a1c14;border-top:3px solid var(--sun)}
-.section-head .rule{border-top:2px solid var(--line)}
-.step::before{background:var(--accent)}
-.step:nth-of-type(3)::before{background:var(--sun);color:var(--ink)}
-.step:nth-of-type(5)::before{background:var(--ink);color:#fff}
-.col.politics .col-head .no{background:var(--ink)}
-.hero-points span{border-color:var(--ink)}
 
 
 /* 企業サイトのシンプルさを取り入れる調整（2026-12-20）。
    情報を厳選し、余白と大きな文字で強弱を作る。カードの太い枠と影は外す。 */
 .hero{padding:64px 0 44px}
 h1{font-size:clamp(42px,6vw,72px)}
-.metric,.topic,.panel,.diet-card,.person,.home-sim,.bars,.relation{
-  border:1px solid var(--line);border-radius:14px;box-shadow:none;
-}
-.metric:hover,.topic:hover{transform:none;box-shadow:none;border-color:var(--ink)}
-.metric .thumb,.topic .thumb{border:0}
-.cat{border:1px solid var(--line);border-top-width:5px;border-radius:14px}
-.cat:hover{transform:none;border-color:var(--ink)}
+.metric:hover,.topic:hover{transform:none}
+.cat:hover{transform:none}
 .section{padding:52px 0 8px}
 .columns{gap:44px}
 
 
-/* 4人の批評を受けた調整: スマホの最初の画面に主役を入れる */
-.header-politicians{display:none}
+/* スマホの最初の画面に主役を入れる */
 @media(max-width:820px){
   .hero{padding:28px 0 20px}
   .hero-art{display:none}
-  .header-politicians{
-    display:block;margin-left:auto;border:0;background:none;font-weight:800;
-    color:var(--accent-deep);padding:10px 4px;min-height:44px;white-space:nowrap;
-  }
-  .menu-toggle{margin-left:2px}
-  .logo{font-size:16px}
 }
-
-.menu-label{white-space:nowrap}
-.menu-toggle{flex:none}
 
 
 /* サムネイルの丸い囲いと一文字をやめ、線だけの絵にする */
@@ -513,33 +371,15 @@ h1{font-size:clamp(42px,6vw,72px)}
 .col .metric:first-of-type .thumb,.col .topic:first-of-type .thumb{width:64px;height:64px}
 
 
-/* 本人方針: 基本は線だけ。四角や丸で囲うのはAIの特徴なのでやめる。
-   カードの囲いは外し、区切り線だけで並べる。ロゴと色は現状維持。 */
-.metric,.topic,.panel,.diet-card,.person,.home-sim,.bars,.relation,.cat{
-  border:0;border-radius:0;background:none;box-shadow:none;
-}
-.metric,.topic,.person{
-  border-top:1px solid var(--line);padding:18px 2px;margin:0;
-}
-.metric:hover,.topic:hover,.person:hover{border-color:var(--line);background:var(--soft)}
-.home-sim{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:26px 2px}
-.panel,.diet-card{border-top:1px solid var(--line);padding:18px 2px}
-.cat{border-top:1px solid var(--line);padding:16px 2px;min-height:0}
-.cat.priority{border-top:3px solid var(--accent)}
-.cat:hover{border-color:var(--line);background:var(--soft)}
-.status{border:0;background:none;padding:0;border-radius:0}
-.status.discuss{background:none;color:var(--warn)}
+/* 本人方針: 基本は線だけ。四角や丸で囲うのはAIの特徴なのでやめる。 */
+.cat{min-height:0}
 .chip{border:0;border-bottom:2px solid var(--line);border-radius:0;background:none}
 .chip[aria-pressed="true"]{background:none;color:var(--accent-deep);border-bottom-color:var(--accent);box-shadow:none}
-.menu-toggle{border:0;background:none;border-radius:0}
-nav button.cta{border:0;box-shadow:none;border-bottom:3px solid var(--sun);border-radius:0}
-nav button.cta:hover{background:var(--sun-soft)!important}
-.hero-art{border:0;border-radius:0}
 
 
 /* 本人訂正: カード自体は良い。AIっぽいのは枠線が見えることと謎の影。
    カードは薄い面の違いだけで示し、枠線と影は付けない。 */
-.metric,.topic,.person,.cat,.home-sim{
+.metric,.topic,.person,.cat,.home-sim,.panel,.diet-card,.bars,.relation{
   background:#faf7f4;border:0;box-shadow:none;border-radius:12px;
   padding:18px;margin:0 0 12px;
 }

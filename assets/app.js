@@ -2,18 +2,17 @@
 
 /* 試作データ。実データに置き換える際は data/current.json と同じ形で、
    出典URL・日付・前提条件を各項目に付けること（scripts/validate.mjs が検査する）。 */
-/* mark は分類を一目で見分けるための一文字。色は分類の識別だけに使う。 */
 const CATEGORIES = [
-  ['お金と仕事', 'お給料・税金・年金', true, 'tax', '円'],
-  ['住まいと暮らし', '家賃・電気・食べもの', true, 'housing', '家'],
-  ['健康と安心', '病院・薬・介護', true, 'health', '医'],
-  ['子育てと教育', '子育てのお金・学校', false, 'categories', '子'],
-  ['老後と家族', '老後のお金・相続', false, 'categories', '年'],
-  ['移動と地域', '電車・車・まち', false, 'categories', '駅'],
-  ['安全と災害', '地震・台風・詐欺', false, 'categories', '守'],
-  ['デジタルと情報', 'スマホ・AI・個人情報', false, 'categories', '情'],
-  ['環境とエネルギー', '気候・電気を作る方法', false, 'categories', '空'],
-  ['選挙と参加', '投票・自分の選挙区の議員', true, 'politicians', '票'],
+  ['お金と仕事', 'お給料・税金・年金', true, 'tax'],
+  ['住まいと暮らし', '家賃・電気・食べもの', true, 'housing'],
+  ['健康と安心', '病院・薬・介護', true, 'health'],
+  ['子育てと教育', '子育てのお金・学校', false, 'categories'],
+  ['老後と家族', '老後のお金・相続', false, 'categories'],
+  ['移動と地域', '電車・車・まち', false, 'categories'],
+  ['安全と災害', '地震・台風・詐欺', false, 'categories'],
+  ['デジタルと情報', 'スマホ・AI・個人情報', false, 'categories'],
+  ['環境とエネルギー', '気候・電気を作る方法', false, 'categories'],
+  ['選挙と参加', '投票・自分の選挙区の議員', true, 'politicians'],
 ];
 
 const TOPICS = [
@@ -114,8 +113,8 @@ document.addEventListener('click', (e) => {
 
 /* --- 生活テーマ10分類 --- */
 function renderCats(id) {
-  $(id).innerHTML = CATEGORIES.map(([name, sub, priority, view, mark], i) =>
-    `<button type="button" class="cat${priority ? ' priority c' + (i % 5) : ''}" data-go="${priority ? view : 'category'}" data-cat="${i}">` +
+  $(id).innerHTML = CATEGORIES.map(([name, sub, priority, view], i) =>
+    `<button type="button" class="cat${priority ? ' priority' : ''}" data-go="${priority ? view : 'category'}" data-cat="${i}">` +
     `<span class="cat-no">${String(i + 1).padStart(2, '0')}</span>` +
     `<b>${esc(name)}</b><span>${esc(sub)}</span>` +
     (priority ? '<span class="first">まずここ</span>' : '') +
@@ -208,19 +207,15 @@ $('dietList').innerHTML = TOPICS.map((t) =>
 ).join('');
 
 /* --- 政治家一覧 --- */
-/* 政党の識別は灰色の濃淡+政党名併記。サイトの基調色を政党色にしない。 */
-const PARTY_COLORS = { '政党1': '#343a55', '政党2': '#7a8199', '政党3': '#b9bfe0' };
-const AVATAR_BG = ['#e9ebf7', '#fde9e2', '#fdf0d2', '#fbe7ef'];
+/* 人物は線だけの絵で示し、名前と政党名は文字で書く。政党ごとの色分けはしない。 */
+const PERSON_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="6"/><path d="M10 42c2-8 7-12 14-12s12 4 14 12"/></svg>';
 function renderPeople(list) {
-  $('personList').innerHTML = list.map((p) => {
-    const initial = esc(p.name.replace('議員', ''));
-    const bg = AVATAR_BG[PEOPLE.indexOf(p) % AVATAR_BG.length];
-    const dot = PARTY_COLORS[p.party] || '#565d78';
-    return `<button type="button" class="person" data-person="${esc(p.name)}">` +
-      `<span class="avatar" style="background:${bg}" aria-hidden="true">${initial}</span>` +
-      `<span class="who"><b>${esc(p.name)}</b><br><span class="party">${esc(p.seat)}</span></span>` +
-      `<span><span class="party-dot" style="background:${dot}" aria-hidden="true"></span>${esc(p.party)} →</span></button>`;
-  }).join('');
+  $('personList').innerHTML = list.map((p) =>
+    `<button type="button" class="person" data-person="${esc(p.name)}">` +
+    `<span class="person-icon" aria-hidden="true">${PERSON_ICON}</span>` +
+    `<span class="who"><b>${esc(p.name)}</b><br><span class="party">${esc(p.seat)}</span></span>` +
+    `<span>${esc(p.party)} →</span></button>`
+  ).join('');
 }
 $('personList').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-person]');
