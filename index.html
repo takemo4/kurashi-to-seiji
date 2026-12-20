@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>くらしと政治 — 試作</title>
+<style>
+:root{
+  --ink:#17201c; --muted:#66706a; --line:#dfe5e1; --bg:#ffffff; --soft:#f4f7f5;
+  --accent:#0f6b4f; --accent-soft:#e7f2ed; --warn:#9a5b00; --warn-soft:#fff3df;
+  --blue:#2456a6; --red:#b03a2e; --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:10}
+.bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.02em;white-space:nowrap}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{border:0;background:none;padding:8px 10px;border-radius:999px;color:var(--ink)}
+nav button.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.cta{background:var(--accent)!important;color:#fff!important;font-weight:700;padding:8px 14px!important}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+.view{display:none}.view.active{display:block}
+.hero{padding:28px 0 22px;border-bottom:2px solid var(--ink)}
+.eyebrow{color:var(--accent);font-weight:700;font-size:14px}
+h1{font-size:clamp(32px,5.4vw,58px);line-height:1.18;margin:8px 0 12px;letter-spacing:-.02em}
+.lead{font-size:18px;color:#39443f;max-width:760px;margin:0}
+.sample{display:inline-block;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.columns{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border-bottom:1px solid var(--line)}
+.col{padding:26px 28px 30px 0}.col+.col{border-left:1px solid var(--line);padding-left:28px;padding-right:0}
+h2{font-size:24px;margin:0 0 6px} h3{font-size:18px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.metric{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:16px 4px}
+.metric:hover{background:var(--soft)}
+.metric .q{font-weight:700}
+.metric .num{font-size:34px;font-weight:800;line-height:1.2}
+.metric .note{color:var(--muted);font-size:14px}
+.topic{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:16px 4px}
+.topic:hover{background:var(--soft)}
+.status{font-size:13px;font-weight:800;color:var(--accent)}
+.status.discuss{color:var(--warn)} .status.undecided{color:var(--muted)}
+.impact{font-size:17px}
+.arrow{color:var(--accent);font-weight:800}
+.section{padding:34px 0;border-bottom:1px solid var(--line)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;margin-top:18px}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.step b{display:block;margin-bottom:4px}.step p{margin:0;color:#39443f}
+.flow .arr{align-self:center;font-size:24px;color:var(--accent);font-weight:800}
+.grid10{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:18px}
+.cat{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px;min-height:118px;background:#fff;text-align:left}
+.cat:hover{background:var(--soft)} .cat b{display:block;font-size:17px}.cat span{color:var(--muted);font-size:14px}
+.cat.priority{background:var(--accent-soft)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=range]{width:min(520px,100%)}
+.big{font-size:44px;font-weight:800;line-height:1.15}
+.bars{margin:18px 0}
+.bar-row{display:grid;grid-template-columns:170px 1fr 120px;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.track{height:12px;background:var(--soft);border-radius:999px;overflow:hidden}
+.fill{height:100%;background:var(--accent)} .fill.tax{background:var(--blue)} .fill.social{background:var(--accent)}
+.note{color:var(--muted);font-size:14px}
+.panel{background:var(--soft);border-radius:var(--radius);padding:18px;margin:18px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+.person{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:15px 4px}
+.person:hover{background:var(--soft)}
+.party{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:24px 20px;max-width:1180px;margin:0 auto}
+.back{border:0;background:none;color:var(--accent);font-weight:700;padding:0;margin-bottom:14px}
+svg text{font-family:inherit}
+@media(max-width:820px){
+  .columns,.two{grid-template-columns:1fr}.col+.col{border-left:0;padding-left:0}
+  .grid10{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);justify-self:center}
+  .bar-row{grid-template-columns:120px 1fr 96px}
+  nav button{padding:6px 7px;font-size:14px}.logo{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo">くらし<span>と</span>政治</div>
+  <nav>
+    <button data-view="home" class="active">トップ</button>
+    <button data-view="diet">国会</button>
+    <button data-view="categories">生活テーマ</button>
+    <button data-view="politicians" class="cta">政治家一覧を見る</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section id="view-home" class="view active">
+  <div class="hero">
+    <div class="eyebrow">国民のための政治プラットフォーム <span class="sample">試作・数字はサンプル</span></div>
+    <h1>政治は、あなたの生活の<br>どこに触れている？</h1>
+    <p class="lead">左はあなたの生活の数字。右は政治で今起きていること。その間にある「どう影響するか」を、短く、出典つきでつなぎます。</p>
+  </div>
+
+  <div class="columns">
+    <div class="col">
+      <h2>あなたの生活</h2>
+      <p class="sub">数字の前提は、数字のすぐそばに書きます。</p>
+      <button class="metric" data-go="tax">
+        <div class="q">今、自分が払っている税金と社会保険料</div>
+        <div class="num">年 約91万円</div>
+        <div class="note">年収420万円（中央値の推計）の会社員・独身・扶養なしの概算。内訳とシミュレーターへ →</div>
+      </button>
+      <button class="metric" data-go="housing">
+        <div class="q">東京都で一人暮らしの家賃</div>
+        <div class="num">月 約8.5万円</div>
+        <div class="note">サンプル値。広さ・築年数・駅からの距離の条件つきで表示します。土地の値段の地図へ →</div>
+      </button>
+      <button class="metric" data-go="health">
+        <div class="q">病院の窓口で払う割合</div>
+        <div class="num">3割</div>
+        <div class="note">一般的な会社員の場合。年齢や収入で変わります。自分の割合へ →</div>
+      </button>
+      <button class="metric" data-go="tax">
+        <div class="q">一人あたりの固定費</div>
+        <div class="num">月 約13万円</div>
+        <div class="note">家賃・光熱費・通信費などのサンプル合計。何が入っているかへ →</div>
+      </button>
+    </div>
+
+    <div class="col">
+      <h2>政治で今起きていること</h2>
+      <p class="sub">選挙の時期だけではなく、常に見える場所に置きます。</p>
+      <button class="topic" data-go="diet">
+        <div class="status discuss">議論中</div>
+        <h3>医療費の負担割合をどうするか</h3>
+        <div class="impact">決まれば、病院の窓口で払う金額が変わります。</div>
+      </button>
+      <button class="topic" data-go="diet">
+        <div class="status discuss">議論中</div>
+        <h3>給料から引かれる金額をどうするか</h3>
+        <div class="impact">決まれば、手取りが変わります。</div>
+      </button>
+      <button class="topic" data-go="diet">
+        <div class="status">決まったこと</div>
+        <h3>子育て支援の金額と開始時期</h3>
+        <div class="impact">いつから、誰に、いくら届くかを確認できます。</div>
+      </button>
+      <button class="topic" data-go="politicians">
+        <div class="status">いつでも</div>
+        <h3>政治家一覧を見る</h3>
+        <div class="impact">政党ごとの分類、公約、プロフィール、関係図へ →</div>
+      </button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>決まったことは、生活にどう届く？</h2>
+    <p class="sub">このサイトの中心は、このつながりです。難しい言葉ではなく、誰に・いつから・いくら変わるかで書きます。</p>
+    <div class="flow">
+      <div class="step"><b>1. 国会で議論・決定</b><p>医療費の負担割合の見直しが議論されています。まだ決まっていません。</p></div>
+      <div class="arr">→</div>
+      <div class="step"><b>2. 制度が変わる</b><p>決まれば、年齢や収入の区分ごとに窓口負担の割合が変わります。</p></div>
+      <div class="arr">→</div>
+      <div class="step"><b>3. あなたの生活</b><p>病院で1万円の医療を受けた時の支払いが、3,000円からどう変わるかで見せます。</p></div>
+    </div>
+    <p class="note">決まったこと、政府や政党が言っていること、推測は分けて書きます。要約の根拠になった原文へ1タップで行ける形にします。</p>
+  </div>
+
+  <div class="section">
+    <h2>今・これから・過去の要約</h2>
+    <p class="sub">扱うのは今の生活と今の議題が中心です。過去は、なぜ今こうなっているかを理解するための要約だけを置きます。</p>
+    <div class="flow">
+      <div class="step"><b>今</b><p>あなたの生活の数字と、国会で議論されているテーマを常に見せます。</p></div>
+      <div class="arr">→</div>
+      <div class="step"><b>これから</b><p>決まった場合に何がどう変わる可能性があるかを、可能性として分けて書きます。予測を事実のように書きません。</p></div>
+      <div class="arr">→</div>
+      <div class="step"><b>過去の要約</b><p>制度が今の形になった経緯を短くまとめ、詳しい記録は出典へ案内します。</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>生活テーマ10分類</h2>
+    <p class="sub">全部を一面に。色が付いた4つが、最初の画面で目に入る身近なテーマです。</p>
+    <div class="grid10" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- TAX -->
+<section id="view-tax" class="view">
+  <button class="back" data-go="home">← トップへ</button>
+  <div class="eyebrow">お金と仕事</div>
+  <h1>今、自分が払っている税金と社会保険料</h1>
+  <p class="lead">給料から引かれるものは、全部が税金ではありません。所得税・住民税は税金、健康保険料・厚生年金保険料・雇用保険料は社会保険料です。</p>
+  <div class="panel">
+    <label for="income"><b>年収</b>　<span id="incomeLabel">420万円</span>（中央値の推計くらい）</label><br>
+    <input id="income" type="range" min="150" max="1000" step="10" value="420">
+    <div class="note">会社員・独身・扶養なし・40歳未満の概算です。入力は保存しません。試作のため計算は簡略化しています。</div>
+  </div>
+  <div class="big" id="totalPay">年 約91万円</div>
+  <p class="sub" id="monthlyPay">月にすると約7.6万円です。</p>
+  <div class="bars" id="taxBars"></div>
+  <div class="two">
+    <div class="panel"><h3>この数字が変わる時</h3><p>税率や保険料率、控除の金額が変わると、この概算も変わります。国会で議論されている変更は、決まったかどうかを分けて表示します。</p></div>
+    <div class="panel"><h3>出典と前提</h3><p>本番では、国税庁・自治体・日本年金機構などの一次情報と、計算式、前提条件、更新日をここに示します。</p></div>
+  </div>
+</section>
+
+<!-- HOUSING -->
+<section id="view-housing" class="view">
+  <button class="back" data-go="home">← トップへ</button>
+  <div class="eyebrow">住まいと暮らし</div>
+  <h1>家賃と土地の値段</h1>
+  <p class="lead">家賃の平均は、広さや築年数で大きく変わります。条件を数字のそばに書いて、自分の住む地域で見られるようにします。</p>
+  <div class="controls" id="regionChips"></div>
+  <div class="big" id="rentBig">月 約8.5万円</div>
+  <p class="sub" id="rentNote">東京都・一人暮らし向け・サンプル値です。</p>
+  <div class="section">
+    <h2>土地の値段の上がり下がり</h2>
+    <p class="sub">本番では日本地図の中で、地域ごとの変化と出典を見られる形にします。試作では地域別の棒で示します。</p>
+    <div class="bars" id="landBars"></div>
+  </div>
+  <div class="panel"><h3>政治とのつながり</h3><p>住宅支援、固定資産税、空き家対策、都市計画が、住まいの費用に関わります。決まったことと議論中のことを分けて表示します。</p></div>
+</section>
+
+<!-- HEALTH -->
+<section id="view-health" class="view">
+  <button class="back" data-go="home">← トップへ</button>
+  <div class="eyebrow">健康と安心</div>
+  <h1>病院の窓口で、何割払う？</h1>
+  <p class="lead">補助の総額よりも、自分の支払い割合の方がピンときます。年齢や収入の区分で変わることを、その場で見せます。</p>
+  <div class="controls" id="ageChips"></div>
+  <div class="big" id="copayBig">3割</div>
+  <p class="sub" id="copayNote">1万円の医療を受けた場合、窓口では3,000円です。サンプル表示です。</p>
+  <div class="panel"><h3>高額になった時</h3><p>医療費が高額な月には、支払いに上限が設けられる仕組みがあります。収入の区分ごとの上限を、金額で見せます。</p></div>
+  <div class="panel"><h3>政治とのつながり</h3><p>負担割合や上限は制度で決まります。見直しが議論されている時は、誰の支払いがどう変わるかを、決まる前と決まった後で分けて書きます。</p></div>
+</section>
+
+<!-- DIET -->
+<section id="view-diet" class="view">
+  <button class="back" data-go="home">← トップへ</button>
+  <div class="eyebrow">国会で今議論されていること</div>
+  <h1>生活の言葉で、3つだけ。</h1>
+  <p class="lead">議題の言葉そのままではなく、あなたの生活のどこに触れるかで見出しを作ります。</p>
+  <div id="dietList"></div>
+  <p class="note">テーマの選び方の基準は公開します。決まったこと、言われていること、推測を分け、出典と原文への導線を付けます。</p>
+</section>
+
+<!-- CATEGORIES -->
+<section id="view-categories" class="view">
+  <button class="back" data-go="home">← トップへ</button>
+  <div class="eyebrow">生活テーマ</div>
+  <h1>10分類、全部ここに。</h1>
+  <p class="lead">身近なところから入って、必要な時に広げられます。どのテーマから入っても、読む順番は同じです。</p>
+  <div class="grid10" id="catGrid2"></div>
+  <div class="panel"><h3>どのページも同じ順番</h3><p>何が起きているか → 今どこまで進んだか → 誰が何と言っているか（同じ条件で並べる）→ 次に何が起きるか → 出典。</p></div>
+</section>
+
+<!-- POLITICIANS -->
+<section id="view-politicians" class="view">
+  <button class="back" data-go="home">← トップへ</button>
+  <div class="eyebrow">政治家を見る <span class="sample">試作・人物はサンプル</span></div>
+  <h1>誰が国会議員なのか、分かるように。</h1>
+  <p class="lead">政党で分類し、公約とプロフィールへすぐ飛べる形にします。関係図の線は、確かめられる事実だけに引きます。</p>
+  <div class="controls" id="partyChips"></div>
+  <div class="two">
+    <div><h2>一覧</h2><div id="personList"></div></div>
+    <div>
+      <h2>関係図</h2>
+      <p class="sub">同じ政党、同じ委員会、共同で出した法案など、根拠のある関係だけを表示します。</p>
+      <svg viewBox="0 0 420 300" width="100%" role="img" aria-label="政治家の関係図の試作">
+        <line x1="110" y1="80" x2="300" y2="70" stroke="#0f6b4f" stroke-width="2"/>
+        <line x1="110" y1="80" x2="210" y2="210" stroke="#2456a6" stroke-width="2"/>
+        <line x1="300" y1="70" x2="210" y2="210" stroke="#999" stroke-width="2" stroke-dasharray="5 5"/>
+        <circle cx="110" cy="80" r="34" fill="#e7f2ed"/><circle cx="300" cy="70" r="34" fill="#e7f2ed"/><circle cx="210" cy="210" r="34" fill="#eef2fb"/>
+        <text x="110" y="85" text-anchor="middle" font-size="14">議員A</text>
+        <text x="300" y="75" text-anchor="middle" font-size="14">議員B</text>
+        <text x="210" y="215" text-anchor="middle" font-size="14">議員C</text>
+        <text x="205" y="58" text-anchor="middle" font-size="12" fill="#0f6b4f">同じ政党</text>
+        <text x="128" y="155" font-size="12" fill="#2456a6">同じ委員会</text>
+        <text x="268" y="150" font-size="12" fill="#666">共同提出</text>
+      </svg>
+      <div class="panel" id="personDetail"><h3>議員を選んでください</h3><p>公約、プロフィール、発言、投票結果への導線をここに出します。</p></div>
+    </div>
+  </div>
+  <p class="note">本番では公式情報から取り、出典と取得日を付けます。顔写真は利用条件が確認できたものだけを使い、私生活の情報は載せません。</p>
+</section>
+</main>
+
+<footer>
+  くらしと政治（試作）／目的は、国民の政治参画意識を上げ、日本の政治をより良くすることです。<br>
+  特定の政党・政治家を推したり批判したりしません。出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。表示中の数字と人物は試作サンプルです。
+</footer>
+
+<script>
+const views=document.querySelectorAll('.view');
+function go(name){
+  views.forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.view));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+const cats=[
+ ['お金と仕事','お給料・税金・年金',1,'tax'],['住まいと暮らし','家賃・電気・食べもの',1,'housing'],
+ ['健康と安心','病院・薬・介護',1,'health'],['子育てと教育','子育てのお金・学校',0,'categories'],
+ ['老後と家族','老後のお金・相続',0,'categories'],['移動と地域','電車・車・まち',0,'categories'],
+ ['安全と災害','地震・台風・詐欺',0,'categories'],['デジタルと情報','スマホ・AI・個人情報',0,'categories'],
+ ['環境とエネルギー','気候・電気を作る方法',0,'categories'],['選挙と参加','投票・自分の選挙区の議員',1,'politicians']
+];
+function renderCats(id){
+  document.getElementById(id).innerHTML=cats.map(c=>
+   `<button class="cat ${c[2]?'priority':''}" onclick="go('${c[3]}')"><b>${c[0]}</b><span>${c[1]}</span></button>`).join('');
+}
+renderCats('catGrid');renderCats('catGrid2');
+
+/* Tax simulator: simplified prototype model */
+const income=document.getElementById('income');
+function fmt(n){return Math.round(n).toLocaleString('ja-JP')}
+function calcTax(){
+  const man=+income.value, yen=man*10000;
+  document.getElementById('incomeLabel').textContent=man+'万円';
+  const health=yen*0.04925, pension=Math.min(yen,7800000)*0.0915, employ=yen*0.005;
+  const taxable=Math.max(0,yen*0.72-480000-(health+pension+employ));
+  const incomeTax=taxable*(taxable<1950000?0.05:taxable<3300000?0.10:0.20)*1.021;
+  const resident=taxable*0.10+5000;
+  const rows=[
+    ['所得税（税金）',incomeTax,'tax'],['住民税（税金）',resident,'tax'],
+    ['健康保険料（社会保険料）',health,'social'],['厚生年金保険料（社会保険料）',pension,'social'],
+    ['雇用保険料（社会保険料）',employ,'social']
+  ];
+  const total=rows.reduce((s,r)=>s+r[1],0), max=Math.max(...rows.map(r=>r[1]));
+  document.getElementById('totalPay').textContent='年 約'+fmt(total/10000)+'万円';
+  document.getElementById('monthlyPay').textContent='月にすると約'+fmt(total/12/10000*10)/10+'万円です。手取りは年 約'+fmt((yen-total)/10000)+'万円の概算です。';
+  document.getElementById('taxBars').innerHTML=rows.map(r=>
+   `<div class="bar-row"><div>${r[0]}</div><div class="track"><div class="fill ${r[2]}" style="width:${r[1]/max*100}%"></div></div><div>年 約${fmt(r[1]/10000)}万円</div></div>`).join('');
+}
+income.oninput=calcTax;calcTax();
+
+/* Housing */
+const regions=[['東京都',8.5],['大阪府',6.2],['愛知県',5.8],['福岡県',5.4],['北海道',5.0]];
+document.getElementById('regionChips').innerHTML=regions.map((r,i)=>
+ `<button class="chip ${i===0?'active':''}" onclick="setRegion(this,'${r[0]}',${r[1]})">${r[0]}</button>`).join('');
+function setRegion(btn,name,val){
+  document.querySelectorAll('#regionChips .chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');
+  document.getElementById('rentBig').textContent='月 約'+val+'万円';
+  document.getElementById('rentNote').textContent=name+'・一人暮らし向け・サンプル値です。位置情報は許可を得た時だけ使い、保存しません。';
+}
+const land=[['東京圏',4.2],['大阪圏',2.8],['名古屋圏',2.1],['地方圏',0.6]];
+document.getElementById('landBars').innerHTML=land.map(r=>
+ `<div class="bar-row"><div>${r[0]}</div><div class="track"><div class="fill" style="width:${r[1]/4.2*100}%"></div></div><div>前年比 +${r[1]}%</div></div>`).join('')+
+ '<p class="note">サンプル値。本番では地価公示などの一次情報と日付を示します。</p>';
+
+/* Health */
+const ages=[['小学校入学前',2],['一般',3],['70〜74歳',2],['75歳以上',1]];
+document.getElementById('ageChips').innerHTML=ages.map((a,i)=>
+ `<button class="chip ${i===1?'active':''}" onclick="setAge(this,${a[1]})">${a[0]}</button>`).join('');
+function setAge(btn,rate){
+  document.querySelectorAll('#ageChips .chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');
+  document.getElementById('copayBig').textContent=rate+'割';
+  document.getElementById('copayNote').textContent='1万円の医療を受けた場合、窓口では'+fmt(rate*1000)+'円です。収入の区分で変わる場合があります。サンプル表示です。';
+}
+
+/* Diet topics */
+const topics=[
+ ['議論中','discuss','医療費の負担割合をどうするか','誰に: 病院にかかる人全員','いつから: まだ決まっていません','どう変わる: 窓口で払う割合が変わる可能性があります','未定: 対象の年齢・収入区分と開始時期'],
+ ['議論中','discuss','給料から引かれる金額をどうするか','誰に: 給料をもらって働く人','いつから: まだ決まっていません','どう変わる: 手取りの金額が変わる可能性があります','未定: 税率・控除・保険料率のどれを変えるか'],
+ ['決まったこと','','子育て支援の金額と開始時期','誰に: 子育て中の世帯','いつから: 決まった開始時期を表示します','どう変わる: 受け取る金額が変わります','未定: 手続きの詳細は公式案内へ']
+];
+document.getElementById('dietList').innerHTML=topics.map(t=>
+ `<div class="section"><div class="status ${t[1]}">${t[0]}</div><h2>${t[2]}</h2>
+  <table>${t.slice(3).map(r=>{const p=r.split(': ');return `<tr><th style="width:130px">${p[0]}</th><td>${p.slice(1).join(': ')}</td></tr>`}).join('')}</table>
+  <p class="note">出典: 本番では議案情報・会議録などの一次情報と、要約の根拠になった原文へのリンクをここに置きます。</p></div>`).join('');
+
+/* Politicians: sample persons only */
+const people=[
+ ['議員A','政党1','東京都・衆議院','公約の要約（サンプル）: 生活費に関わる税と社会保険料の見直しを掲げています。'],
+ ['議員B','政党1','大阪府・衆議院','公約の要約（サンプル）: 子育て支援の拡充を掲げています。'],
+ ['議員C','政党2','全国比例・参議院','公約の要約（サンプル）: 医療費負担の見直しを掲げています。'],
+ ['議員D','政党3','北海道・参議院','公約の要約（サンプル）: 地域の交通維持を掲げています。']
+];
+const parties=['すべて','政党1','政党2','政党3'];
+document.getElementById('partyChips').innerHTML=parties.map((p,i)=>
+ `<button class="chip ${i===0?'active':''}" onclick="filterParty(this,'${p}')">${p}</button>`).join('');
+function renderPeople(list){
+  document.getElementById('personList').innerHTML=list.map(p=>
+   `<button class="person" onclick="showPerson('${p[0]}')"><span><b>${p[0]}</b><br><span class="party">${p[2]}</span></span><span>${p[1]} →</span></button>`).join('');
+}
+function filterParty(btn,party){
+  document.querySelectorAll('#partyChips .chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');
+  renderPeople(party==='すべて'?people:people.filter(p=>p[1]===party));
+}
+function showPerson(name){
+  const p=people.find(x=>x[0]===name);
+  document.getElementById('personDetail').innerHTML=
+   `<h3>${p[0]}（${p[1]}）</h3><p>${p[2]}</p><p>${p[3]}</p>
+    <p class="note">本番では、公式プロフィール、公約の原文、国会での発言、投票結果へ飛べるようにします。要約と原文は分けます。</p>`;
+}
+renderPeople(people);
+</script>
+</body>
+</html>
