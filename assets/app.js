@@ -40,11 +40,11 @@ const PEOPLE = [
   { name: '議員D', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
 ];
 
-const VIEWS = ['home', 'tax', 'housing', 'health', 'diet', 'categories', 'politicians'];
+const VIEWS = ['home', 'tax', 'housing', 'health', 'diet', 'categories', 'category', 'politicians'];
 const TITLES = {
   home: 'くらしと政治 — 試作', tax: '税金と社会保険料 | くらしと政治',
   housing: '家賃と土地の値段 | くらしと政治', health: '医療費の負担割合 | くらしと政治',
-  diet: '国会で今議論されていること | くらしと政治', categories: '生活テーマ10分類 | くらしと政治',
+  diet: '国会で今議論されていること | くらしと政治', categories: '生活テーマ10分類 | くらしと政治', category: '生活テーマ | くらしと政治',
   politicians: '政治家一覧 | くらしと政治',
 };
 
@@ -97,13 +97,25 @@ document.addEventListener('click', (e) => {
   const navBtn = e.target.closest('nav button[data-view]');
   if (navBtn) { go(navBtn.dataset.view); return; }
   const goBtn = e.target.closest('[data-go]');
-  if (goBtn) go(goBtn.dataset.go);
+  if (goBtn) {
+    if (goBtn.dataset.go === 'category') {
+      const [name, sub] = CATEGORIES[Number(goBtn.dataset.cat)];
+      $('catDetailTitle').textContent = name;
+      $('catDetailSub').textContent = sub;
+      $('catDetailTopic').textContent = name + 'に関わる今の議題';
+    }
+    go(goBtn.dataset.go);
+    if (goBtn.dataset.topic !== undefined) {
+      const card = document.getElementById('topic-' + goBtn.dataset.topic);
+      if (card) card.scrollIntoView({ block: 'start' });
+    }
+  }
 });
 
 /* --- 生活テーマ10分類 --- */
 function renderCats(id) {
   $(id).innerHTML = CATEGORIES.map(([name, sub, priority, view, mark], i) =>
-    `<button type="button" class="cat${priority ? ' priority c' + (i % 5) : ''}" data-go="${view}">` +
+    `<button type="button" class="cat${priority ? ' priority c' + (i % 5) : ''}" data-go="${priority ? view : 'category'}" data-cat="${i}">` +
     `<span class="cat-no">${String(i + 1).padStart(2, '0')}</span>` +
     `<span class="cat-mark" aria-hidden="true">${esc(mark)}</span>` +
     `<b>${esc(name)}</b><span>${esc(sub)}</span>` +
@@ -179,7 +191,7 @@ $('landBars').innerHTML = LAND.map(([name, value]) =>
   `<div class="bar-row"><div>${esc(name)}</div>` +
   `<div class="track" aria-hidden="true"><div class="fill" style="width:${(value / 4.2 * 100).toFixed(1)}%"></div></div>` +
   `<div>前年比 +${value}%</div></div>`).join('') +
-  '<p class="note">サンプル値。本番では地価公示などの一次情報と日付を示します。</p>';
+  '<p class="note">サンプル値。出典：未設定。</p>';
 
 chipGroup('ageChips', AGES, 1, ([, rate]) => {
   $('copayBig').textContent = rate + '割';
@@ -190,10 +202,10 @@ chipGroup('ageChips', AGES, 1, ([, rate]) => {
 
 /* --- 国会テーマ --- */
 $('dietList').innerHTML = TOPICS.map((t) =>
-  `<article class="diet-card"><p class="status ${t.cls}">${esc(t.status)}</p><h3>${esc(t.title)}</h3>` +
+  `<article class="diet-card" id="topic-${TOPICS.indexOf(t)}"><p class="status ${t.cls}">${esc(t.status)}</p><h3>${esc(t.title)}</h3>` +
   '<table>' + t.rows.map(([k, v]) =>
     `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('') + '</table>' +
-  '<p class="note">出典: 本番では議案情報・会議録などの一次情報と、要約の根拠になった原文へのリンクをここに置きます。</p></article>'
+  '<p class="note">サンプル表示。出典：未設定。</p></article>'
 ).join('');
 
 /* --- 政治家一覧 --- */
@@ -218,7 +230,7 @@ $('personList').addEventListener('click', (e) => {
   if (!p) return;
   $('personDetail').innerHTML =
     `<h3>${esc(p.name)}（${esc(p.party)}）</h3><p>${esc(p.seat)}</p><p>${esc(p.pledge)}</p>` +
-    '<p class="note">本番では、公式プロフィール、公約の原文、国会での発言、投票結果へ飛べるようにします。要約と原文は分けます。</p>';
+    '<p class="note">サンプル表示。出典：未設定。</p>';
   if (window.innerWidth < 820) $('personDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 chipGroup('partyChips', [['すべて'], ...[...new Set(PEOPLE.map((p) => p.party))].map((p) => [p])], 0,
