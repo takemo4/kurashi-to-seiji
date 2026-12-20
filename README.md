@@ -19,6 +19,8 @@
 ## 構成
 
 - `index.html` — サイト本体（PCを意識し、スマートフォンにも対応）
+- `assets/styles.css` / `assets/app.js` — 見た目と動き
 - `data/current.json` — 現在扱うテーマと生活の数字（試作データ）
-- `scripts/fetch-diet.mjs` — 国会会議録検索システムのAPIから取得するスクリプトの雛形
-- `docs/architecture.md` — データ更新とデータベースの設計メモ
+- `scripts/fetch-diet.mjs` — 国会会議録検索システムの公式APIから会議一覧を取得する
+- `scripts/validate.mjs` — 公開前ゲート。出典・日付・前提が揃わない実データの公開を止める
+- `docs/architecture.md` — 自動化とデータベースの設計メモ（情報源ごとの取得方法、MCPの使い分け、人の判断が残る所）
