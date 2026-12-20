@@ -63,6 +63,7 @@ function go(name, { focus = true } = {}) {
     else b.removeAttribute('aria-current');
   });
   document.title = TITLES[name];
+  if (typeof closeMenu === 'function' && document.getElementById('siteNav')) closeMenu();
   if (location.hash !== '#' + name) history.pushState(null, '', '#' + name);
   window.scrollTo({ top: 0 });
   if (focus) {
@@ -72,6 +73,25 @@ function go(name, { focus = true } = {}) {
 }
 window.addEventListener('popstate', () =>
   go(location.hash.replace('#', '') || 'home', { focus: false }));
+window.addEventListener('hashchange', () =>
+  go(location.hash.replace('#', '') || 'home', { focus: false }));
+
+/* --- スマホ用ハンバーガーメニュー --- */
+const menuToggle = $('menuToggle');
+const siteNav = $('siteNav');
+function closeMenu() {
+  siteNav.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'メニューを開く');
+}
+menuToggle.addEventListener('click', () => {
+  const open = siteNav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeMenu();
+});
 
 document.addEventListener('click', (e) => {
   const navBtn = e.target.closest('nav button[data-view]');
@@ -94,10 +114,13 @@ renderCats('catGrid');
 renderCats('catGrid2');
 
 /* --- 税金・社会保険料シミュレーター（簡略化した試作モデル） --- */
-function calcTax() {
-  const man = Number($('income').value);
+function calcTax(source) {
+  const man = Number(source.value);
   const yen = man * 10000;
+  $('income').value = man;
+  $('homeIncome').value = man;
   $('incomeLabel').textContent = man + '万円';
+  $('homeIncomeLabel').textContent = man + '万円';
   const health = yen * 0.04925;
   const pension = Math.min(yen, 7800000) * 0.0915;
   const employ = yen * 0.005;
@@ -115,6 +138,10 @@ function calcTax() {
   const total = rows.reduce((s, r) => s + r[1], 0);
   const max = Math.max(...rows.map((r) => r[1]));
   $('totalPay').textContent = '年 約' + fmt(total / 10000) + '万円';
+  $('homeTotalPay').textContent = '年 約' + fmt(total / 10000) + '万円';
+  $('homeMonthlyPay').textContent =
+    '月にすると約' + (Math.round(total / 12 / 1000) / 10) + '万円／手取りは年 約' +
+    fmt((yen - total) / 10000) + '万円';
   $('monthlyPay').textContent =
     '月にすると約' + (Math.round(total / 12 / 1000) / 10) + '万円です。' +
     '手取りは年 約' + fmt((yen - total) / 10000) + '万円の概算です。';
@@ -123,8 +150,9 @@ function calcTax() {
     `<div class="track" aria-hidden="true"><div class="fill ${cls}" style="width:${(value / max * 100).toFixed(1)}%"></div></div>` +
     `<div>年 約${fmt(value / 10000)}万円</div></div>`).join('');
 }
-$('income').addEventListener('input', calcTax);
-calcTax();
+$('income').addEventListener('input', (e) => calcTax(e.target));
+$('homeIncome').addEventListener('input', (e) => calcTax(e.target));
+calcTax($('income'));
 
 /* --- 選択ボタン群（aria-pressed で状態を示す） --- */
 function chipGroup(containerId, items, initialIndex, onSelect) {
