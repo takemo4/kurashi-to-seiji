@@ -150,8 +150,10 @@ function calcTax(source) {
     `<div class="track" aria-hidden="true"><div class="fill ${cls}" style="width:${(value / max * 100).toFixed(1)}%"></div></div>` +
     `<div>年 約${fmt(value / 10000)}万円</div></div>`).join('');
 }
-$('income').addEventListener('input', (e) => calcTax(e.target));
-$('homeIncome').addEventListener('input', (e) => calcTax(e.target));
+for (const id of ['income', 'homeIncome']) {
+  $(id).addEventListener('input', (e) => calcTax(e.target));
+  $(id).addEventListener('change', (e) => calcTax(e.target));
+}
 calcTax($('income'));
 
 /* --- 選択ボタン群（aria-pressed で状態を示す） --- */
