@@ -1,0 +1,185 @@
+'use strict';
+
+/* 試作データ。実データに置き換える際は data/current.json と同じ形で、
+   出典URL・日付・前提条件を各項目に付けること（scripts/validate.mjs が検査する）。 */
+const CATEGORIES = [
+  ['お金と仕事', 'お給料・税金・年金', true, 'tax'],
+  ['住まいと暮らし', '家賃・電気・食べもの', true, 'housing'],
+  ['健康と安心', '病院・薬・介護', true, 'health'],
+  ['子育てと教育', '子育てのお金・学校', false, 'categories'],
+  ['老後と家族', '老後のお金・相続', false, 'categories'],
+  ['移動と地域', '電車・車・まち', false, 'categories'],
+  ['安全と災害', '地震・台風・詐欺', false, 'categories'],
+  ['デジタルと情報', 'スマホ・AI・個人情報', false, 'categories'],
+  ['環境とエネルギー', '気候・電気を作る方法', false, 'categories'],
+  ['選挙と参加', '投票・自分の選挙区の議員', true, 'politicians'],
+];
+
+const TOPICS = [
+  { status: '議論中', cls: 'discuss', title: '医療費の負担割合をどうするか',
+    rows: [['誰に', '病院にかかる人全員'], ['いつから', 'まだ決まっていません'],
+           ['どう変わる', '窓口で払う割合が変わる可能性があります'], ['未定', '対象の年齢・収入区分と開始時期']] },
+  { status: '議論中', cls: 'discuss', title: '給料から引かれる金額をどうするか',
+    rows: [['誰に', '給料をもらって働く人'], ['いつから', 'まだ決まっていません'],
+           ['どう変わる', '手取りの金額が変わる可能性があります'], ['未定', '税率・控除・保険料率のどれを変えるか']] },
+  { status: '決まったこと', cls: '', title: '子育て支援の金額と開始時期',
+    rows: [['誰に', '子育て中の世帯'], ['いつから', '決まった開始時期を表示します'],
+           ['どう変わる', '受け取る金額が変わります'], ['未定', '手続きの詳細は公式案内へ']] },
+];
+
+const REGIONS = [['東京都', 8.5], ['大阪府', 6.2], ['愛知県', 5.8], ['福岡県', 5.4], ['北海道', 5.0]];
+const LAND = [['東京圏', 4.2], ['大阪圏', 2.8], ['名古屋圏', 2.1], ['地方圏', 0.6]];
+const AGES = [['小学校入学前', 2], ['一般', 3], ['70〜74歳', 2], ['75歳以上', 1]];
+
+/* 人物はサンプル。実在の議員を載せる際は公式情報と出典・取得日を付ける。 */
+const PEOPLE = [
+  { name: '議員A', party: '政党1', seat: '東京都・衆議院', pledge: '公約の要約（サンプル）: 生活費に関わる税と社会保険料の見直しを掲げています。' },
+  { name: '議員B', party: '政党1', seat: '大阪府・衆議院', pledge: '公約の要約（サンプル）: 子育て支援の拡充を掲げています。' },
+  { name: '議員C', party: '政党2', seat: '全国比例・参議院', pledge: '公約の要約（サンプル）: 医療費負担の見直しを掲げています。' },
+  { name: '議員D', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
+];
+
+const VIEWS = ['home', 'tax', 'housing', 'health', 'diet', 'categories', 'politicians'];
+const TITLES = {
+  home: 'くらしと政治 — 試作', tax: '税金と社会保険料 | くらしと政治',
+  housing: '家賃と土地の値段 | くらしと政治', health: '医療費の負担割合 | くらしと政治',
+  diet: '国会で今議論されていること | くらしと政治', categories: '生活テーマ10分類 | くらしと政治',
+  politicians: '政治家一覧 | くらしと政治',
+};
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Math.round(n).toLocaleString('ja-JP');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* --- 画面遷移（ハッシュで深いリンクと戻るボタンに対応） --- */
+function go(name, { focus = true } = {}) {
+  if (!VIEWS.includes(name)) name = 'home';
+  document.querySelectorAll('.view').forEach((v) =>
+    v.classList.toggle('active', v.id === 'view-' + name));
+  document.querySelectorAll('nav button[data-view]').forEach((b) => {
+    if (b.dataset.view === name) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  document.title = TITLES[name];
+  if (location.hash !== '#' + name) history.pushState(null, '', '#' + name);
+  window.scrollTo({ top: 0 });
+  if (focus) {
+    const heading = document.querySelector('#view-' + name + ' h1, #view-' + name + ' .page-title');
+    if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+  }
+}
+window.addEventListener('popstate', () =>
+  go(location.hash.replace('#', '') || 'home', { focus: false }));
+
+document.addEventListener('click', (e) => {
+  const navBtn = e.target.closest('nav button[data-view]');
+  if (navBtn) { go(navBtn.dataset.view); return; }
+  const goBtn = e.target.closest('[data-go]');
+  if (goBtn) go(goBtn.dataset.go);
+});
+
+/* --- 生活テーマ10分類 --- */
+function renderCats(id) {
+  $(id).innerHTML = CATEGORIES.map(([name, sub, priority, view]) =>
+    `<button type="button" class="cat${priority ? ' priority' : ''}" data-go="${view}">` +
+    `<b>${esc(name)}</b><span>${esc(sub)}</span></button>`).join('');
+}
+renderCats('catGrid');
+renderCats('catGrid2');
+
+/* --- 税金・社会保険料シミュレーター（簡略化した試作モデル） --- */
+function calcTax() {
+  const man = Number($('income').value);
+  const yen = man * 10000;
+  $('incomeLabel').textContent = man + '万円';
+  const health = yen * 0.04925;
+  const pension = Math.min(yen, 7800000) * 0.0915;
+  const employ = yen * 0.005;
+  const taxable = Math.max(0, yen * 0.72 - 480000 - (health + pension + employ));
+  const rate = taxable < 1950000 ? 0.05 : taxable < 3300000 ? 0.10 : 0.20;
+  const incomeTax = taxable * rate * 1.021;
+  const resident = taxable * 0.10 + 5000;
+  const rows = [
+    ['所得税（税金）', incomeTax, 'tax'],
+    ['住民税（税金）', resident, 'tax'],
+    ['健康保険料（社会保険料）', health, ''],
+    ['厚生年金保険料（社会保険料）', pension, ''],
+    ['雇用保険料（社会保険料）', employ, ''],
+  ];
+  const total = rows.reduce((s, r) => s + r[1], 0);
+  const max = Math.max(...rows.map((r) => r[1]));
+  $('totalPay').textContent = '年 約' + fmt(total / 10000) + '万円';
+  $('monthlyPay').textContent =
+    '月にすると約' + (Math.round(total / 12 / 1000) / 10) + '万円です。' +
+    '手取りは年 約' + fmt((yen - total) / 10000) + '万円の概算です。';
+  $('taxBars').innerHTML = rows.map(([label, value, cls]) =>
+    `<div class="bar-row"><div>${esc(label)}</div>` +
+    `<div class="track" aria-hidden="true"><div class="fill ${cls}" style="width:${(value / max * 100).toFixed(1)}%"></div></div>` +
+    `<div>年 約${fmt(value / 10000)}万円</div></div>`).join('');
+}
+$('income').addEventListener('input', calcTax);
+calcTax();
+
+/* --- 選択ボタン群（aria-pressed で状態を示す） --- */
+function chipGroup(containerId, items, initialIndex, onSelect) {
+  const box = $(containerId);
+  box.innerHTML = items.map((item, i) =>
+    `<button type="button" class="chip" data-index="${i}" aria-pressed="${i === initialIndex}">${esc(item[0])}</button>`).join('');
+  box.addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    box.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    onSelect(items[Number(btn.dataset.index)]);
+  });
+}
+
+chipGroup('regionChips', REGIONS, 0, ([name, value]) => {
+  $('rentBig').textContent = '月 約' + value + '万円';
+  $('rentNote').textContent = name + '・一人暮らし向け・サンプル値です。位置情報は許可を得た時だけ使い、保存しません。';
+});
+
+$('landBars').innerHTML = LAND.map(([name, value]) =>
+  `<div class="bar-row"><div>${esc(name)}</div>` +
+  `<div class="track" aria-hidden="true"><div class="fill" style="width:${(value / 4.2 * 100).toFixed(1)}%"></div></div>` +
+  `<div>前年比 +${value}%</div></div>`).join('') +
+  '<p class="note">サンプル値。本番では地価公示などの一次情報と日付を示します。</p>';
+
+chipGroup('ageChips', AGES, 1, ([, rate]) => {
+  $('copayBig').textContent = rate + '割';
+  $('copayNote').textContent =
+    '1万円の医療を受けた場合、窓口では' + fmt(rate * 1000) + '円です。' +
+    '収入の区分で変わる場合があります。サンプル表示です。';
+});
+
+/* --- 国会テーマ --- */
+$('dietList').innerHTML = TOPICS.map((t) =>
+  `<div class="section"><p class="status ${t.cls}">${esc(t.status)}</p><h3>${esc(t.title)}</h3>` +
+  '<table>' + t.rows.map(([k, v]) =>
+    `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('') + '</table>' +
+  '<p class="note">出典: 本番では議案情報・会議録などの一次情報と、要約の根拠になった原文へのリンクをここに置きます。</p></div>'
+).join('');
+
+/* --- 政治家一覧 --- */
+function renderPeople(list) {
+  $('personList').innerHTML = list.map((p) =>
+    `<button type="button" class="person" data-person="${esc(p.name)}">` +
+    `<span><b>${esc(p.name)}</b><br><span class="party">${esc(p.seat)}</span></span>` +
+    `<span>${esc(p.party)} →</span></button>`).join('');
+}
+$('personList').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-person]');
+  if (!btn) return;
+  const p = PEOPLE.find((x) => x.name === btn.dataset.person);
+  if (!p) return;
+  $('personDetail').innerHTML =
+    `<h3>${esc(p.name)}（${esc(p.party)}）</h3><p>${esc(p.seat)}</p><p>${esc(p.pledge)}</p>` +
+    '<p class="note">本番では、公式プロフィール、公約の原文、国会での発言、投票結果へ飛べるようにします。要約と原文は分けます。</p>';
+});
+chipGroup('partyChips', [['すべて'], ...[...new Set(PEOPLE.map((p) => p.party))].map((p) => [p])], 0,
+  ([party]) => renderPeople(party === 'すべて' ? PEOPLE : PEOPLE.filter((p) => p.party === party)));
+renderPeople(PEOPLE);
+
+/* 初期表示（ハッシュがあればその画面） */
+go(location.hash.replace('#', '') || 'home', { focus: false });
