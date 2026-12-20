@@ -111,6 +111,27 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
     if (!e.next_check) errors.push(`data/numbers.json ${e.id} next_check がありません`);
     if (!e.formula_location) errors.push(`data/numbers.json ${e.id} formula_location がありません`);
   }
+  const budget = ledger.national_budget_2026;
+  if (!budget) {
+    errors.push('data/numbers.json national_budget_2026 がありません');
+  } else {
+    const expTotal = (budget.expenditure ?? []).reduce((sum, x) => sum + x.amount_oku_yen, 0);
+    if (expTotal !== budget.total_oku_yen) {
+      errors.push(`国の歳出の合計 ${expTotal}億円が総額 ${budget.total_oku_yen}億円と合いません`);
+    }
+    const other = (budget.expenditure ?? []).find((x) => x.id === 'other');
+    const otherTotal = (other?.components ?? []).reduce((sum, x) => sum + x.amount_oku_yen, 0);
+    if (!other || otherTotal !== other.amount_oku_yen) {
+      errors.push(`「その他」の中身の合計 ${otherTotal}億円が、その他の額と合いません`);
+    }
+    const revTotal = (budget.revenue ?? []).reduce((sum, x) => sum + x.amount_oku_yen, 0);
+    if (Math.abs(revTotal - budget.total_oku_yen) > 1) {
+      errors.push(`国の歳入の合計 ${revTotal}億円が、総額との四捨五入の差（1億円以内）を超えています`);
+    }
+    if (!budget.status || !(budget.unknowns ?? []).length) {
+      errors.push('国の予算には status（計画か実績か）と unknowns（分かっていないこと）が必要です');
+    }
+  }
   if (errors.length) {
     console.error('検証で止めました:\n- ' + errors.join('\n- '));
     process.exit(1);
