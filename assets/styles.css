@@ -435,3 +435,41 @@ nav button.cta[aria-current="page"]{
 }
 .sample::before{content:"（"}
 .sample::after{content:"）"}
+
+
+/* 本人指摘による配色の作り直し（2026-12-20）。
+   クリーム色の地＋多色はAIっぽい。色は役割で絞る:
+   白（地・約70%）／墨色（文字）／朱色（基調・主要導線と現在地）／山吹色（未定と小さな強調だけ）。
+   分類ごとの色分けはやめ、無彩色でそろえる。 */
+:root{
+  --ink:#211a16; --muted:#655c55; --line:#ddd5cf;
+  --bg:#ffffff; --paper:#ffffff; --soft:#f4f1ee;
+  --accent:#c93a12; --accent-deep:#9c2b0d; --accent-soft:#fdeee7;
+  --coral:#c93a12; --coral-soft:#fdeee7;
+  --sun:#e89b00; --sun-soft:#fff1d2;
+  --pink:#7a6f66; --pink-soft:#f1ece8;
+  --sky:#6f6a66; --sky-soft:#eeeeec;
+  --warn:#8a5200; --warn-soft:#fff1d2;
+}
+body{background:var(--bg)}
+header{background:rgba(255,255,255,.97)}
+.hero-art{background:var(--accent)}
+.hero-art figcaption{color:#ffe9df}
+.metric,.topic,.panel,.diet-card,.person{box-shadow:3px 3px 0 var(--soft)}
+.metric:hover,.topic:hover{box-shadow:5px 5px 0 var(--accent-soft)}
+.home-sim{box-shadow:6px 6px 0 var(--sun-soft)}
+.t-indigo,.t-coral,.t-sun,.t-pink,.t-sky{background:var(--soft)}
+.cat{border-top-color:#cfc6bf}
+.cat.priority{border-top-color:var(--accent)}
+.cat .first{background:var(--accent)}
+.fill{background:#b9aca2}
+.fill.tax{background:var(--accent)}
+.status{background:var(--soft);color:var(--ink)}
+.status.discuss{background:var(--sun-soft);color:var(--ink)}
+footer{background:#2a1c14;border-top:3px solid var(--sun)}
+.section-head .rule{border-top:2px solid var(--line)}
+.step::before{background:var(--accent)}
+.step:nth-of-type(3)::before{background:var(--sun);color:var(--ink)}
+.step:nth-of-type(5)::before{background:var(--ink);color:#fff}
+.col.politics .col-head .no{background:var(--ink)}
+.hero-points span{border-color:var(--ink)}
