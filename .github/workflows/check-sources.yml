@@ -1,0 +1,33 @@
+name: Check official sources
+
+on:
+  schedule:
+    # 毎月1日 09:00 JST（UTC 00:00）。出典先への負荷を考え月1回に留める。
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 出典URLの到達確認と変更検知
+        run: node scripts/check-sources.mjs
+      - name: 変更・到達失敗があればIssueで知らせる（自動では書き換えない）
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="公式出典の確認が必要です（数字と計算式の台帳）"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -z "$existing" ]; then
+            gh issue create --title "$title" --body "data/numbers.json の出典に変更検知または到達失敗がありました。公式文書を確認し、必要なら台帳の値・最終確認日・変更履歴を更新してください。Actionsのログ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
