@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>くらしと政治 — 試作</title>
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%232b3a8f'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f2c14e' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c24327'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261220-12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css?v=20261220-13">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -46,24 +46,24 @@
         <g font-family="inherit" font-weight="800">
           <rect x="30" y="52" width="132" height="34" rx="10" fill="#fff"/>
           <text x="96" y="75" text-anchor="middle" font-size="16" fill="#7a2408">家賃</text>
-          <rect x="138" y="92" width="118" height="34" rx="10" fill="#fdf0d2"/>
-          <text x="197" y="115" text-anchor="middle" font-size="16" fill="#1d2138">給与明細</text>
+          <rect x="138" y="92" width="118" height="34" rx="10" fill="#fff"/>
+          <text x="197" y="115" text-anchor="middle" font-size="16" fill="#211a16">給与明細</text>
           <rect x="296" y="34" width="92" height="34" rx="10" fill="#fff"/>
           <text x="342" y="57" text-anchor="middle" font-size="16" fill="#7a2408">議論中</text>
         </g>
-        <path d="M30 218h360" stroke="#f0b8a3" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/>
+        <path d="M30 218h360" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/>
       </svg>
     </figure>
   </div>
 
   <section class="home-sim" aria-labelledby="homeSimTitle">
-    <div class="home-sim-copy">
+    <div>
       <p class="section-label">触ってみる</p>
       <h2 id="homeSimTitle">年収を動かすと、払う金額が変わる</h2>
     </div>
     <div class="home-sim-control">
-      <label for="homeIncome"><b>年収</b>　<span id="homeIncomeLabel">420万円</span></label>
-      <input id="homeIncome" type="range" min="150" max="1000" step="10" value="420">
+      <label for="homeIncome"><b>年収</b>　<span id="homeIncomeLabel">420万円</span> <span class="note">（中央値くらい）</span></label>
+      <input id="homeIncome" type="range" min="150" max="1200" step="10" value="420">
       <div class="home-sim-result" aria-live="polite">
         <span>税金と社会保険料</span>
         <strong id="homeTotalPay">年 約91万円</strong>
@@ -136,7 +136,7 @@
   <p class="lead">給料から引かれるものは、全部が税金ではありません。所得税・住民税は税金、健康保険料・厚生年金保険料・雇用保険料は社会保険料です。</p>
   <div class="panel">
     <label for="income"><b>年収</b>　<span id="incomeLabel">420万円</span>（中央値の推計くらい）</label><br>
-    <input id="income" type="range" min="150" max="1000" step="10" value="420">
+    <input id="income" type="range" min="150" max="1200" step="10" value="420">
     <span class="note">会社員・独身・扶養なし・40歳未満の概算です。入力は保存しません。試作のため計算は簡略化しています。</span>
   </div>
   <div class="big" id="totalPay">年 約91万円</div>
@@ -216,16 +216,16 @@
     <div>
       <h2>関係図</h2>
       <div class="relation"><svg viewBox="0 0 420 300" width="100%" role="img" aria-label="政治家の関係図の試作">
-        <line x1="110" y1="80" x2="300" y2="70" stroke="#565d78" stroke-width="2.5"/>
-        <line x1="110" y1="80" x2="210" y2="210" stroke="#565d78" stroke-width="2" stroke-dasharray="7 5"/>
-        <line x1="300" y1="70" x2="210" y2="210" stroke="#999" stroke-width="2" stroke-dasharray="5 5"/>
-        <circle cx="110" cy="80" r="34" fill="#e9ebf7"/><circle cx="300" cy="70" r="34" fill="#e9ebf7"/><circle cx="210" cy="210" r="34" fill="#fdf0d2"/>
+        <line x1="110" y1="80" x2="300" y2="70" stroke="#211a16" stroke-width="2.5"/>
+        <line x1="110" y1="80" x2="210" y2="210" stroke="#655c55" stroke-width="2" stroke-dasharray="7 5"/>
+        <line x1="300" y1="70" x2="210" y2="210" stroke="#a89c92" stroke-width="2" stroke-dasharray="5 5"/>
+        <circle cx="110" cy="80" r="34" fill="#faf7f4" stroke="#655c55" stroke-width="1.5"/><circle cx="300" cy="70" r="34" fill="#faf7f4" stroke="#655c55" stroke-width="1.5"/><circle cx="210" cy="210" r="34" fill="#faf7f4" stroke="#655c55" stroke-width="1.5"/>
         <text x="110" y="85" text-anchor="middle" font-size="14">議員A</text>
         <text x="300" y="75" text-anchor="middle" font-size="14">議員B</text>
         <text x="210" y="215" text-anchor="middle" font-size="14">議員C</text>
-        <text x="205" y="58" text-anchor="middle" font-size="12" fill="#343a55">同じ政党（実線）</text>
-        <text x="128" y="155" font-size="12" fill="#343a55">同じ委員会（破線）</text>
-        <text x="268" y="150" font-size="12" fill="#666">共同提出（点線）</text>
+        <text x="205" y="58" text-anchor="middle" font-size="12" fill="#211a16">同じ政党（実線）</text>
+        <text x="128" y="155" font-size="12" fill="#211a16">同じ委員会（破線）</text>
+        <text x="268" y="150" font-size="12" fill="#655c55">共同提出（点線）</text>
       </svg></div>
       <div class="panel" id="personDetail"><h3>議員を選んでください</h3><p>公約、プロフィール、発言、投票結果への導線をここに出します。</p></div>
     </div>
@@ -240,6 +240,6 @@
   特定の政党・政治家を推したり批判したりしません。出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。表示中の数字と人物は試作サンプルです。
 </div></footer>
 
-<script src="assets/app.js?v=20261220-12" defer></script>
+<script src="assets/app.js?v=20261220-13" defer></script>
 </body>
 </html>
