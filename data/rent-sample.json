@@ -1,0 +1,245 @@
+{
+  "is_sample": true,
+  "note": "形を示すための仮の数字です。実際の家賃ではありません。一次確認できる家賃の実数が定まるまで、実数として扱いません。",
+  "unit": "月額・万円",
+  "assumptions": "一人暮らし向けを想定。広さ・築年数・駅からの距離の条件はまだ示せていません",
+  "source_url": null,
+  "source_date": null,
+  "values": [
+    {
+      "prefecture_code": 1,
+      "prefecture": "北海道",
+      "value_man_yen": 5.0
+    },
+    {
+      "prefecture_code": 2,
+      "prefecture": "青森県",
+      "value_man_yen": 4.2
+    },
+    {
+      "prefecture_code": 3,
+      "prefecture": "岩手県",
+      "value_man_yen": 4.3
+    },
+    {
+      "prefecture_code": 4,
+      "prefecture": "宮城県",
+      "value_man_yen": 5.2
+    },
+    {
+      "prefecture_code": 5,
+      "prefecture": "秋田県",
+      "value_man_yen": 4.0
+    },
+    {
+      "prefecture_code": 6,
+      "prefecture": "山形県",
+      "value_man_yen": 4.2
+    },
+    {
+      "prefecture_code": 7,
+      "prefecture": "福島県",
+      "value_man_yen": 4.5
+    },
+    {
+      "prefecture_code": 8,
+      "prefecture": "茨城県",
+      "value_man_yen": 5.0
+    },
+    {
+      "prefecture_code": 9,
+      "prefecture": "栃木県",
+      "value_man_yen": 4.8
+    },
+    {
+      "prefecture_code": 10,
+      "prefecture": "群馬県",
+      "value_man_yen": 4.7
+    },
+    {
+      "prefecture_code": 11,
+      "prefecture": "埼玉県",
+      "value_man_yen": 6.4
+    },
+    {
+      "prefecture_code": 12,
+      "prefecture": "千葉県",
+      "value_man_yen": 6.2
+    },
+    {
+      "prefecture_code": 13,
+      "prefecture": "東京都",
+      "value_man_yen": 8.5
+    },
+    {
+      "prefecture_code": 14,
+      "prefecture": "神奈川県",
+      "value_man_yen": 7.2
+    },
+    {
+      "prefecture_code": 15,
+      "prefecture": "新潟県",
+      "value_man_yen": 4.6
+    },
+    {
+      "prefecture_code": 16,
+      "prefecture": "富山県",
+      "value_man_yen": 4.5
+    },
+    {
+      "prefecture_code": 17,
+      "prefecture": "石川県",
+      "value_man_yen": 4.8
+    },
+    {
+      "prefecture_code": 18,
+      "prefecture": "福井県",
+      "value_man_yen": 4.4
+    },
+    {
+      "prefecture_code": 19,
+      "prefecture": "山梨県",
+      "value_man_yen": 4.6
+    },
+    {
+      "prefecture_code": 20,
+      "prefecture": "長野県",
+      "value_man_yen": 4.8
+    },
+    {
+      "prefecture_code": 21,
+      "prefecture": "岐阜県",
+      "value_man_yen": 4.9
+    },
+    {
+      "prefecture_code": 22,
+      "prefecture": "静岡県",
+      "value_man_yen": 5.4
+    },
+    {
+      "prefecture_code": 23,
+      "prefecture": "愛知県",
+      "value_man_yen": 5.8
+    },
+    {
+      "prefecture_code": 24,
+      "prefecture": "三重県",
+      "value_man_yen": 4.8
+    },
+    {
+      "prefecture_code": 25,
+      "prefecture": "滋賀県",
+      "value_man_yen": 5.2
+    },
+    {
+      "prefecture_code": 26,
+      "prefecture": "京都府",
+      "value_man_yen": 5.9
+    },
+    {
+      "prefecture_code": 27,
+      "prefecture": "大阪府",
+      "value_man_yen": 6.2
+    },
+    {
+      "prefecture_code": 28,
+      "prefecture": "兵庫県",
+      "value_man_yen": 5.6
+    },
+    {
+      "prefecture_code": 29,
+      "prefecture": "奈良県",
+      "value_man_yen": 5.0
+    },
+    {
+      "prefecture_code": 30,
+      "prefecture": "和歌山県",
+      "value_man_yen": 4.3
+    },
+    {
+      "prefecture_code": 31,
+      "prefecture": "鳥取県",
+      "value_man_yen": 3.9
+    },
+    {
+      "prefecture_code": 32,
+      "prefecture": "島根県",
+      "value_man_yen": 3.9
+    },
+    {
+      "prefecture_code": 33,
+      "prefecture": "岡山県",
+      "value_man_yen": 4.7
+    },
+    {
+      "prefecture_code": 34,
+      "prefecture": "広島県",
+      "value_man_yen": 5.1
+    },
+    {
+      "prefecture_code": 35,
+      "prefecture": "山口県",
+      "value_man_yen": 4.3
+    },
+    {
+      "prefecture_code": 36,
+      "prefecture": "徳島県",
+      "value_man_yen": 4.2
+    },
+    {
+      "prefecture_code": 37,
+      "prefecture": "香川県",
+      "value_man_yen": 4.5
+    },
+    {
+      "prefecture_code": 38,
+      "prefecture": "愛媛県",
+      "value_man_yen": 4.4
+    },
+    {
+      "prefecture_code": 39,
+      "prefecture": "高知県",
+      "value_man_yen": 4.1
+    },
+    {
+      "prefecture_code": 40,
+      "prefecture": "福岡県",
+      "value_man_yen": 5.4
+    },
+    {
+      "prefecture_code": 41,
+      "prefecture": "佐賀県",
+      "value_man_yen": 4.1
+    },
+    {
+      "prefecture_code": 42,
+      "prefecture": "長崎県",
+      "value_man_yen": 4.3
+    },
+    {
+      "prefecture_code": 43,
+      "prefecture": "熊本県",
+      "value_man_yen": 4.6
+    },
+    {
+      "prefecture_code": 44,
+      "prefecture": "大分県",
+      "value_man_yen": 4.4
+    },
+    {
+      "prefecture_code": 45,
+      "prefecture": "宮崎県",
+      "value_man_yen": 4.1
+    },
+    {
+      "prefecture_code": 46,
+      "prefecture": "鹿児島県",
+      "value_man_yen": 4.2
+    },
+    {
+      "prefecture_code": 47,
+      "prefecture": "沖縄県",
+      "value_man_yen": 5.0
+    }
+  ]
+}

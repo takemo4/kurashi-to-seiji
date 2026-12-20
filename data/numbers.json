@@ -1,0 +1,277 @@
+{
+  "version": "2026-12-20",
+  "note": "数字と計算式の台帳。フロントの計算はこの値を読む（読めない時は app.js 内の同じ値を使う）。値の変更は、公式出典を確認した人がこのファイルと変更履歴を更新する。自動取得で計算式を書き換えない理由は docs/numbers-ledger.md に書く。",
+  "parameters": {
+    "health_insurance_employee_rate": 0.04925,
+    "child_support_employee_rate": 0.00115,
+    "pension_employee_rate": 0.0915,
+    "pension_standard_remuneration_cap_monthly": 650000,
+    "employment_insurance_employee_rate": 0.005,
+    "resident_tax_rate": 0.1,
+    "resident_tax_flat_annual": 5000,
+    "reconstruction_surtax_rate": 0.021,
+    "resident_basic_deduction": 430000
+  },
+  "salary_deduction_brackets_2026": [
+    {
+      "up_to": 2200000,
+      "flat": 740000
+    },
+    {
+      "up_to": 3600000,
+      "rate": 0.3,
+      "plus": 80000
+    },
+    {
+      "up_to": 6600000,
+      "rate": 0.2,
+      "plus": 440000
+    },
+    {
+      "up_to": 8500000,
+      "rate": 0.1,
+      "plus": 1100000
+    },
+    {
+      "up_to": null,
+      "flat": 1950000
+    }
+  ],
+  "basic_deduction_2026": [
+    {
+      "total_income_up_to": 4890000,
+      "amount": 1040000
+    },
+    {
+      "total_income_up_to": 6550000,
+      "amount": 670000
+    },
+    {
+      "total_income_up_to": 23500000,
+      "amount": 620000
+    },
+    {
+      "total_income_up_to": null,
+      "amount": 480000
+    }
+  ],
+  "income_tax_brackets": [
+    {
+      "up_to": 1949000,
+      "rate": 0.05,
+      "deduction": 0
+    },
+    {
+      "up_to": 3299000,
+      "rate": 0.1,
+      "deduction": 97500
+    },
+    {
+      "up_to": 6949000,
+      "rate": 0.2,
+      "deduction": 427500
+    },
+    {
+      "up_to": 8999000,
+      "rate": 0.23,
+      "deduction": 636000
+    },
+    {
+      "up_to": 17999000,
+      "rate": 0.33,
+      "deduction": 1536000
+    },
+    {
+      "up_to": 39999000,
+      "rate": 0.4,
+      "deduction": 2796000
+    },
+    {
+      "up_to": null,
+      "rate": 0.45,
+      "deduction": 4796000
+    }
+  ],
+  "entries": [
+    {
+      "id": "health_insurance_rate_tokyo",
+      "item": "健康保険料率（協会けんぽ・東京都）本人負担",
+      "value": "4.925%（全体9.85%の折半）",
+      "unit": "%",
+      "assumptions": "協会けんぽ東京都、40歳未満（介護保険料なし）。都道府県と加入する保険で変わる",
+      "source_name": "全国健康保険協会（協会けんぽ）都道府県毎の保険料率",
+      "source_url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/",
+      "source_update_frequency": "年1回（3月分から改定）",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-02",
+      "formula_location": "data/numbers.json parameters.health_insurance_employee_rate → assets/app.js calcTax",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "令和8年度・東京都9.85%（本人4.925%）を確認して台帳化"
+        }
+      ],
+      "source_hash": "7f998063a4d6d49c"
+    },
+    {
+      "id": "child_support_rate",
+      "item": "子ども・子育て支援金率 本人負担",
+      "value": "0.115%（全体0.23%の折半）",
+      "unit": "%",
+      "assumptions": "令和8年4月分から。健康保険料と合わせて徴収",
+      "source_name": "全国健康保険協会（協会けんぽ）都道府県毎の保険料率",
+      "source_url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/",
+      "source_update_frequency": "年1回程度",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-02",
+      "formula_location": "data/numbers.json parameters.child_support_employee_rate → assets/app.js calcTax",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "内訳に新規追加（従来の概算には入っていなかった）"
+        }
+      ],
+      "source_hash": "7f998063a4d6d49c"
+    },
+    {
+      "id": "pension_rate",
+      "item": "厚生年金保険料率 本人負担と標準報酬月額の上限",
+      "value": "9.15%（全体18.3%の折半）、標準報酬月額の上限65万円",
+      "unit": "%・円",
+      "assumptions": "上限は2027年9月から段階的に引き上げ予定のため、次回確認を早める",
+      "source_name": "日本年金機構 厚生年金保険の保険料",
+      "source_url": "https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html",
+      "source_update_frequency": "料率は固定（平成29年9月〜）。上限は法改正時",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-08",
+      "formula_location": "data/numbers.json parameters.pension_* → assets/app.js calcTax",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "18.3%固定・上限65万円を確認して台帳化"
+        }
+      ],
+      "source_hash": "8ddcf9006b3ba527"
+    },
+    {
+      "id": "employment_insurance_rate",
+      "item": "雇用保険料率（一般の事業）労働者負担",
+      "value": "0.5%（5/1,000）",
+      "unit": "%",
+      "assumptions": "一般の事業。農林水産・清酒製造と建設は率が違う",
+      "source_name": "厚生労働省 令和8年度の雇用保険料率について",
+      "source_url": "https://jsite.mhlw.go.jp/yamagata-roudoukyoku/koyouhoken-20260316.html",
+      "source_update_frequency": "年1回（4月1日適用）",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-03",
+      "formula_location": "data/numbers.json parameters.employment_insurance_employee_rate → assets/app.js calcTax",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "令和8年度・一般の事業5/1,000を確認して台帳化"
+        }
+      ],
+      "source_hash": "700b3507c8098717"
+    },
+    {
+      "id": "income_tax_brackets",
+      "item": "所得税の税率（速算表）と復興特別所得税",
+      "value": "5〜45%の7段階、復興特別所得税は所得税額の2.1%",
+      "unit": "%",
+      "assumptions": "分離課税を除く。令和9年分以後は復興1.1%＋防衛特別所得税1%で合計2.1%は同じ",
+      "source_name": "国税庁 No.2260 所得税の税率",
+      "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+      "source_update_frequency": "税制改正時（年1回確認）",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-01",
+      "formula_location": "data/numbers.json income_tax_brackets → assets/app.js calcTax",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "速算表の控除額まで含めて台帳化（従来は税率のみの簡略化）"
+        }
+      ],
+      "source_hash": "824aea0331abd2d5"
+    },
+    {
+      "id": "salary_deduction",
+      "item": "給与所得控除（令和8年分・令和9年分）",
+      "value": "220万円まで74万円、以後は収入に応じた式、上限195万円",
+      "unit": "円",
+      "assumptions": "収入660万円未満は本来は別表第五で求めるが、概算では式で近似する（差は小さい）",
+      "source_name": "国税庁 No.1410 給与所得控除",
+      "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+      "source_update_frequency": "税制改正時（年1回確認）",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-01",
+      "formula_location": "data/numbers.json salary_deduction_brackets_2026 → assets/app.js calcTax",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "従来の近似（収入×0.72−48万円）を公式の式に置き換え"
+        }
+      ],
+      "source_hash": "af417b0dc9b2a10a"
+    },
+    {
+      "id": "basic_deduction",
+      "item": "基礎控除（所得税・令和8年分）と住民税の基礎控除",
+      "value": "所得税は合計所得489万円以下104万円、655万円以下67万円、以後62万円。住民税は43万円",
+      "unit": "円",
+      "assumptions": "扶養なし・独身の前提。他の所得控除は社会保険料控除のみ入れる簡略化",
+      "source_name": "国税庁 No.1199 基礎控除",
+      "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+      "source_update_frequency": "税制改正時（年1回確認）",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-01",
+      "formula_location": "data/numbers.json basic_deduction_2026 / parameters.resident_basic_deduction → assets/app.js calcTax",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "令和8年分の額を確認して台帳化"
+        }
+      ],
+      "source_hash": "e7d9508063783ca8"
+    },
+    {
+      "id": "resident_tax",
+      "item": "個人住民税の所得割と均等割",
+      "value": "所得割10%、均等割4,000円＋森林環境税1,000円",
+      "unit": "%・円",
+      "assumptions": "標準税率。自治体が条例で変える場合がある。前年の所得で算定される点は概算では同年として扱う",
+      "source_name": "総務省 個人住民税",
+      "source_url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html",
+      "source_update_frequency": "年1回確認",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-04",
+      "formula_location": "data/numbers.json parameters.resident_tax_* → assets/app.js calcTax",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "所得割10%・均等割と森林環境税の合計5,000円を確認して台帳化"
+        }
+      ],
+      "source_hash": "9ab29417f978bf8e"
+    },
+    {
+      "id": "average_salary",
+      "item": "平均給与478万円（物差し）",
+      "value": "478万円（2024年分）",
+      "unit": "万円",
+      "assumptions": "1年を通じて勤務した給与所得者。平均は高い年収の人に引っ張られる旨を画面に併記",
+      "source_name": "国税庁 民間給与実態統計調査",
+      "source_url": "https://www.nta.go.jp/publication/statistics/kokuzeicho/minkan/gaiyou/2024.htm",
+      "source_update_frequency": "年1回",
+      "last_checked": "2026-12-20",
+      "next_check": "2027-09",
+      "formula_location": "index.html 物差し表（表示のみ、計算には使わない）",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "change": "台帳に登録。出典URLは要再確認（統計の掲載ページ）"
+        }
+      ],
+      "source_hash": "093069703279b6ce"
+    }
+  ]
+}

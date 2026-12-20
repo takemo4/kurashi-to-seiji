@@ -1,0 +1,50 @@
+{
+  "is_sample": true,
+  "note": "人物はサンプルです。実在の議員を載せる際は、衆議院・参議院の公式議員一覧を一次情報とし、出典URLと取得日を各項目に付けます。選挙区の議員と比例代表の議員は区分を分けます（衆議院の比例はブロック単位、参議院の比例は全国単位）。顔写真は利用条件が確認できたものだけを使います。",
+  "people": [
+    {
+      "id": "sample-a",
+      "name": "議員A",
+      "prefecture_code": 13,
+      "party": "政党1",
+      "seat": "東京都・衆議院",
+      "seat_type": "district",
+      "pledge_summary": "公約の要約（サンプル）: 生活費に関わる税と社会保険料の見直しを掲げています。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "sample-b",
+      "name": "議員B",
+      "prefecture_code": 27,
+      "party": "政党1",
+      "seat": "大阪府・衆議院",
+      "seat_type": "district",
+      "pledge_summary": "公約の要約（サンプル）: 子育て支援の拡充を掲げています。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "sample-c",
+      "name": "議員C",
+      "prefecture_code": null,
+      "party": "政党2",
+      "seat": "比例代表（全国）・参議院",
+      "seat_type": "proportional_national",
+      "pledge_summary": "公約の要約（サンプル）: 医療費負担の見直しを掲げています。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "sample-d",
+      "name": "議員D",
+      "prefecture_code": 1,
+      "party": "政党3",
+      "seat": "北海道・参議院",
+      "seat_type": "district",
+      "pledge_summary": "公約の要約（サンプル）: 地域の交通維持を掲げています。",
+      "source_url": null,
+      "source_date": null
+    }
+  ]
+}

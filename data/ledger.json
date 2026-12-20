@@ -1,0 +1,205 @@
+{
+  "is_sample": true,
+  "note": "試作のサンプルです。本番では国会公式ページから取得した範囲（会期・種別）を明記し、各項目に出典URLと日付を付けます。分類できないものは cats を空にして「その他・まだ分類していないもの」として表示します。",
+  "statuses": [
+    "提出",
+    "委員会で議論中",
+    "本会議で議論中",
+    "決まったこと",
+    "決まらなかったこと",
+    "継続審議"
+  ],
+  "items": [
+    {
+      "id": "topic-seats",
+      "themeId": "seats",
+      "title": "議員の人数と選挙区は、誰がどう決めるのか",
+      "formal": "議員定数と選挙区に関する議論（サンプル正式名称）",
+      "status": "委員会で議論中",
+      "cats": [
+        10
+      ],
+      "committee": "議院運営委員会",
+      "date": "2026-12-18",
+      "topicId": "topic-seats",
+      "impact": "決まれば、選挙区ごとの議員の人数や投票の重みが変わります。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-peace",
+      "themeId": "peace",
+      "title": "戦争と平和について、国会で何が決められているか",
+      "formal": "安全保障と外交に関する議論（サンプル正式名称）",
+      "status": "委員会で議論中",
+      "cats": [
+        11
+      ],
+      "committee": "安全保障委員会",
+      "date": "2026-12-17",
+      "topicId": "topic-peace",
+      "impact": "金額では表せません。防衛費や自衛隊の役割など、国の決めごとが変わりえます。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-medical",
+      "themeId": "medical",
+      "title": "医療費の負担割合をどうするか",
+      "formal": "医療保険制度の見直しに関する議案（サンプル正式名称）",
+      "status": "委員会で議論中",
+      "cats": [
+        3
+      ],
+      "committee": "厚生労働委員会",
+      "date": "2026-12-16",
+      "topicId": "topic-medical",
+      "impact": "決まれば、病院の窓口で払う金額が変わります。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-payroll",
+      "themeId": "salary",
+      "title": "給料から引かれる金額をどうするか",
+      "formal": "税と社会保険料に関する議案（サンプル正式名称）",
+      "status": "委員会で議論中",
+      "cats": [
+        1
+      ],
+      "committee": "財務金融委員会",
+      "date": "2026-12-15",
+      "topicId": "topic-payroll",
+      "impact": "決まれば、手取りが変わります。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-budget",
+      "themeId": "national-budget",
+      "title": "国のお金はどこにいくら配られるか",
+      "formal": "国の予算に関する議論（サンプル正式名称）",
+      "status": "本会議で議論中",
+      "cats": [
+        1,
+        12
+      ],
+      "committee": "予算委員会",
+      "date": "2026-12-12",
+      "topicId": null,
+      "impact": "税金の使い道と、生活に関わる制度の予算が決まります。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-child",
+      "themeId": "child-money",
+      "title": "子育て支援の金額と開始時期",
+      "formal": "子育て支援に関する議案（サンプル正式名称）",
+      "status": "決まったこと",
+      "cats": [
+        4
+      ],
+      "committee": "内閣委員会",
+      "date": "2026-12-10",
+      "topicId": "topic-child",
+      "impact": "いつから、誰に、いくら届くかを確認できます。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-foreign-residents",
+      "themeId": "foreign-residents",
+      "title": "日本で暮らす外国人のルール",
+      "formal": "在留と働く人の受け入れに関する議案（サンプル正式名称）",
+      "status": "委員会で議論中",
+      "cats": [
+        12
+      ],
+      "committee": "法務委員会",
+      "date": "2026-12-08",
+      "topicId": null,
+      "impact": "日本で暮らす外国籍の人の在留や働き方のルールが変わりえます。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-other-operations",
+      "themeId": null,
+      "title": "国会の運営に関する事項",
+      "formal": "議院運営に関する事項（サンプル正式名称）",
+      "status": "提出",
+      "cats": [],
+      "committee": "議院運営委員会",
+      "date": "2026-12-05",
+      "topicId": null,
+      "impact": "生活の言葉の見出しは未作成です。台帳にのみ載せます。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-constitution",
+      "themeId": "constitution",
+      "title": "憲法はどう変えられるのか",
+      "formal": "憲法審査会での議論（サンプル正式名称）",
+      "status": "委員会で議論中",
+      "cats": [
+        12
+      ],
+      "committee": "憲法審査会",
+      "date": "2026-11-26",
+      "topicId": null,
+      "impact": "憲法を変える手続きと論点が議論されています。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-imperial",
+      "themeId": "imperial",
+      "title": "天皇と皇室の仕事と費用は、どう決まっているか",
+      "formal": "皇室に関する事項（サンプル正式名称）",
+      "status": "提出",
+      "cats": [
+        12
+      ],
+      "committee": "内閣委員会",
+      "date": "2026-11-20",
+      "topicId": null,
+      "impact": "仕事と費用の決め方が対象です。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-disaster",
+      "themeId": "disaster",
+      "title": "地震・台風・水害への備えをどうするか",
+      "formal": "災害対策に関する議案（サンプル正式名称）",
+      "status": "提出",
+      "cats": [
+        7
+      ],
+      "committee": "災害対策特別委員会",
+      "date": "2026-11-12",
+      "topicId": null,
+      "impact": "避難や復旧の仕組みが変わりえます。",
+      "source_url": null,
+      "source_date": null
+    },
+    {
+      "id": "topic-housing-support",
+      "themeId": "housing",
+      "title": "家賃と住まいの支援をどうするか",
+      "formal": "住宅支援に関する議案（サンプル正式名称）",
+      "status": "継続審議",
+      "cats": [
+        2
+      ],
+      "committee": "国土交通委員会",
+      "date": "2026-10-28",
+      "topicId": null,
+      "impact": "住まいの費用への支援の形が変わりえます。",
+      "source_url": null,
+      "source_date": null
+    }
+  ]
+}
