@@ -131,6 +131,9 @@ function calcTax(source) {
   $('homeIncome').value = man;
   $('incomeLabel').textContent = man + '万円';
   $('homeIncomeLabel').textContent = man + '万円';
+  const nearMedian = man >= 400 && man <= 440;
+  $('homeMedianNote').hidden = !nearMedian;
+  $('medianNote').hidden = !nearMedian;
   const health = yen * 0.04925;
   const pension = Math.min(yen, 7800000) * 0.0915;
   const employ = yen * 0.005;
