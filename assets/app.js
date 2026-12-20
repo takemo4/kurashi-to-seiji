@@ -1410,15 +1410,58 @@ function loadTopicbox() {
     const data = raw ? JSON.parse(raw) : {};
     return { pending: Array.isArray(data.pending) ? data.pending : [],
              opinions: (data.opinions && typeof data.opinions === 'object') ? data.opinions : {},
-             corrections: Array.isArray(data.corrections) ? data.corrections : [] };
-  } catch (e) { return { pending: [], opinions: {}, corrections: [] }; }
+             corrections: Array.isArray(data.corrections) ? data.corrections : [],
+             account: (data.account && typeof data.account === 'object') ? data.account : null,
+             loggedIn: !!data.loggedIn,
+             myTopics: Array.isArray(data.myTopics) ? data.myTopics : [] };
+  } catch (e) { return { pending: [], opinions: {}, corrections: [], account: null, loggedIn: false, myTopics: [] }; }
 }
 function saveTopicbox(data) {
   try { localStorage.setItem(TOPICBOX_KEY, JSON.stringify(data)); return true; }
   catch (e) { return false; }
 }
+function topicboxUser(data) { return (data.account && data.loggedIn) ? data.account : null; }
+function renderTopicboxAccount(data) {
+  const box = $('topicboxAccount'); if (!box) return;
+  const user = topicboxUser(data);
+  if (user) {
+    box.innerHTML = '<p><b>' + esc(user.name) + '</b> としてログイン中（試作・この端末のみ）</p>' +
+      '<p class="note">できること: トピックの提案（1日1件まで）、議論への投稿、自分のトピックの状態確認・補足・取り下げ・解決表示。</p>' +
+      '<button type="button" class="comment-delete" id="topicboxLogout">ログアウト</button> ' +
+      '<button type="button" class="comment-delete" id="topicboxDeleteAccount">アカウントを削除する（試作）</button>';
+    $('topicboxLogout').addEventListener('click', () => { const n = loadTopicbox(); n.loggedIn = false; saveTopicbox(n); renderTopicbox(); });
+    $('topicboxDeleteAccount').addEventListener('click', () => {
+      const n = loadTopicbox(); n.account = null; n.loggedIn = false;
+      n.pending = []; n.myTopics.forEach((t) => { t.name = '（削除したアカウント）'; t.withdrawn = true; });
+      saveTopicbox(n); renderTopicbox();
+    });
+    return;
+  }
+  box.innerHTML =
+    '<form class="comment-form" id="topicboxAccountForm" novalidate>' +
+    '<label>表示名（20文字まで・本名でなくてよい）<input type="text" name="name" maxlength="20" autocomplete="off" required></label>' +
+    '<label>メールアドレス（本番ではログイン用リンクを送ります。試作では送りません）<input type="email" name="email" autocomplete="email" required></label>' +
+    '<label class="topicbox-age"><input type="checkbox" name="age13" required> 13歳以上です</label>' +
+    '<p class="note comment-error" role="alert" hidden></p>' +
+    '<button type="submit" class="comment-submit">アカウントを作る／ログインする（試作）</button>' +
+    '<p class="note">パスワードは作りません。本番では、メールに届くリンクを開くとログインできます。表示名だけが公開され、メールアドレスは公開されません。</p></form>';
+  $('topicboxAccountForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target, error = form.querySelector('.comment-error');
+    const name = form.elements.name.value.trim().slice(0, 20);
+    const email = form.elements.email.value.trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !form.elements.age13.checked) {
+      error.textContent = '表示名・メールアドレス・13歳以上の確認を入力してください。'; error.hidden = false; return;
+    }
+    const n = loadTopicbox();
+    n.account = { name: name, email: email, createdAt: new Date().toISOString() };
+    n.loggedIn = true; saveTopicbox(n); renderTopicbox();
+  });
+}
 function renderTopicbox() {
   const data = loadTopicbox();
+  renderTopicboxAccount(data);
+  const user = topicboxUser(data);
   const pendingBox = $('topicboxPending');
   if (pendingBox) {
     pendingBox.innerHTML = data.pending.length
@@ -1426,8 +1469,13 @@ function renderTopicbox() {
         data.pending.map((p, i) =>
           '<article class="comment"><p class="comment-head"><b>' + esc(p.question) + '</b></p>' +
           (p.reason ? '<p class="comment-body">' + esc(p.reason) + '</p>' : '') +
+          ((p.supplements || []).map((x) => '<p class="comment-body">補足：' + esc(x) + '</p>').join('')) +
           '<p class="note">' + esc(p.name || '名前なし') + '　審査待ち　受付番号 ' + esc(p.receipt || 'なし') + '（本番ではこの番号で結果を確認できます）</p>' +
-          '<button type="button" class="comment-delete" data-topicbox-delete="' + i + '">取り消す</button></article>').join('')
+          '<form class="comment-form topicbox-supplement" data-pending="' + i + '" novalidate>' +
+          '<label>補足を追加（300文字まで）<textarea name="body" maxlength="300" rows="2"></textarea></label>' +
+          '<button type="submit" class="comment-submit">補足を保存する</button></form>' +
+          '<button type="button" class="comment-delete" data-topicbox-delete="' + i + '">取り下げる</button> ' +
+          '<button type="button" class="comment-delete" data-topicbox-approve="' + i + '">試作：承認されたことにする</button></article>').join('')
       : '';
     pendingBox.querySelectorAll('[data-topicbox-delete]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1436,10 +1484,63 @@ function renderTopicbox() {
         saveTopicbox(next); renderTopicbox();
       });
     });
+    pendingBox.querySelectorAll('.topicbox-supplement').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const body = form.elements.body.value.trim(); if (!body) return;
+        const next = loadTopicbox(); const item = next.pending[Number(form.dataset.pending)];
+        if (!item) return;
+        if (!Array.isArray(item.supplements)) item.supplements = [];
+        item.supplements.push(body.slice(0, 300));
+        saveTopicbox(next); renderTopicbox();
+      });
+    });
+    pendingBox.querySelectorAll('[data-topicbox-approve]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = loadTopicbox();
+        const item = next.pending.splice(Number(btn.dataset.topicboxApprove), 1)[0];
+        if (!item) return;
+        next.myTopics.unshift({ id: 'my-' + Date.now().toString(36), question: item.question,
+          reason: item.reason, supplements: item.supplements || [], name: item.name,
+          date: '試作で承認', status: 'open', opinions: [] });
+        saveTopicbox(next); renderTopicbox();
+      });
+    });
   }
   const topicsBox = $('topicboxTopics');
   if (topicsBox) {
-    topicsBox.innerHTML = TOPICBOX_SAMPLE_TOPICS.map((t) => {
+    const myHtml = data.myTopics.map((t, ti) => {
+      const resolved = t.status === 'resolved';
+      return '<article class="topicbox-topic"><h4>' + esc(t.question) + '</h4>' +
+        (t.reason ? '<p>' + esc(t.reason) + '</p>' : '') +
+        ((t.supplements || []).map((x) => '<p>補足：' + esc(x) + '</p>').join('')) +
+        '<p class="note">' + esc(t.name || '名前なし') + '　' + esc(t.date) + '（あなたのトピック・試作）</p>' +
+        '<p><b>状態</b>：' + (t.withdrawn ? '取り下げ済み（表示名は伏せています）'
+          : resolved ? '解決した（提案者が「知りたいことが分かった」と表示。議論は7日間続けられ、その後は新しい投稿だけ止まります）'
+          : '議論中') + '</p>' +
+        '<div class="topicbox-facts"><h5>AIが調べたこと</h5>' +
+        '<p class="note">試作のため、AIによる調査ページはまだ作られていません。本番では承認後にAIが1回調べて、事実・出典・分かっていないことをここに書きます。</p></div>' +
+        '<h5 class="topicbox-discuss">みんなの議論</h5>' +
+        '<div class="comment-list">' + (t.opinions || []).map((o) =>
+          '<article class="comment"><p class="comment-head"><b>' + esc(o.stance) + '</b>　<span class="note">' +
+          esc(o.name || '名前なし') + '</span></p><p class="comment-body">' + esc(o.body) + '</p></article>').join('') + '</div>' +
+        (user && !t.withdrawn
+          ? '<form class="comment-form topicbox-my-opinion" data-my-topic="' + ti + '" novalidate>' +
+            '<fieldset class="topicbox-stances"><legend>あなたの立場</legend>' +
+            ['賛成', '反対', '分からない', '知りたい'].map((x) =>
+              '<label><input type="radio" name="stance" value="' + x + '"' + (x === '分からない' ? ' checked' : '') + '> ' + x + '</label>').join('') +
+            '</fieldset><label>理由（300文字まで）<textarea name="body" maxlength="300" rows="3" required></textarea></label>' +
+            '<p class="note comment-error" role="alert" hidden></p>' +
+            '<button type="submit" class="comment-submit">理由を保存する（試作・この端末のみ）</button></form>' +
+            '<form class="comment-form topicbox-my-supplement" data-my-topic="' + ti + '" novalidate>' +
+            '<label>提案者として補足を追加（300文字まで・本番では審査後に公開）<textarea name="body" maxlength="300" rows="2"></textarea></label>' +
+            '<button type="submit" class="comment-submit">補足を保存する</button></form>' +
+            (resolved ? '' : '<button type="button" class="comment-delete" data-my-resolve="' + ti + '">知りたいことが分かった（解決にする）</button> ') +
+            '<button type="button" class="comment-delete" data-my-withdraw="' + ti + '">取り下げる（表示名を伏せて議論を閉じる）</button>'
+          : '<p class="note">議論に投稿するにはアカウントが必要です。見るだけなら不要です。</p>') +
+        '</article>';
+    }).join('');
+    topicsBox.innerHTML = myHtml + TOPICBOX_SAMPLE_TOPICS.map((t) => {
       const mine = Array.isArray(data.opinions[t.id]) ? data.opinions[t.id] : [];
       const all = t.opinions.concat(mine);
       const counts = ['賛成', '反対', '分からない', '知りたい'].map((s) =>
@@ -1457,13 +1558,12 @@ function renderTopicbox() {
         '<div class="comment-list">' + all.map((o) =>
           '<article class="comment"><p class="comment-head"><b>' + esc(o.stance) + '</b>　<span class="note">' +
           esc(o.name || '名前なし') + '</span></p><p class="comment-body">' + esc(o.body) + '</p></article>').join('') + '</div>' +
-        '<form class="comment-form topicbox-opinion" data-topic="' + esc(t.id) + '" novalidate>' +
+        (user ? '<form class="comment-form topicbox-opinion" data-topic="' + esc(t.id) + '" novalidate>' : '<p class="note">議論に投稿するにはアカウントが必要です。見るだけなら不要です。</p><form class="comment-form topicbox-opinion" data-topic="' + esc(t.id) + '" novalidate hidden>') +
         '<fieldset class="topicbox-stances"><legend>あなたの立場</legend>' +
         ['賛成', '反対', '分からない', '知りたい'].map((s) =>
           '<label><input type="radio" name="stance" value="' + s + '"' + (s === '分からない' ? ' checked' : '') + '> ' + s + '</label>').join('') +
         '</fieldset>' +
         '<label>理由（300文字まで）<textarea name="body" maxlength="300" rows="3" required></textarea></label>' +
-        '<label>表示名（任意・20文字まで）<input type="text" name="name" maxlength="20" autocomplete="off"></label>' +
         '<p class="note comment-error" role="alert" hidden></p>' +
         '<button type="submit" class="comment-submit">理由を保存する（試作・この端末のみ）</button></form>' +
         '<details class="topicbox-correction"><summary>このページの間違いを知らせる（訂正受付）↓</summary>' +
@@ -1483,13 +1583,52 @@ function renderTopicbox() {
         const id = form.dataset.topic;
         if (!Array.isArray(next.opinions[id])) next.opinions[id] = [];
         next.opinions[id].push({ stance: form.elements.stance.value, body: body.slice(0, 300),
-          name: form.elements.name.value.trim().slice(0, 20) });
+          name: (topicboxUser(next) || {}).name || '名前なし' });
         if (!saveTopicbox(next)) { error.textContent = '保存できませんでした。'; error.hidden = false; return; }
         renderTopicbox();
       });
     });
   }
 
+    topicsBox.querySelectorAll('.topicbox-my-opinion').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const body = form.elements.body.value.trim();
+        const error = form.querySelector('.comment-error');
+        if (!body) { error.textContent = '理由を入力してください。'; error.hidden = false; return; }
+        const next = loadTopicbox(); const t = next.myTopics[Number(form.dataset.myTopic)];
+        if (!t) return;
+        if (!Array.isArray(t.opinions)) t.opinions = [];
+        t.opinions.push({ stance: form.elements.stance.value, body: body.slice(0, 300),
+          name: (topicboxUser(next) || {}).name || '名前なし' });
+        saveTopicbox(next); renderTopicbox();
+      });
+    });
+    topicsBox.querySelectorAll('.topicbox-my-supplement').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const body = form.elements.body.value.trim(); if (!body) return;
+        const next = loadTopicbox(); const t = next.myTopics[Number(form.dataset.myTopic)];
+        if (!t) return;
+        if (!Array.isArray(t.supplements)) t.supplements = [];
+        t.supplements.push(body.slice(0, 300));
+        saveTopicbox(next); renderTopicbox();
+      });
+    });
+    topicsBox.querySelectorAll('[data-my-resolve]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = loadTopicbox(); const t = next.myTopics[Number(btn.dataset.myResolve)];
+        if (t) { t.status = 'resolved'; t.resolvedAt = new Date().toISOString(); }
+        saveTopicbox(next); renderTopicbox();
+      });
+    });
+    topicsBox.querySelectorAll('[data-my-withdraw]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = loadTopicbox(); const t = next.myTopics[Number(btn.dataset.myWithdraw)];
+        if (t) { t.withdrawn = true; t.name = '（取り下げた提案者）'; }
+        saveTopicbox(next); renderTopicbox();
+      });
+    });
     topicsBox.querySelectorAll('.topicbox-correct').forEach((form) => {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1532,9 +1671,20 @@ function mountTopicbox() {
       error.hidden = false; form.elements.question.focus(); return;
     }
     const data = loadTopicbox();
+    const user = topicboxUser(data);
+    if (!user) {
+      error.textContent = 'トピックの提案にはアカウントが必要です。上の「アカウント」から作ってください。見るだけなら不要です。';
+      error.hidden = false; return;
+    }
+    const today = new Date().toDateString();
+    const todays = data.pending.filter((x) => new Date(x.createdAt).toDateString() === today).length;
+    if (todays >= 1) {
+      error.textContent = '提案は1日1件までです。審査する人の上限を超えないためです。明日また送れます。';
+      error.hidden = false; return;
+    }
     data.pending.push({ receipt: 'TB-' + Date.now().toString(36).toUpperCase(), question: question.slice(0, 80),
       reason: form.elements.reason.value.trim().slice(0, 300),
-      name: form.elements.name.value.trim().slice(0, 20),
+      name: user.name,
       createdAt: new Date().toISOString() });
     if (!saveTopicbox(data)) {
       error.textContent = '保存できませんでした。この端末の保存領域を確認してください。';
