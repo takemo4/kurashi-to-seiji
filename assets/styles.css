@@ -511,3 +511,38 @@ h1{font-size:clamp(42px,6vw,72px)}
 .metric .thumb,.topic .thumb{background:none;border:0;border-radius:0;width:56px;height:56px}
 .metric .thumb svg,.topic .thumb svg{width:44px;height:44px}
 .col .metric:first-of-type .thumb,.col .topic:first-of-type .thumb{width:64px;height:64px}
+
+
+/* 本人方針: 基本は線だけ。四角や丸で囲うのはAIの特徴なのでやめる。
+   カードの囲いは外し、区切り線だけで並べる。ロゴと色は現状維持。 */
+.metric,.topic,.panel,.diet-card,.person,.home-sim,.bars,.relation,.cat{
+  border:0;border-radius:0;background:none;box-shadow:none;
+}
+.metric,.topic,.person{
+  border-top:1px solid var(--line);padding:18px 2px;margin:0;
+}
+.metric:hover,.topic:hover,.person:hover{border-color:var(--line);background:var(--soft)}
+.home-sim{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:26px 2px}
+.panel,.diet-card{border-top:1px solid var(--line);padding:18px 2px}
+.cat{border-top:1px solid var(--line);padding:16px 2px;min-height:0}
+.cat.priority{border-top:3px solid var(--accent)}
+.cat:hover{border-color:var(--line);background:var(--soft)}
+.status{border:0;background:none;padding:0;border-radius:0}
+.status.discuss{background:none;color:var(--warn)}
+.chip{border:0;border-bottom:2px solid var(--line);border-radius:0;background:none}
+.chip[aria-pressed="true"]{background:none;color:var(--accent-deep);border-bottom-color:var(--accent);box-shadow:none}
+.menu-toggle{border:0;background:none;border-radius:0}
+nav button.cta{border:0;box-shadow:none;border-bottom:3px solid var(--sun);border-radius:0}
+nav button.cta:hover{background:var(--sun-soft)!important}
+.hero-art{border:0;border-radius:0}
+
+
+/* 本人訂正: カード自体は良い。AIっぽいのは枠線が見えることと謎の影。
+   カードは薄い面の違いだけで示し、枠線と影は付けない。 */
+.metric,.topic,.person,.cat,.home-sim{
+  background:#faf7f4;border:0;box-shadow:none;border-radius:12px;
+  padding:18px;margin:0 0 12px;
+}
+.metric:hover,.topic:hover,.person:hover,.cat:hover{background:#f4efe9}
+.cat.priority{border-top:3px solid var(--accent)}
+.home-sim{padding:24px}
