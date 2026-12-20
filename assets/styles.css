@@ -1005,3 +1005,7 @@ input[type=range]{margin:0}
 .topicbox-discuss{margin-top:18px}
 .topicbox-correction{margin-top:14px}
 .topicbox-correction summary{cursor:pointer;font-weight:800;color:var(--accent-deep);padding:8px 0;min-height:44px}
+.topicbox-age{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px}
+.topicbox-age input{width:20px;height:20px;flex:none}
+#topicboxAccount{min-width:0}
+#topicboxAccount p{overflow-wrap:anywhere}
