@@ -1009,3 +1009,10 @@ input[type=range]{margin:0}
 .topicbox-age input{width:20px;height:20px;flex:none}
 #topicboxAccount{min-width:0}
 #topicboxAccount p{overflow-wrap:anywhere}
+
+/* 法案の段階表示（1本の線。枠・影・丸囲いは使わない） */
+.stage-line{display:flex;flex-wrap:wrap;gap:2px 0;margin:2px 0 6px;font-size:12px;color:var(--muted);min-width:0}
+.stage-line span{overflow-wrap:anywhere}
+.stage-line span+span::before{content:"→";margin:0 5px;color:var(--muted);font-weight:400}
+.stage-line .done{color:var(--ink)}
+.stage-line .now{color:var(--accent-deep);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
