@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261220-21">
+<link rel="stylesheet" href="assets/styles.css?v=20261220-22">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -22,6 +22,7 @@
     <button type="button" data-view="ledger">国会の議論の一覧</button>
     <button type="button" data-view="categories">生活テーマ</button>
     <button type="button" data-view="records">裁判と公式記録</button>
+    <button type="button" data-view="participate">政治への関わり方</button>
     <button type="button" data-view="politicians" class="cta">政治家一覧を見る</button>
   </nav>
 </div></header>
@@ -100,6 +101,33 @@
     </div>
   </section>
 
+  <section class="next-election" aria-labelledby="nextElectionHomeTitle">
+    <div class="section-head"><h2 id="nextElectionHomeTitle">次の選挙は<wbr>いつか</h2><span class="rule" aria-hidden="true"></span></div>
+    <div class="next-election-grid">
+      <div class="next-election-item">
+        <p class="next-election-kind">地方の選挙（統一地方選挙）</p>
+        <p class="next-election-date">2027年4月11日・25日</p>
+        <p>4月11日は都道府県と政令指定都市、4月25日はそれ以外の市・特別区・町村の首長と議員です。横浜市・大阪市などの政令指定都市や都道府県は4月11日側、東京23区とその他の市町村は4月25日側です。ただし対象は原則として2027年3月〜5月に任期が満了する自治体だけで、すべての自治体で選挙があるわけではありません。自分の自治体が対象かどうかは、「市区町村名＋選挙管理委員会」で自治体の公式サイトを探し、選挙の日程の案内を見ると分かります。</p>
+      </div>
+      <div class="next-election-item">
+        <p class="next-election-kind">国政選挙（参議院）</p>
+        <p class="next-election-date">2028年6月下旬〜7月下旬ごろ<span class="next-election-undecided">投票日は未定</span></p>
+        <p>2022年に選ばれた議員の任期満了日は2028年7月25日で、選挙は原則としてその前30日以内に行われます。任期満了日は投票日ではありません。</p>
+      </div>
+      <div class="next-election-item">
+        <p class="next-election-kind">国政選挙（衆議院）</p>
+        <p class="next-election-date">時期は未定</p>
+        <p>遅くとも2030年2月までに行われます（前回は2026年2月8日、任期満了は2030年2月7日）。解散があれば、40日以内に急に来ることもあります。</p>
+      </div>
+    </div>
+    <p class="note">2026年12月20日確認。出典：総務省の統一地方選挙特例法案概要、参議院の議員一覧（任期満了）、衆議院会議録。詳しい出典と、地方の選挙で何が決まるかは「政治への関わり方」に書いています。</p>
+    <div class="guide-links">
+      <button type="button" class="detail-link" data-go="voting">投票の仕組み（期日前・不在者投票など）→</button>
+      <a class="detail-link" href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo05.html" target="_blank" rel="noopener">総務省「投票制度」公式ページ ↗</a>
+      <button type="button" class="detail-link" data-go="participate">政治への関わり方（投票以外の経路も）→</button>
+    </div>
+  </section>
+
   <div class="columns">
     <div class="col politics">
       <div class="col-head"><span class="no" aria-hidden="true">1</span><h2 id="politicsNowTitle">政治で<wbr>今起きていること</h2></div>
@@ -151,6 +179,7 @@
     <div class="section-head"><h2>確定したこと、<wbr>していないこと</h2><span class="rule" aria-hidden="true"></span></div>
     <p>パーティー券のお金は記録に残っていたか、選挙でお金が配られた事件はどうなったか。税金やあなたの1票に関わる話を、裁判と公式記録で分かったことと、分からない理由に分けて並べています。噂では載せません。</p>
     <button type="button" class="topic-link" data-go="records">裁判と公式記録で確かめる →</button>
+    <button type="button" class="topic-link" data-go="participate">政治への関わり方（立候補・請願・パブリックコメント・直接請求など）→</button>
     <div class="section-head"><h2>生活テーマ<wbr>12分類</h2><span class="rule" aria-hidden="true"></span></div>
     <p class="note">身近なものから並べています。重要さの順位ではありません。分類はどれも開けますが、中のテーマにはまだ作れていないものがあります。理由は、公式情報を確認して説明を作る作業が終わっていないからです。</p>
     
@@ -324,7 +353,7 @@
 <!-- LEDGER -->
 <section id="view-ledger" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <h2 class="page-title">国会の議論の<wbr>一覧（台帳・試作）</h2>
+  <h2 class="page-title">国会で今、何が<wbr>話し合われているか</h2>
   <p class="ledger-range"><span id="ledgerRangeText">試作のサンプル12件だけです。全部ではありません。国会の公式ページとまだつながっていないため、実際の議案はまだ載せられていません。</span>　<button type="button" class="inline-link" id="ledgerScopeJump">表示範囲と選び方の基準 ↓</button></p>
   <label class="ledger-search-label" for="ledgerSearch">言葉で探す（議案名・委員会名・生活の言葉）</label>
   <input id="ledgerSearch" class="ledger-search" type="search" autocomplete="off" placeholder="例：医療費、憲法、予算委員会">
@@ -366,8 +395,8 @@
 <!-- CATEGORIES -->
 <section id="view-categories" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">生活テーマ</p>
-  <h2 class="page-title">12分類、全部ここに。</h2>
+  <p class="section-label">分類から探す</p>
+  <h2 class="page-title">生活テーマ12分類</h2>
   <p class="note">身近なものから並べています。重要さの順位ではありません。分類はどれも開けますが、中のテーマにはまだ作れていないものがあります。理由は、公式情報を確認して説明を作る作業が終わっていないからです。</p>
   <div class="grid10" id="catGrid2"></div>
   <div class="panel"><h3>どのページも同じ順番</h3><p>何が起きているか → 生活への影響 → どこまで進んだか → 誰が何と言っているか（同じ条件で並べる）→ 次に何が起きるか → 参加の入口 → 出典。</p></div>
@@ -418,13 +447,13 @@
   </section>
 
   <section class="topic-section"><h3>公式案内</h3>
-    <p><a href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo05.html" target="_blank" rel="noopener">総務省「投票制度」（期日前・不在者・在外投票の仕組み）→</a></p>
+    <p><a href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo05.html" target="_blank" rel="noopener">総務省「投票制度」（期日前・不在者・在外投票の仕組み）↗</a></p>
     <p>選挙の時期になったら、住んでいる市区町村の選挙管理委員会の案内で、投票日・投票所・時間を確認してください。</p>
   </section>
 
   <div class="guide-links">
     <button type="button" class="detail-link" data-go="politicians">自分の選挙区の議員を探す →</button>
-    <button type="button" class="detail-link" data-open-guide="petition">意見を伝える仕組み（請願）→</button>
+    <button type="button" class="detail-link" data-go="participate">意見を伝える経路（請願・パブリックコメントなど）→</button>
     <button type="button" class="detail-link" data-go="category" data-cat="9">← 選挙と参加へ戻る</button>
   </div>
   <section class="comments" data-comments="guide-voting" aria-label="投票の仕組みへのコメント"></section>
@@ -433,18 +462,26 @@
 <!-- RECORDS -->
 <section id="view-records" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">政治資金・選挙・公文書を、裁判と公式記録で確かめる</p>
+  <p class="section-label">裁判と公式記録</p>
   <h2 class="page-title">確定したこと、<wbr>していないこと</h2>
-  <p class="lead">噂では載せません。裁判と公式記録で分かったことだけを書き、分かっていないことは、なぜ分からないのかまで書きます。</p>
-  <p>政治のお金や選挙、公文書をめぐっては、疑いが報じられても、裁判で確定したことと、そうでないことが混ざりがちです。このページは、誰がどうなったかを人ごとに分け、確定したことと、していないことを同じ大きさで並べます。不起訴は「検察が裁判にかけなかった」という手続きの結論で、無罪判決とは違います。無罪は「裁判所が有罪と認めなかった」という判断です。</p>
-  <p class="note">選定は党派を問わず同じ基準で行うため、長く政権を担ってきた政党に関わる事例が多くなります。対象は原則として直近15年の代表事例です。構造を説明するために必要な古い事例は「昔の事例」と明記して分けます。網羅は名乗りません。理由は、基準を満たす事例が過去に多数あり、全部を確認する作業が終わっていないからです。最終確認日：2026年12月20日。</p>
+  <p class="lead page-subtitle">政治のお金・選挙・国の文書について、分かったことと、分からないことを分けます。</p>
+  <p>ニュースで「疑い」が報じられても、裁判で決まったことと、まだ決まっていないことは違います。このページでは、人ごとに「どうなったか」を分け、決まったことと決まっていないことを同じ大きさで並べます。噂だけでは載せません。</p>
+  <details class="glossary-details"><summary>言葉の意味（有罪が確定・不起訴・控訴など）↓</summary><dl class="route-dl glossary" aria-label="言葉の意味">
+    <div><dt>有罪が確定</dt><dd>裁判で有罪が決まり、それ以上争えなくなったこと。</dd></div>
+    <div><dt>無罪</dt><dd>裁判所が「有罪とは認められない」と判断したこと。</dd></div>
+    <div><dt>不起訴</dt><dd>検察が裁判にかけなかったこと。無罪判決とは違います。</dd></div>
+    <div><dt>起訴・公判中</dt><dd>検察が裁判にかけ、まだ判断が出ていないこと。この段階では無罪と推定されます。</dd></div>
+    <div><dt>控訴・上告</dt><dd>判決に不服で、上の裁判所に判断を求めること。決着はまだ先です。</dd></div>
+    <div><dt>執行猶予</dt><dd>有罪でも、決められた期間を問題なく過ごせば刑務所に入らなくてよい仕組み。</dd></div>
+  </dl></details>
+  <p class="note">どの政党の人でも同じ基準で選びます。そのため、長く政権を担ってきた政党の事例が多くなります。対象は原則として最近15年の代表的な事例で、古い事例は「昔の事例」と書きます。全部は載せていません。理由は、基準に合う事例が多く、全部を確認する作業が終わっていないからです。最終確認日：2026年12月20日。</p>
 
   <section class="records-theme" aria-labelledby="recordsTheme1">
-    <h3 id="recordsTheme1">1. 政治資金の記録</h3>
+    <h3 id="recordsTheme1">1. 政治のお金に、不正は本当にあるのか</h3>
     <p>政党や議員のお金には、税金から出る政党交付金も含まれます。お金の流れが記録に残らないと、国民が確かめようがありません。</p>
 
     <details class="record-case">
-      <summary><span class="record-head"><span class="record-title">パーティー券のお金は、記録に残っていたか（派閥の政治資金パーティー不記載）</span><span class="record-open">開く ↓</span></span>
+      <summary><span class="record-head"><span class="record-title">政治資金パーティーのお金は、どこへ消えたのか<span class="record-sub">派閥が集めたパーティー券のお金を議員に戻し、記録に書かなかった問題</span></span><span class="record-open">開く ↓</span></span>
       <span class="record-status">清和政策研究会の元会計責任者：有罪が確定（2024年9月30日判決）／大野泰正元参院議員：一部有罪・一部無罪の一審判決、双方控訴中（未確定）／池田佳隆元衆院議員：起訴され、初公判の日程は2026年7月時点で決まっていなかった（その後の状態は確認できていない）</span>
       <span class="record-status">分かったこと：派閥側の収支報告書に虚偽の記載があったこと。分からないこと：還流を誰が決めたか、使い道の全容。</span></summary>
       <div class="record-body"><dl>
@@ -460,7 +497,7 @@
     </details>
 
     <details class="record-case">
-      <summary><span class="record-head"><span class="record-title">桜を見る会の前夜祭のお金は、記録に残っていたか</span><span class="record-open">開く ↓</span></span>
+      <summary><span class="record-head"><span class="record-title">首相の夕食会の差額は、誰が払っていたのか<span class="record-sub">「桜を見る会」（首相が招待客を集める行事）の前夜の夕食会をめぐる問題</span></span><span class="record-open">開く ↓</span></span>
       <span class="record-status">元秘書・配川博之氏：罰金100万円の略式命令が確定（2020年12月）／安倍晋三元首相本人：不起訴で捜査終結（2021年12月28日に再び不起訴）</span>
       <span class="record-status">分かったこと：会費との差額を安倍氏側が補填し、収支報告書に記載されなかったこと。分からないこと：招待の基準と実態。</span></summary>
       <div class="record-body"><dl>
@@ -476,7 +513,7 @@
     </details>
 
     <details class="record-case">
-      <summary><span class="record-head"><span class="record-title">昔の事例：土地購入費の記載と、無罪が確定した裁判（陸山会事件）</span><span class="record-open">開く ↓</span></span>
+      <summary><span class="record-head"><span class="record-title">土地購入費の記録は、嘘だったのか<span class="record-sub">陸山会事件（昔の事例）：政治団体の土地購入費4億円の記載をめぐる裁判</span></span><span class="record-open">開く ↓</span></span>
       <span class="record-status">小沢一郎氏：無罪が確定（2012年11月12日）／元秘書3人：有罪が確定</span>
       <span class="record-status">分かったこと：秘書による虚偽記載があったことと、小沢氏本人との共謀は立証されなかったこと。</span></summary>
       <div class="record-body"><dl>
@@ -494,10 +531,10 @@
   </section>
 
   <section class="records-theme" aria-labelledby="recordsTheme2">
-    <h3 id="recordsTheme2">2. 選挙の公正</h3>
+    <h3 id="recordsTheme2">2. 選挙は、お金で買えるのか</h3>
     <p>票がお金で動くと、選挙そのものの意味が崩れます。あなたの1票の重さに関わる話です。</p>
     <details class="record-case">
-      <summary><span class="record-head"><span class="record-title">選挙でお金が配られた事件（河井夫妻の買収）</span><span class="record-open">開く ↓</span></span>
+      <summary><span class="record-head"><span class="record-title">選挙でお金を配ると、どうなるのか<span class="record-sub">河井夫妻が地方議員ら約100人に現金を配った買収事件</span></span><span class="record-open">開く ↓</span></span>
       <span class="record-status">河井案里氏：有罪が確定し当選無効（2021年2月5日確定）／河井克行氏：懲役3年の実刑判決が確定（2021年10月21日）</span>
       <span class="record-status">分かったこと：約100人への大規模な買収があったこと。分からないこと：党本部からの1億5,000万円が買収に使われたかどうか。</span></summary>
       <div class="record-body"><dl>
@@ -511,15 +548,15 @@
         <div><dt>出典</dt><dd><p><a href="http://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/ugoki/r3ugoki29_15_kokkainenpyou.pdf/$File/r3ugoki29_15_kokkainenpyou.pdf" target="_blank" rel="noopener">衆議院「令和3年 衆議院の動き」国会年表（判決と確定の日付）↗</a></p><p class="note">買収の金額などの詳細は報道によります。理由は、判決文の裁判所サイトでの公開を確認できていないからです。</p></dd></div>
       </dl></div>
     </details>
-    <p class="note">1票の重さの格差については、最高裁の判断がありますが、このページではまだ載せていません。理由は、最新の判断を一次出典で確認する作業が終わっていないからです。</p>
+    <p class="note">1票の重さの格差については、最高裁が2025年9月26日に「憲法に違反しない」と判断しました。内容は「政治への関わり方」の投票の項目に書いています。</p>
     <p class="note records-overseas" data-overseas="election">海外では：オーストラリアと英国には、選挙を監督する独立した機関があり、買収は選挙犯罪として定められています。前提条件が違います。機関が取り締まりまで担うかどうかは国ごとに分かれます。<a href="https://www.aec.gov.au/About_AEC/Publications/electoral_pocketbook/index.htm" target="_blank" rel="noopener">Australian Electoral Commission ↗</a>／<a href="https://www.electoralcommission.org.uk/sites/default/files/2021-03/Media%20handbook%20for%20London%20Mayor%20and%20London%20Assembly%20elections%20_%20May%202021_0.pdf" target="_blank" rel="noopener">英国選挙委員会 ↗</a></p>
   </section>
 
   <section class="records-theme" aria-labelledby="recordsTheme3">
-    <h3 id="recordsTheme3">3. 公職と私的利益</h3>
+    <h3 id="recordsTheme3">3. 政治家は、立場を使って得をしていないか</h3>
     <p>職務の権限と、お金や便宜の交換が起きていないかを確かめるテーマです。</p>
     <details class="record-case">
-      <summary><span class="record-head"><span class="record-title">担当大臣が企業からお金を受け取った事件（秋元司元衆院議員）</span><span class="record-open">開く ↓</span></span>
+      <summary><span class="record-head"><span class="record-title">大臣は、企業からお金を受け取っていたのか<span class="record-sub">秋元司元衆院議員：カジノ事業への参入を目指す企業側からの収賄</span></span><span class="record-open">開く ↓</span></span>
       <span class="record-status">秋元司氏：懲役4年の有罪判決が確定（最高裁2024年12月17日上告棄却）。本人は無罪を主張し続けています</span>
       <span class="record-status">分かったこと：収賄と証人買収の刑事責任が最高裁まで争われ確定したこと。</span></summary>
       <div class="record-body"><dl>
@@ -534,7 +571,7 @@
       </dl></div>
     </details>
     <details class="record-case">
-      <summary><span class="record-head"><span class="record-title">秘書の給与を国から受け取った事件（昔の事例：辻元清美氏／起訴中：石井章氏）</span><span class="record-open">開く ↓</span></span>
+      <summary><span class="record-head"><span class="record-title">働いていない秘書の給料を、国から受け取っていたのか<span class="record-sub">辻元清美氏（昔の事例・有罪が確定）と石井章氏（起訴中）</span></span><span class="record-open">開く ↓</span></span>
       <span class="record-status">辻元清美氏：有罪が確定（2004年2月12日判決）／石井章氏：起訴され、公判の状態は確認できていない（起訴の段階であり、推定無罪です）</span>
       <span class="record-status">石井氏については、まだ何も確定していません。</span></summary>
       <div class="record-body"><dl>
@@ -552,10 +589,10 @@
   </section>
 
   <section class="records-theme" aria-labelledby="recordsTheme4">
-    <h3 id="recordsTheme4">4. 公文書と情報公開</h3>
+    <h3 id="recordsTheme4">4. 国の記録は、書き換えられていないか</h3>
     <p>記録が消えると、後から確かめられなくなります。あなたの税金がどう使われたかを追うための前提です。</p>
     <details class="record-case">
-      <summary><span class="record-head"><span class="record-title">国の文書が書き換えられた事件（森友学園問題）</span><span class="record-open">開く ↓</span></span>
+      <summary><span class="record-head"><span class="record-title">国の文書は、書き換えられていたのか<span class="record-sub">森友学園問題：国有地の売却をめぐる財務省の文書の書き換え</span></span><span class="record-open">開く ↓</span></span>
       <span class="record-status">財務省の調査：改ざんを認定（2018年6月4日報告）／刑事：関係者は不起訴で終結／民事：国が請求を受け入れ約1億700万円の支払いで終結（2021年12月15日、法廷で事実認定はされなかった）</span>
       <span class="record-status">分かったこと：決裁文書14件が改ざんされたこと。分からないこと：指示の全容と、政治家側の関与の有無。</span></summary>
       <div class="record-body"><dl>
@@ -573,10 +610,10 @@
   </section>
 
   <section class="records-theme" aria-labelledby="recordsTheme5">
-    <h3 id="recordsTheme5">5. 公金の使い道の妥当性</h3>
+    <h3 id="recordsTheme5">5. 税金の使い道は、無駄になっていないか</h3>
     <p>違法でなくても、使い道として妥当かどうかを毎年検査する機関があります。</p>
     <details class="record-case">
-      <summary><span class="record-head"><span class="record-title">国のお金の使い道を毎年検査する仕組み（会計検査院）</span><span class="record-open">開く ↓</span></span>
+      <summary><span class="record-head"><span class="record-title">税金の無駄は、誰が見つけるのか<span class="record-sub">会計検査院が毎年、国のお金の使い道を検査する仕組み</span></span><span class="record-open">開く ↓</span></span>
       <span class="record-status">令和7年度（2025年度）決算検査報告：2026年11月5日に内閣へ送付</span>
       <span class="record-status">分かったこと：指摘された個別事項と是正の状況。分からないこと：指摘されなかった支出がすべて妥当だったかどうか。</span></summary>
       <div class="record-body"><dl>
@@ -594,10 +631,10 @@
   </section>
 
   <section class="records-theme" aria-labelledby="recordsTheme6">
-    <h3 id="recordsTheme6">6. 政治と団体・宗教（司法判断が出た範囲）</h3>
+    <h3 id="recordsTheme6">6. 宗教団体と政治の関係は、どこまで裁判で決まったか</h3>
     <p>信教の自由に関わるため、裁判で判断が出た範囲だけを書きます。政治家との関係は、この裁判の対象ではありません。</p>
     <details class="record-case">
-      <summary><span class="record-head"><span class="record-title">宗教法人への解散命令（旧統一教会）</span><span class="record-open">開く ↓</span></span>
+      <summary><span class="record-head"><span class="record-title">献金を集める宗教団体は、解散させられるのか<span class="record-sub">旧統一教会への解散命令をめぐる裁判</span></span><span class="record-open">開く ↓</span></span>
       <span class="record-status">解散命令が確定（最高裁2026年6月22日特別抗告棄却）</span>
       <span class="record-status">分かったこと：法人格が失われ清算に入ること。宗教活動そのものが禁止されるわけではありません。</span></summary>
       <div class="record-body"><dl>
@@ -615,7 +652,7 @@
   </section>
 
   <section class="records-theme" aria-labelledby="recordsTheme7">
-    <h3 id="recordsTheme7">7. 二世議員・世襲</h3>
+    <h3 id="recordsTheme7">7. 議員の子どもは、議員になりやすいのか</h3>
     <p>二世であること自体は、違法でも不正でもありません。ここでは、制度として確認できることと、評価が分かれることを分けて書きます。</p>
     <dl>
         <div><dt>数え方で数字が変わる</dt><dd>「二世」「世襲」は、国会や総務省が統一した定義で公表する公式統計の分類ではありません。親が国会議員だった人だけを数えるか、祖父母・義父母まで含めるか、地方議員・首長の子まで含めるか、親族と同じ選挙区から出た場合だけを数えるかで、人数も割合も大きく変わります。2005年時点の研究では、同じ衆議院でも、狭い定義で25.8%、地方政治家の親族まで含めた広い定義で44.7%になりました。定義を付けない「国会議員の○割が世襲」という言い方は、このページでは使いません。</dd></div>
@@ -630,7 +667,7 @@
   </section>
 
   <section class="records-theme" aria-labelledby="recordsTheme8">
-    <h3 id="recordsTheme8">説明責任と責任の取り方（全テーマに共通）</h3>
+    <h3 id="recordsTheme8">8. 問題が起きた時、政治家はどう説明し、どう責任を取るのか</h3>
     <p>辞職・離党・政治倫理審査会への出席・証人喚問のどれになるかは、法令で一律に決まっていません。そのため、同じような事案でも対応が人によって違います。各事例には「本人がどう説明したか」「どう責任を取ったか」を事実として付けています。政治倫理審査会は弁明と質疑の場で、事実認定や処分の権限は限られます。この制度の限界自体も、確かめる対象です。</p>
     <p class="note records-overseas" data-overseas="accountability">海外では：英国下院には議員の行動規範と、違反申立てを独立して調査するコミッショナー、議員と民間委員で構成される基準委員会があります。前提条件が違います。重い制裁には本会議の承認が必要で、完全な外部機関だけの処分ではありません。<a href="https://committees.parliament.uk/committee/290/committee-on-standards/news/214914/standards-committee-explainer-the-house-of-commons-standards-process/" target="_blank" rel="noopener">英国下院 基準委員会 ↗</a></p>
   </section>
@@ -652,12 +689,372 @@
   <p class="note">確かめる入口：<a href="https://www.soumu.go.jp/senkyo/seiji_s/naruhodo03.html" target="_blank" rel="noopener">総務省：政治資金収支報告書の公表制度 ↗</a>／<a href="https://www.jbaudit.go.jp/report/new/index.html" target="_blank" rel="noopener">会計検査院：決算検査報告 ↗</a></p>
 </section>
 
+<!-- PARTICIPATE -->
+<section id="view-participate" class="view">
+  <button type="button" class="back" data-go="home">← トップへ</button>
+  <p class="section-label">選挙と参加</p>
+  <h2 class="page-title">政治への<wbr>関わり方</h2>
+  <p class="lead page-subtitle">政治に関わる経路は、投票だけではありません。ここでは、法律や制度で決まっている経路と、そうでない経路を分けて並べます。</p>
+  <div class="topic-summary" aria-label="このページの読み方">
+    <p><b>順位は付けません。</b>並び順は「選ぶ・選ばれる／仕事として関わる／意見を届ける／直接決める・確かめる／支える・広げる」という経路の種類で、効果の大きさの順ではありません。</p>
+    <p><b>勧めるページではありません。</b>どれをするか、しないかは、あなたが決めることです。効果がある・ないと断定できるものは、確認できた範囲だけ書きます。</p>
+    <p><b>分からないことは書きます。</b>事例を公式記録で確認できていない方法は、そのことと理由を書きます。</p>
+  </div>
+
+  <section class="topic-section" aria-labelledby="lightTitle">
+    <h3 id="lightTitle">時間やお金をあまりかけずにできること</h3>
+    <p>全部読まなくて大丈夫です。手間が小さいものから開けます。全体は「選ぶ・選ばれる／仕事として関わる／意見を届ける／直接決める・確かめる／支える・広げる」の5つに分かれています。</p>
+    <div class="guide-links">
+      <button type="button" class="detail-link" data-jump="participateGroup1">1. 選ぶ・選ばれる ↓</button>
+      <button type="button" class="detail-link" data-jump="participateGroup2">2. 仕事として関わる ↓</button>
+      <button type="button" class="detail-link" data-jump="participateGroup3">3. 意見を届ける ↓</button>
+      <button type="button" class="detail-link" data-jump="participateGroup4">4. 直接決める・確かめる ↓</button>
+      <button type="button" class="detail-link" data-jump="participateGroup5">5. 支える・広げる ↓</button>
+    </div>
+    <div class="guide-links">
+      <button type="button" class="detail-link" data-open-method="method-voting">投票する ↓</button>
+      <button type="button" class="detail-link" data-open-method="method-pubcom">パブリックコメントに意見を出す ↓</button>
+      <button type="button" class="detail-link" data-open-method="method-contact">議員・政党に連絡する ↓</button>
+      <button type="button" class="detail-link" data-open-method="method-petition">請願・陳情を出す ↓</button>
+      <button type="button" class="detail-link" data-open-method="method-disclosure">情報公開請求をする ↓</button>
+      <button type="button" class="detail-link" data-open-method="method-signature">署名する ↓</button>
+      <button type="button" class="detail-link" data-open-method="method-media">メディア・SNSで発信する ↓</button>
+    </div>
+  </section>
+
+  <section class="topic-section" aria-labelledby="ageTitle">
+    <h3 id="ageTitle">年齢で分けると</h3>
+    <dl class="route-dl">
+      <div><dt>18歳未満でもできること</dt><dd>請願（国籍・年齢の制限はありません）、パブリックコメント（年齢制限のない案件が多くあります。案件ごとに条件を確認してください）、情報公開請求（誰でも請求できます）、議員・政党への連絡、署名、地域活動への参加、政治や政策について話したり意見を言ったりすること。</dd></div>
+      <div><dt>18歳未満はできないこと</dt><dd>投票と、選挙運動（特定の候補者への投票を呼びかける行為。インターネット上も含みます）。政治について話すこと自体が禁止されているわけではありません。どこまでが選挙運動に当たるか判断が分かれる場合は、選挙管理委員会に確認してください。</dd></div>
+      <div><dt>18歳になってから</dt><dd>投票ができます。立候補は、市区町村長・地方議員・衆議院議員は25歳以上、参議院議員・都道府県知事は30歳以上です。</dd></div>
+    </dl>
+  </section>
+
+  <section class="topic-section" aria-labelledby="nextElectionTitle">
+    <h3 id="nextElectionTitle">次の選挙はいつか</h3>
+    <p class="note">2026年12月20日時点で確認できた日程です。投票日が決まっていないものは「未定」と書きます。任期満了日は投票日ではありません。</p>
+    <ul class="plain-list election-list">
+      <li><b>地方の選挙（統一地方選挙）：2027年4月11日と4月25日</b>。4月11日は都道府県と政令指定都市（大きな市で、都道府県に近い仕事も担います）の首長（知事や市長など、自治体のトップ）・議員、4月25日はそれ以外の市・特別区（東京23区）・町村の首長・議員です。横浜市・大阪市などの政令指定都市や都道府県に住む人は4月11日側、東京23区とその他の市町村に住む人は4月25日側です。対象は原則として2027年3月1日から5月31日までに任期（決められた任期）が満了する自治体で、およそ1,000の選挙が行われる見込みです。すべての自治体で選挙があるわけではありません。自分の自治体が対象かどうかは、「市区町村名＋選挙管理委員会」で自治体の公式サイトを探し、選挙の日程の案内を見ると分かります。出典：<a href="https://www.soumu.go.jp/main_content/001096558.pdf" target="_blank" rel="noopener">総務省「地方公共団体の議会の議員及び長の選挙期日等の臨時特例に関する法律案の概要」↗</a>（日程を定める特例法は2026年11月11日に成立したと報じられています。成立の公式記録はこのページではまだ確認できていません）</li>
+      <li><b>参議院議員通常選挙：2028年6月下旬〜7月下旬ごろ（投票日は未定）</b>。2022年に選ばれた議員の任期満了日は2028年7月25日で、通常選挙は原則として任期が終わる日の前30日以内に行われます。国会の会期の終わり方によっては、期間がずれる場合があります。出典：<a href="https://www.sangiin.go.jp/japanese/giin/hireiku/hireiku.htm" target="_blank" rel="noopener">参議院「選挙区・比例代表別議員一覧」（任期満了の表示）↗</a>／<a href="https://houseikyoku.sangiin.go.jp/column/column054.htm" target="_blank" rel="noopener">参議院法制局「参議院議員の通常選挙の期日」↗</a></li>
+      <li><b>衆議院議員総選挙：遅くとも2030年2月まで（時期は未定）</b>。前回は2026年2月8日に行われ、任期満了は2030年2月7日です。ただし衆議院が解散されると、解散の日から40日以内に総選挙が行われ、急に来ることもあります。解散があるかどうか、いつかは決まっていません。出典：<a href="https://www.shugiin.go.jp/internet/itdb_kaigiroku.nsf/html/kaigiroku/034322120260611002.htm" target="_blank" rel="noopener">衆議院会議録（第51回総選挙の執行日）↗</a>／憲法第45条・第54条</li>
+      <li><b>自分の自治体の選挙を調べる入口：</b>市区町村の選挙管理委員会が、すべての選挙の投開票と選挙人名簿を担当し、都道府県の選挙管理委員会が知事・都道府県議会と国政選挙の選挙区を管理します。自治体ごとの選挙管理委員会の一覧はこのサイトにまだ置けていません。理由は、公式の一覧を確認できていないからです。住んでいる自治体の公式サイトで「選挙管理委員会」を探してください。仕組みの説明：<a href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo06.html" target="_blank" rel="noopener">総務省「選挙管理機関」↗</a></li>
+    </ul>
+    <p>これから18歳になる人の場合：2027年4月11日までに18歳になり、住んでいる自治体が統一地方選挙の対象であれば、それが最初の投票になる場合があります。それより後に18歳になる場合は、自治体の次の選挙と2028年夏の参議院選挙のうち、先に来る方が最初になります。地方の選挙では、その地域に引き続き3か月以上住んでいることも必要です。</p>
+    <div class="guide-links">
+      <button type="button" class="detail-link" data-go="voting">投票の仕組み（期日前・不在者投票など）→</button>
+      <a class="detail-link" href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo05.html" target="_blank" rel="noopener">総務省「投票制度」公式ページ ↗</a>
+    </div>
+  </section>
+
+  <section class="topic-section" aria-labelledby="localPoliticsTitle">
+    <h3 id="localPoliticsTitle">地方の選挙は、何を決めているのか</h3>
+    <p>保育料、ごみの収集の頻度や有料化、子どもの医療費の助成、水道料金は、住む自治体で違います。国と地方は決めていることが違うので、混ぜずに分けます。</p>
+    <dl class="route-dl">
+      <div><dt>国（国会・内閣）が決めること</dt><dd>法律、国の予算、税金の仕組みの大きな枠、外交・防衛、年金・医療保険の制度の枠など。全国一律の決めごとが中心です。</dd></div>
+      <div><dt>都道府県が決めること・担うこと</dt><dd>警察、高等学校の設置・運営、保健所、広い範囲の道路・河川、保育士や介護支援専門員の登録など、市区町村より広い範囲の仕事です（総務省の役割分担資料による例）。</dd></div>
+      <div><dt>市区町村が決めること・担うこと</dt><dd>保育所の設置・運営と保育料、公立小中学校の設置・管理、ごみの収集・処理、上下水道、消防・救急、国民健康保険や介護保険の運営など、毎日の生活に近い仕事です。保育料や介護保険料のように、国の基準の範囲内で自治体ごとに金額が違うものもあります。通学路の街灯や歩道、公園、図書館、体育施設なども、自治体が管理しているものが多くあります。公立高校は都道府県が設置・運営し、私立高校は学校法人が運営して都道府県が認可や補助に関わります。</dd></div>
+      <div><dt>首長と議会の役割</dt><dd>知事・市区町村長（首長）は、提案して実行する人です。予算案を作って議会に出し、決まったことを執行します。地方議会は、通すか止めるか決める側です。条例（自治体の決めごと）と予算を議決し、決算を認定し、行政をチェックします。住民は首長と議員を別々に選びます（地方自治法第96条・第147〜149条）。</dd></div>
+      <div><dt>国と地方のお金の関係</dt><dd>地方の仕事の財源は、住民税などの地方税だけではありません。国が集めた税金の一部（所得税・法人税の33.1%、消費税の19.5%など）を、自治体間の財源の偏りを調整するために配る「地方交付税」があります。使い道は自治体が決めます。ほかに、使い道が決められた国のお金（国庫支出金）もあります。出典：<a href="https://www.soumu.go.jp/main_sosiki/c-zaisei/kouhu.html" target="_blank" rel="noopener">総務省「地方交付税」↗</a></dd></div>
+      <div><dt>投票率の実態</dt><dd>2023年の統一地方選挙では、道府県議会議員選挙の投票率は41.85%、市議会議員選挙は44.26%、町村議会議員選挙は55.49%で、いずれも過去最低でした（総務省速報による集計）。投票率が低いと、投票した人の票が結果に占める割合が相対的に大きくなります。投票率が低い理由は1つではなく、このページでは理由を断定しません。</dd></div>
+      <div><dt>僅差の実例</dt><dd>2025年10月26日の高岡市議会議員選挙では、定数25の最後の1議席が1,569票と1,568票、1票差で決まりました（高岡市選挙管理委員会の確定結果）。地方の選挙は有権者の数が国政より少ない分、1票の重みが相対的に大きくなります。ただし、1票差で決まる選挙がどれくらい珍しいかは、このページでは数を示せていません。理由は、全国の地方選挙の票差を集計した公式資料を確認できていないからです。自分の1票が結果を変えるかどうかは、選挙が終わるまで分かりません。</dd></div>
+    </dl>
+    <p class="note">地方の選挙で決まるのは、その自治体の首長と議員です。国の法律や税金の枠そのものは地方の選挙では変わりません。逆に、保育料やごみの出し方のような身近な決めごとは、国政選挙では直接決まりません。</p>
+  </section>
+
+  <section class="records-theme" aria-labelledby="participateGroup1">
+    <h3 id="participateGroup1">1. 選ぶ・選ばれる</h3>
+
+    <details class="record-case" id="method-voting">
+      <summary><span class="record-head"><span class="record-title">投票する</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：選挙の結果として、選ばれる人が決まります。手間：投票所へ行く時間。期日前投票もあります。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>国会議員、知事・市区町村長、地方議員を選ぶ選挙で、候補者や政党に1票を投じることができます。最高裁判所裁判官の国民審査もあります。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>票は集計され、得票の順序や比例配分で当選者が決まります。1票が単独で政策を決める仕組みではありません。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>満18歳以上の日本国民で、選挙人名簿に登録されている人が投票できます。期日前・不在者・在外投票の仕組みは<a href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo05.html" target="_blank" rel="noopener">総務省「投票制度」↗</a>と、このサイトの「投票の仕組み」にまとめています。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>費用はかかりません。投票所までの移動と、候補者を比べる時間がかかります。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>2025年の高岡市議会議員選挙では最後の1議席が1票差で決まりました（<a href="https://www.city.takaoka.toyama.jp/material/files/group/68/R7shigikakutei.pdf" target="_blank" rel="noopener">高岡市選挙管理委員会の確定結果 ↗</a>）。一方で、投票しても自分の選んだ候補者が当選しないことは普通にあります。投票率が政策にどう影響するかについては、研究者の推計はありますが、推計の前提で金額が大きく変わるため、このページでは金額を出しません。理由は、一次の研究で確認できた前提と数字をまだそろえられていないからです。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>1票の格差があります。有権者数が多い選挙区では、議員1人を選ぶのに必要な票数が多くなるため、1票の重みが選挙区によって違います。2024年10月27日の衆議院総選挙では、選挙区間の有権者数の最大格差は2.059倍でした。最高裁は2025年9月26日、この選挙区割りは憲法に違反しないと判断しました。理由として、区割り時点では1.999倍だったこと、その後の人口移動で広がったことが挙げられています。裁判官1人は「違憲状態」とする意見を付けました（<a href="https://www.courts.go.jp/assets/hanrei/hanrei-pdf-94456.pdf" target="_blank" rel="noopener">最高裁判決文 ↗</a>）。格差がどこまで許されるかは、今後の区割りと裁判で変わりえます。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">立候補する（国会議員・首長・自治体議員になる）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：当選すれば、法律・条例・予算の議決に直接加わります。手間：選挙運動の準備と供託金が必要です。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>衆議院議員は25歳以上、参議院議員と都道府県知事は30歳以上、市区町村長と地方議員は25歳以上（地方議員はその地域に住んでいることが必要）の日本国民が立候補できます。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>当選すれば、国会や地方議会で質問・提案・議決に参加し、首長になれば予算案を作って執行を担います。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>選挙の公示・告示日に立候補を届け出ます。届出には供託金（法務局に預けるお金）が必要です。衆議院小選挙区は300万円、比例代表は候補者1人につき600万円、都道府県知事は300万円です。得票が一定の基準に届かないと供託金は戻りません。出典：<a href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo18.html" target="_blank" rel="noopener">総務省「立候補」↗</a></dd></div>
+        <div><dt>手間・費用の目安</dt><dd>供託金のほかに、選挙運動の費用、仕事を休む時間、支援してくれる人の確保が必要です。総額は選挙の種類と地域で大きく違うため、このページでは目安の金額を出しません。理由は、公式に確認できる標準的な金額がないからです。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>政党の公認なしで当選する人も、供託金を没収されて落選する人もいます。どちらが多いかは選挙ごとに違うため、ここでは数を示しません。理由は、無所属候補全体の公式集計を確認できていないからです。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>当選しても、1人で法律や予算は決められません。議会の多数の賛成が必要です。落選した場合の費用と時間は戻りません。</dd></div>
+      </dl></div>
+    </details>
+  </section>
+
+  <section class="records-theme" aria-labelledby="participateGroup2">
+    <h3 id="participateGroup2">2. 仕事として関わる</h3>
+    <p>議員でなくても、政治の仕事を担う人はいます。権限は仕事ごとに決まっています。</p>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">国会議員の秘書になる</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：議員の政策立案・立法活動を補佐します。手間：政策担当秘書は資格試験があります。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>国会議員には公費で雇われる秘書が3人まで置けます。そのうち政策担当秘書は、政策立案・立法活動を専門的に補佐する仕事です。ほかに、議員が自分の政治資金などで雇う私設秘書もいます。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>調査、資料の収集・分析、質問や法案の下準備を通じて、議員の活動に直接関わります。決めるのは議員です。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>政策担当秘書には資格試験（原則として年1回、大学卒業程度の資格が必要）があり、合格者は登録簿に載り、議員がその中から採用します。合格しても採用が保証されるわけではありません。出典：<a href="https://www.sangiin.go.jp/jpn/annai/hisyo/gaiyou.html" target="_blank" rel="noopener">参議院「政策担当秘書資格試験」↗</a>。第一・第二秘書と私設秘書は、議員ごとの採用です。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>試験の準備期間が必要です。採用後の給与は法律で定められています（政策担当秘書は2026年4月時点で月額457,080円以上と受験案内にあります）。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>秘書の仕事が政策にどう反映されたかを、公式記録で個人ごとに確認する方法はありません。理由は、質問や法案は議員の名前で出るからです。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>採用・解職は議員が決めます。議員が落選・引退すれば仕事も終わります。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">政党・政治団体の職員になる</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：政党の政策・組織・広報・会計などを担います。手間：政党ごとの採用です。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>政党や政治団体には、政策調査、組織運営、広報、会計・コンプライアンス、選挙の実務を担う職員がいます。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>政党の意思決定や議員の活動を、組織の側から支えます。権限は政党と役職で違います。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>全国共通の資格や採用窓口はありません。各政党の公式サイトの採用案内が入口です。このページでは個別の政党の採用ページを並べません。理由は、一部の政党だけを載せると公平でなくなるからです。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>採用条件・給与・仕事内容は政党ごとに違い、公式に比べられる資料を確認できていないため、ここでは示しません。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>職員の仕事が党の方針にどう反映されたかは、公式記録では確認できません。理由は、方針は政党の名前で発表されるからです。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>政党の職員は公務員ではありません。雇用の安定性は政党の財政や選挙結果に左右されます。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">公務員になる</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：法律や予算の下で、政策の立案・執行を担います。手間：採用試験があります。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>国家公務員は省庁で政策の企画、法案・予算の下準備、国会対応などを担います。地方公務員は自治体で、保育・学校・ごみ・水道などの行政サービスを担います。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>大臣や首長の方向性の下で、制度の細部を作り、実行します。選挙で選ばれた人ではありません。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>国家公務員は人事院の採用試験（総合職・一般職・専門職など）を経て各省庁に採用されます。出典：<a href="https://www.jinji.go.jp/saiyo/siken.html" target="_blank" rel="noopener">人事院「国家公務員試験採用情報NAVI」↗</a>。地方公務員は自治体ごとに採用試験があります。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>試験の準備期間が必要です。受験料はかかりません（国家公務員採用試験）。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>公務員が作った案がそのまま決まることも、国会や議会で変わることもあります。個人の仕事と結果の対応は公式記録では追えません。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>公務員には政治活動の制限があります。自分の意見を政策に直接反映させる立場ではありません。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">審議会などの委員になる</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：自治体や国の会議で意見を述べ、答申・意見書に加わります。手間：公募への応募と会議への出席。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>自治体の審議会・委員会には、専門家だけでなく、公募で選ばれる住民の委員の枠がある場合があります。例えば京都市の都市緑化審議会は公募委員2人、任期2年、会議は年3回程度と案内されています。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>会議で意見を述べ、審議会としての答申や意見に加わります。最終的に決めるのは首長や議会です。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>自治体の公式サイトで公募が案内されます。例：<a href="https://www.city.kyoto.lg.jp/kensetu/page/0000360670.html" target="_blank" rel="noopener">京都市「都市緑化審議会委員の公募」↗</a>。応募には理由や小論文を求められる場合があります。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>会議は年に数回程度の例が多く、報酬は自治体ごとに違います（1回あたり数千円から1万円台の例があります）。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>答申が政策に反映されることも、されないこともあります。公募委員の意見が結果をどう変えたかは、会議録で確認できる場合とできない場合があります。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>公募の枠は数人程度で、すべての審議会にあるわけではありません。国の審議会は公募でない場合が多くなります。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">投票・開票の立会人など、選挙の仕事を担う</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：選挙が公正に行われているかを見届けます。手間：選挙の日に終日拘束されます。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>投票立会人は投票所で投票の手続きに立ち会い、開票立会人は開票の場で票の数え方を見届けます。選挙管理委員会の委員（各自治体4人、任期4年）は議会の選挙で選ばれ、選挙事務全体を管理します。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>結果を決める仕事ではなく、手続きが公正に行われることを確認する仕事です。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>立会人を公募・登録制にしている自治体があります。例：<a href="https://www.town.kijo.lg.jp/gyouseizyouhou/senkyo/866.html" target="_blank" rel="noopener">木城町「投票立会人・開票立会人の登録募集」↗</a>。選挙管理機関の仕組みは<a href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo06.html" target="_blank" rel="noopener">総務省「選挙管理機関」↗</a>。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>投票日は朝から夕方まで、開票は夜から終わるまでの拘束があります。報酬は自治体の条例で決まり、木城町の例では投票立会人1日12,400円などです。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>立会人がいたことで不正が防げたかどうかは、起きなかったことを証明できないため確認できません。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>公募していない自治体もあります。候補者が届け出る開票立会人は、公募の立会人とは別の仕組みです。</dd></div>
+      </dl></div>
+    </details>
+  </section>
+
+  <section class="records-theme" aria-labelledby="participateGroup3">
+    <h3 id="participateGroup3">3. 意見を届ける</h3>
+
+    <details class="record-case" id="method-petition">
+      <summary><span class="record-head"><span class="record-title">請願・陳情を出す（議会への正式な要望）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：国会・地方議会の委員会で審査されます。手間：紹介議員が必要です（請願）。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>請願は、憲法第16条で保障された権利で、国会や地方議会に文書で要望を出す仕組みです。国籍や年齢の制限はありません。紹介議員のいない提出は陳情として扱われる場合があります。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>国会の請願は紹介議員を通じて衆議院または参議院に提出され、委員会で審査されます。採択され、内閣へ送るのが適当と認められたものは内閣に送られ、処理の経過が報告されます。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>調べ方：<a href="https://ndlsearch.ndl.go.jp/rnavi/politics/post_1115" target="_blank" rel="noopener">国立国会図書館 リサーチ・ナビ「日本-請願の調べ方」↗</a>。地方議会への請願・陳情は各自治体の議会事務局が窓口です。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>費用はかかりません。紹介議員になってくれる議員を探して依頼する手間があります。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>衆議院の記録では、第217回国会に提出された請願3,500件（132種類）のうち、採択されて内閣へ送られたのは501件（10種類）で、2,999件は会期中に審査が終わりませんでした（<a href="https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/ugoki/r7ugoki33_07_seigantou.pdf/$File/r7ugoki33_07_seigantou.pdf" target="_blank" rel="noopener">衆議院「請願等」↗</a>）。採択されることと、要望が実現することは同じではありません。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>審査が終わらないまま会期が終わる請願が多くあります。採択後に内閣がどう対応したかは、報告で確認できる範囲に限られます。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case" id="method-pubcom">
+      <summary><span class="record-head"><span class="record-title">パブリックコメントに意見を出す</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：制度の細部を作っている省庁に直接届き、意見と回答が公開されます。手間：案を読んで書く時間。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>省庁が政令・省令などの案を作る前に、案を公開して広く意見を募集する仕組みです（行政手続法第6章）。募集期間は原則30日以上です。自治体が独自に行う場合もあります。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>案を作っている省庁に直接届きます。省庁は意見を十分に考慮する義務があり、提出された意見と、考慮の結果・理由を公表します。意見に従う義務はありません。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd><a href="https://public-comment.e-gov.go.jp/" target="_blank" rel="noopener">e-Govパブリック・コメント ↗</a>で募集中の案件を探して提出できます。匿名で出せるかどうかは案件ごとに違います。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>費用はかかりません。案の文章は専門用語が多い場合があり、読む時間がかかります。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>意見を受けて案が修正された例は、e-Govの結果公示で「提出意見を踏まえた案の修正の有無：有」と確認できます。修正が用語の整理など形式的なものだった例もあります（<a href="https://public-comment.e-gov.go.jp/pcm/1040?CLASSNAME=PCM1040&amp;id=145210727&amp;Mode=1" target="_blank" rel="noopener">e-Gov結果公示の例 ↗</a>）。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>募集されるのは、大きな方針が決まった後の細部の案であることが多くなります。意見の数は投票ではありません。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case" id="method-contact">
+      <summary><span class="record-head"><span class="record-title">議員・政党に連絡する、事務所を訪ねる</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：議員の事務所に届きます。手間：連絡先を調べて書く・話す時間。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>議員や政党に、公式サイトのフォーム、メール、電話、手紙、地元事務所への訪問などで意見や相談を伝えることができます。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>まず事務所の秘書・職員が受け取り、整理して議員に伝える形が一般的です。議員本人がすべて読むとは限りません。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>全議員共通の連絡窓口はありません。議員の公式サイトや、<a href="https://www.sangiin.go.jp/japanese/giin/hireiku/hireiku.htm" target="_blank" rel="noopener">参議院「選挙区・比例代表別議員一覧」↗</a>、<a href="https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/kaikanlist.htm" target="_blank" rel="noopener">衆議院「議員会館事務室一覧」↗</a>からたどります。事務所訪問は、事前に連絡して時間を確認するのが通常の扱いです。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>費用は通信費・交通費程度です。返事が来るかどうかは事務所ごとに違います。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>連絡が質問や政策に反映されたかを、公式記録で確認する方法はほぼありません。理由は、議員の質問のきっかけは公表されないからです。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>意見を伝える経路であり、対応を義務づける仕組みではありません。脅しや嫌がらせに当たる連絡は、経路として扱いません。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case" id="method-signature">
+      <summary><span class="record-head"><span class="record-title">署名する・署名を集める</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：提出先（議会・首長・省庁など）に、賛同者の数と一緒に届きます。手間：集める側は大きな手間がかかります。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>要望に賛同する人の名前を集めて、議会・首長・省庁などに提出できます。請願に署名を添える形もあります。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>提出先に届きますが、署名の数だけで決定が義務づけられる仕組みではありません（直接請求の署名は別で、次の「直接決める・確かめる」に書きます）。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>決まった様式はありません。オンライン署名は民間サービスの仕組みで、本人確認や重複の防ぎ方、個人情報の扱いはサービスごとに違います。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>署名する側は短時間です。集める側は、呼びかけ、集計、提出の手間と、個人情報を預かる責任が生じます。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>署名がきっかけで政策が変わったと公式記録で確認できる例は、このページではまだ確認できていません。理由は、決定の理由に署名が明記されることが少ないからです。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>署名の数は住民投票ではありません。住民全体の多数意見かどうかは、署名だけでは分かりません。</dd></div>
+      </dl></div>
+    </details>
+  </section>
+
+  <section class="records-theme" aria-labelledby="participateGroup4">
+    <h3 id="participateGroup4">4. 直接決める・確かめる</h3>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">直接請求と住民投票（議員や首長を辞めさせる投票を含む）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：署名数が基準に達すると、議会での審議や住民投票が必ず行われます。手間：大量の署名集めが必要です。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>地方自治法の直接請求では、有権者の一定割合以上の署名で、条例の制定・改廃の請求（50分の1以上）、事務の監査の請求（50分の1以上）、議会の解散・議員や首長の解職（リコール）の請求（原則3分の1以上）ができます。解散・解職は住民投票で決まります。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>条例の請求は首長が意見を付けて議会に諮り、議会が決めます。解散・解職は住民投票の過半数の同意で決まります。国会議員のリコールや、国の法律を国民が直接提案する仕組みはありません。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>代表者が選挙管理委員会に手続きをしてから、決められた期間内（都道府県・政令市は2か月以内、その他の市区町村は1か月以内）に署名を集め、選挙管理委員会の審査を受けます。条文：地方自治法第74〜88条（<a href="https://laws.e-gov.go.jp/law/322AC0000000067/20200401_502AC0000000005" target="_blank" rel="noopener">e-Gov法令検索「地方自治法」↗</a>）。住民投票は、自治体が条例で定めている場合にも行われますが、結果の扱いは条例ごとに違います。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>署名は原則として自筆で、集める人の確保と期間内の作業が必要です。費用の公式な目安はありません。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>条例制定の請求が議会で否決される例は多くあります。否決されても、その後行政の指針などに一部が反映された例も研究で報告されていますが、このページでは公式記録で確認できた個別例をまだ載せていません。理由は、自治体の公式記録で経過を確認する作業が終わっていないからです。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>地方税など、条例請求の対象にならないものがあります。署名数が基準に達しないと手続き自体が始まりません。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case" id="method-disclosure">
+      <summary><span class="record-head"><span class="record-title">情報公開請求をする</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：文書を持っている省庁・自治体に届き、開示するかどうかの決定が出ます。手間：請求書と手数料。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>国の行政機関が持っている行政文書の開示を、誰でも請求できます。自治体にも情報公開条例があります。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>文書を持っている機関が、開示・部分開示・不開示を決めて通知します。開示された文書は、質問・報道・裁判などの材料になります。政策そのものを変える仕組みではありません。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>国の手続きと窓口：<a href="https://www.soumu.go.jp/menu_sinsei/jyouhou_koukai/index.html" target="_blank" rel="noopener">総務省「情報公開制度」↗</a>。開示請求手数料は文書1件につき300円（オンライン請求は200円の場合があります）。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>請求書の作成と手数料、写しの交付を受ける場合はその費用がかかります。決定までには時間がかかる場合があります。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>森友学園をめぐる文書は、当初開示されませんでしたが、不開示決定を取り消す裁判所の判断の後、財務省が約14万6千ページを開示しました。経過は「裁判と公式記録で確かめる」に書いています。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>個人情報、安全保障、審議の途中などの理由で開示されない部分があります。文書が存在しない・廃棄された場合は、内容を確認できません。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">裁判に訴える（住民訴訟・選挙無効訴訟など）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：裁判所が、違法かどうかを判断します。手間：時間と費用が大きく、専門家の助けが必要な場合が多くなります。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>自治体の違法な支出などをめぐる住民訴訟、選挙の効力を争う選挙無効訴訟、行政の処分の取消しを求める訴訟など、決められた形で裁判所に判断を求めることができます。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>裁判所が証拠に基づいて判断し、判決が出ます。政策の是非そのものではなく、法律に違反しているかどうかが争点になります。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>住民訴訟は、先に住民監査請求をすることが前提です。対象は自治体の財務に関する違法な行為などに限られます（<a href="https://www.soumu.go.jp/main_content/000219864.pdf" target="_blank" rel="noopener">総務省「住民監査請求・住民訴訟」資料 ↗</a>）。訴える資格や期限は訴訟の種類ごとに決まっています。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>申立手数料のほかに、弁護士費用や数年単位の時間がかかる場合があります。金額の目安は事件ごとに大きく違うため、ここでは示しません。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>1票の格差をめぐる選挙無効訴訟は最高裁まで届きましたが、2025年9月26日の判決では選挙は無効になりませんでした（投票の項目に書いています）。届くことと、求めた結論になることは別です。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>意見を届ける一般的な方法ではありません。訴える資格（原告適格）がないと、内容に入る前に終わる場合があります。</dd></div>
+      </dl></div>
+    </details>
+  </section>
+
+  <section class="records-theme" aria-labelledby="participateGroup5">
+    <h3 id="participateGroup5">5. 支える・広げる</h3>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">寄付する</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：政党・政治団体の活動資金になります。手間：振込などの手続き。金額の上限と記録のルールがあります。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>個人が政党・政治団体に寄付できます。議員個人への現金の寄付は、選挙運動に関するものを除いて禁止されているため、通常は議員の資金管理団体などを通じて行われます。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>事務所の運営、調査、広報、選挙の活動などの資金になります。寄付によって政策決定や面会が約束される仕組みではありません。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>個人の寄付には上限があります（政党などへは年2,000万円まで、それ以外の政治団体・政治家へは合計年1,000万円まで、同じ相手へは年150万円まで）。出典：<a href="https://www.pref.mie.lg.jp/SENKAN/HP/30535027909.htm" target="_blank" rel="noopener">三重県選挙管理委員会「政治資金の寄附の制限」↗</a>。金額や相手によって、収支報告書に名前などが記録・公開される場合があります。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>寄付する金額そのものが費用です。税制上の扱いは寄付先と手続きで変わるため、ここでは示しません。理由は、公式資料で条件を確認できていないからです。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>寄付が政策にどう影響したかは、公式記録では確認できません。記録に残らないお金の流れについては「裁判と公式記録で確かめる」に書いています。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>匿名の寄付や外国人・外国法人からの寄付には制限があります。詳しい条件は総務省・選挙管理委員会の案内で確認してください。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">選挙運動を手伝う・ボランティアをする</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：候補者・政党の選挙運動や、団体の活動を支えます。手間：時間の提供。公職選挙法の制限があります。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>選挙期間中に、候補者や政党の選挙運動を手伝うことができます。選挙と関係のない時期の政治活動や、NPOなどの団体でのボランティアもあります。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>候補者・政党の活動量を支えます。結果は選挙で決まります。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>選挙運動ができるのは選挙期間中だけです。18歳未満は、インターネット上を含めて選挙運動ができません。戸別訪問による投票依頼は誰にも禁止されています。選挙運動の手伝いは原則として無償で、報酬を払える仕事は事務員など決められたものに限られます。出典の例：<a href="https://www.city.shimotsuke.lg.jp/0202/info-0000001562-3.html" target="_blank" rel="noopener">下野市「選挙運動のルール」↗</a>。具体的な可否は選挙管理委員会に確認してください。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>時間の提供が中心です。交通費などの扱いは、買収とみなされないよう制限があります。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>手伝いが当落にどう影響したかは、公式記録では確認できません。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>一般の有権者が配れる文書や送れるメールには、候補者・政党より狭い制限があります。SNSでの発信が選挙運動に当たるかどうかは、内容と時期で変わります。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">集会・デモに参加する／開く</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：公の場での意思表示として、政治家・メディア・他の市民に見えます。決まった手続きが始まるわけではありません。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>集会やデモは、憲法第21条の集会・結社・表現の自由に関わる行為です。参加することと、主催することでは、手続きと責任が違います。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>公の場で意思を示す行為で、報道される場合もあります。開催したこと自体で、議会の審議や行政の決定が始まる仕組みはありません。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>道路などの公共の場所での集会・集団行進や、集団示威運動（デモ）には、都道府県の公安条例などで事前の許可や届出が求められる場合があります。東京都の条例では、主催者は72時間前までに所轄警察署を通じて公安委員会に申請し、公共の安寧に直接危険を及ぼすことが明らかな場合を除いて許可しなければならないと定められています（<a href="https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00002205.html" target="_blank" rel="noopener">東京都「集会、集団行進及び集団示威運動に関する条例」↗</a>）。道路の使用には別途、警察署長の許可が必要な場合があります。場所と自治体でルールが違うため、主催する場合は事前に警察・自治体に確認してください。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>参加は移動と時間です。主催は申請、警備や誘導の手配、参加者の安全への配慮が必要です。</dd></div>
+        <div><dt>歴史的に何が起きたか</dt><dd>1960年の日米安全保障条約の改定では、大規模なデモが行われましたが、新条約は成立し、その後に岸内閣が総辞職しました。2015年の安全保障関連法では、国会前などで大規模な抗議が行われましたが、法律は成立しました。どちらも、デモと結果の因果関係を1つに決めることはできません。このページでは、効果があった・なかったとは断定しません。参加者数などの数字は、出典によって大きく違うため、ここでは示しません。理由は、公式に確認できる統一した数字がないからです。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>許可の条件に違反した場合、主催者などに罰則がある条例もあります。天候、混雑、体調などの安全面の負担もあります。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case" id="method-media">
+      <summary><span class="record-head"><span class="record-title">メディア・SNSで発信する</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：読者・視聴者に届きます。政治家や行政に届くかどうかは保証されません。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>新聞への投書、地域メディアへの情報提供、自分のサイト・SNS・動画での発信などができます。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>読者や他の市民に届き、報道や議員の目に触れる場合もあります。公的な手続きが始まるわけではありません。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>決まった手続きはありません。ただし選挙期間中に特定の候補者への投票を呼びかける行為は選挙運動に当たり、18歳未満はできません。虚偽の事実の公表や名誉毀損には法的な責任が生じる場合があります。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>書く・撮る時間と、通信費などの費用です。プラットフォームの表示の仕組みで、届く範囲は大きく変わります。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>発信が報道や政策に反映された例は個別にありますが、公式記録で因果を確認できる形では、このページではまだ載せていません。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>フォロワー数や「いいね」の数は、世論調査ではありません。全体の意見の割合は分かりません。</dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">地域活動に参加する（自治会・PTAなど）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">届く先：地域の課題を集めて自治体に伝える経路になります。手間：会合や行事への参加。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何ができるか</dt><dd>自治会・町内会は、地域の連絡、防犯・防災、環境の維持、祭りなどの行事を担う住民組織です。全国に約30万団体あり、加入率は下がる傾向にあります（総務省の調査）。PTAは学校と保護者の連絡・協力の組織です。</dd></div>
+        <div><dt>誰にどう届くか</dt><dd>地域の要望をまとめて自治体に伝えたり、自治体の相談の場に参加したりする経路になります。条例や予算を決める組織ではありません。</dd></div>
+        <div><dt>手続きと公式入口</dt><dd>加入は原則として任意で、手続きと会費は団体ごとに違います。出典：<a href="https://www.soumu.go.jp/main_content/001069420.pdf" target="_blank" rel="noopener">総務省「自治会・町内会等に関する調査」↗</a>。PTAの加入や会費の扱いは学校ごとに違うため、このページでは一般化しません。</dd></div>
+        <div><dt>手間・費用の目安</dt><dd>会合や行事の時間と、会費がかかる場合があります。役員の担い手不足が課題になっている団体もあります。</dd></div>
+        <div><dt>届いた例・届かなかった例</dt><dd>自治会の要望で道路や防犯灯などが整備される例はありますが、公式記録で確認できた個別例はこのページではまだ載せていません。</dd></div>
+        <div><dt>限界と分からないこと</dt><dd>加入していない住民の意見は、この経路では届きにくくなります。団体の方針と個人の意見が違う場合もあります。</dd></div>
+      </dl></div>
+    </details>
+  </section>
+
+  <section class="topic-section">
+    <h3>このページに載せていないこと</h3>
+    <ul class="plain-list">
+      <li>方法ごとの「効果の大きさ」の順位。理由は、比べられる公式の物差しがないからです。</li>
+      <li>投票率が下がると1人あたり何円損をするか、という推計の金額。理由は、研究の前提で金額が大きく変わり、一次の研究で確認できた前提をまだそろえられていないからです。</li>
+      <li>個別の政党の採用ページや連絡先の一覧。理由は、一部だけを載せると公平でなくなるからです。</li>
+      <li>デモの参加者数の数字。理由は、出典によって大きく違い、公式に確認できる統一した数字がないからです。</li>
+    </ul>
+    <p class="note">最終確認日：2026年12月20日。選挙の日程は、解散や特例法などで変わる場合があります。最新の日程は総務省と選挙管理委員会の案内で確認してください。</p>
+  </section>
+
+  <div class="guide-links">
+    <button type="button" class="detail-link" data-go="voting">投票の仕組み →</button>
+    <button type="button" class="detail-link" data-go="politicians">政治家一覧を見る →</button>
+    <button type="button" class="detail-link" data-go="category" data-cat="9">← 選挙と参加へ戻る</button>
+  </div>
+  <section class="comments" data-comments="participate" aria-label="政治への関わり方へのコメント"></section>
+</section>
+
 <!-- POLITICIANS -->
 <section id="view-politicians" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">政治家を見る <span class="sample">試作・人物はサンプル</span></p>
+  <p class="section-label">政治家一覧 <span class="sample">試作・人物はサンプル</span></p>
+  <h2 class="page-title">誰が国会議員なのか</h2>
   <p class="note">衆議院・参議院の公式の議員一覧とまだつながっていないため、人物は形を示すサンプルです。</p>
-  <h2 class="page-title">誰が国会議員なのか、分かるように。</h2>
   <p class="filter-label" id="partyFilterLabel">政党で絞る</p>
   <div class="controls filter-chips" id="partyChips" role="group" aria-labelledby="partyFilterLabel"></div>
   <p class="filter-label" id="prefMapLabel">都道府県で絞る（地図か一覧から）</p>
@@ -706,6 +1103,6 @@
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字と人物は試作サンプルです。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261220-21" defer></script>
+<script src="assets/app.js?v=20261220-22" defer></script>
 </body>
 </html>
