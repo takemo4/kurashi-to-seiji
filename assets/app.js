@@ -286,13 +286,13 @@ let PEOPLE = [
   { name: '議員D', prefectureCode: 1, region: '北海道', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
 ];
 
-const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'topic', 'categories', 'category', 'politicians', 'voting', 'records', 'participate'];
+const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'topic', 'categories', 'category', 'politicians', 'voting', 'records', 'participate', 'topicbox'];
 const TITLES = {
   home: 'くらしと政治 — 試作', tax: '税金と社会保険料 | くらしと政治',
   housing: '家賃と土地の値段 | くらしと政治', health: '医療費の負担割合 | くらしと政治',
   ledger: '国会の議論の一覧（台帳・試作） | くらしと政治', voting: '投票の仕組み | くらしと政治', topic: 'トピック | くらしと政治',
   categories: '生活テーマ12分類 | くらしと政治', category: '生活テーマ | くらしと政治',
-  politicians: '政治家一覧 | くらしと政治', records: '裁判と公式記録で確かめる | くらしと政治', participate: '政治への関わり方 | くらしと政治',
+  politicians: '政治家一覧 | くらしと政治', records: '裁判と公式記録で確かめる | くらしと政治', participate: '政治への関わり方 | くらしと政治', topicbox: 'トピック箱 | くらしと政治',
 };
 
 const $ = (id) => document.getElementById(id);
@@ -1367,7 +1367,186 @@ async function loadExternalData() {
 loadExternalData();
 
 /* 静的ページのコメント欄を置く（動的ページは描画時に置く） */
+
+/* --- トピック箱（試作: この端末の localStorage のみに保存） ---
+   本番は1日1回の審査で承認されたものだけ公開し、不承認も理由つきで公開する。
+   攻撃的・個人情報・宣伝は本文を伏せ、重複など安全なものだけ内容を出す。 */
+const TOPICBOX_KEY = 'kurashi-topicbox-v1';
+const TOPICBOX_SAMPLE_TOPICS = [
+  { id: 'sample-pay', question: '給料から引かれるお金は、なぜこんなに多いの？',
+    reason: '明細を見ても、何に使われているのか分からなかったから。', name: 'サンプル投稿者', date: '2026年12月19日承認',
+    facts: ['給料から引かれるものは、税金（所得税・住民税）と社会保険料（健康保険・厚生年金・雇用保険など）に分かれます。',
+      '社会保険料は、医療や年金などの制度ごとに使われます。税金は国や自治体の予算に入ります。'],
+    sources: ['国税庁・厚生労働省の公式資料（サンプル表示のためリンクは付けていません）'],
+    unknown: '自分の負担が将来の給付と釣り合うかどうかは、制度と将来の見通しによるため、ここでは断定しません。理由は、前提で答えが変わるからです。',
+    opinions: [
+      { stance: '分からない', body: '税金と社会保険料の区別が、明細だけでは分からない。', name: 'サンプル' },
+      { stance: '反対', body: '引かれる割合が高いと感じる。使い道の説明をもっと見たい。', name: 'サンプル' },
+    ] },
+  { id: 'sample-local', question: '住んでいる町の選挙は、何が決まるの？',
+    reason: '国政選挙は分かるけど、地方の選挙は意味が分からない。', name: 'サンプル投稿者', date: '2026年12月19日承認',
+    facts: ['保育料・ごみの出し方・水道料金などは、自治体ごとに決められています。',
+      '首長は提案して実行する側、議会は通すか止めるか決める側です。'],
+    sources: ['総務省・各自治体の公式資料（サンプル表示のためリンクは付けていません）'],
+    unknown: '自分の町の具体的な金額は自治体ごとに違うため、ここでは出しません。理由は、住んでいる自治体の公式資料で確認する必要があるからです。',
+    opinions: [
+      { stance: '分からない', body: '保育料やごみの出し方が町で違うと知らなかった。', name: 'サンプル' },
+    ] },
+];
+const TOPICBOX_SAMPLE_REJECTIONS = [
+  { date: '2026年12月19日', category: '重複', note: '既に「給料から引かれるお金は、なぜこんなに多いの？」という話題があります。',
+    question: '給料の天引きが多すぎる理由を話したい', linkText: '既にある話題を見る', linkView: 'topicbox' },
+  { date: '2026年12月19日', category: '攻撃的・差別的', note: '人への攻撃を含むため、本文は公開しません。', question: null },
+  { date: '2026年12月19日', category: '個人情報', note: '個人が特定できる内容を含むため、本文は公開しません。', question: null },
+  { date: '2026年12月19日', category: '事実確認できない断定', note: '出典で確かめられない断定のため。「本当なのか？」という問いに直せば再投稿できます。',
+    question: '（断定の形だったため、問いに直すよう案内）' },
+  { date: '2026年12月19日', category: '選挙運動', note: '特定の候補者への投票の呼びかけのため。支持・不支持で扱いは変えません。', question: null },
+  { date: '2026年12月19日', category: '宣伝', note: '外部サイトへの誘導が目的のため、本文は公開しません。', question: null },
+  { date: '2026年12月19日', category: 'サイトの範囲外', note: '政治や暮らしの決めごとと関係がないため。', question: '好きな音楽の話をしたい' },
+];
+function loadTopicbox() {
+  try {
+    const raw = localStorage.getItem(TOPICBOX_KEY);
+    const data = raw ? JSON.parse(raw) : {};
+    return { pending: Array.isArray(data.pending) ? data.pending : [],
+             opinions: (data.opinions && typeof data.opinions === 'object') ? data.opinions : {},
+             corrections: Array.isArray(data.corrections) ? data.corrections : [] };
+  } catch (e) { return { pending: [], opinions: {}, corrections: [] }; }
+}
+function saveTopicbox(data) {
+  try { localStorage.setItem(TOPICBOX_KEY, JSON.stringify(data)); return true; }
+  catch (e) { return false; }
+}
+function renderTopicbox() {
+  const data = loadTopicbox();
+  const pendingBox = $('topicboxPending');
+  if (pendingBox) {
+    pendingBox.innerHTML = data.pending.length
+      ? '<h4>審査待ち（この端末に保存）</h4><p class="note">本番では翌日の審査で結果が公開されます。試作では審査されません。</p>' +
+        data.pending.map((p, i) =>
+          '<article class="comment"><p class="comment-head"><b>' + esc(p.question) + '</b></p>' +
+          (p.reason ? '<p class="comment-body">' + esc(p.reason) + '</p>' : '') +
+          '<p class="note">' + esc(p.name || '名前なし') + '　審査待ち　受付番号 ' + esc(p.receipt || 'なし') + '（本番ではこの番号で結果を確認できます）</p>' +
+          '<button type="button" class="comment-delete" data-topicbox-delete="' + i + '">取り消す</button></article>').join('')
+      : '';
+    pendingBox.querySelectorAll('[data-topicbox-delete]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = loadTopicbox();
+        next.pending.splice(Number(btn.dataset.topicboxDelete), 1);
+        saveTopicbox(next); renderTopicbox();
+      });
+    });
+  }
+  const topicsBox = $('topicboxTopics');
+  if (topicsBox) {
+    topicsBox.innerHTML = TOPICBOX_SAMPLE_TOPICS.map((t) => {
+      const mine = Array.isArray(data.opinions[t.id]) ? data.opinions[t.id] : [];
+      const all = t.opinions.concat(mine);
+      const counts = ['賛成', '反対', '分からない', '知りたい'].map((s) =>
+        s + ' ' + all.filter((o) => o.stance === s).length + '件').join('／');
+      return '<article class="topicbox-topic"><h4>' + esc(t.question) + '</h4>' +
+        '<p>' + esc(t.reason) + '</p>' +
+        '<p class="note">' + esc(t.name) + '　' + esc(t.date) + '（サンプル）</p>' +
+        '<div class="topicbox-facts"><h5>AIが調べたこと（サンプル）</h5>' +
+        '<p class="note">AI作成・作成日 2026年12月20日。出典は下に書きます。間違いがあれば訂正受付から知らせてください。</p>' +
+        '<ul>' + (t.facts || []).map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
+        '<p><b>分かっていないこと</b>：' + esc(t.unknown || '') + '</p>' +
+        '<p class="note">出典：' + esc((t.sources || []).join('／')) + '</p></div>' +
+        '<h5 class="topicbox-discuss">みんなの議論</h5>' +
+        '<p class="note">投稿件数（サンプル＋この端末）: ' + esc(counts) + '。世論調査ではありません。</p>' +
+        '<div class="comment-list">' + all.map((o) =>
+          '<article class="comment"><p class="comment-head"><b>' + esc(o.stance) + '</b>　<span class="note">' +
+          esc(o.name || '名前なし') + '</span></p><p class="comment-body">' + esc(o.body) + '</p></article>').join('') + '</div>' +
+        '<form class="comment-form topicbox-opinion" data-topic="' + esc(t.id) + '" novalidate>' +
+        '<fieldset class="topicbox-stances"><legend>あなたの立場</legend>' +
+        ['賛成', '反対', '分からない', '知りたい'].map((s) =>
+          '<label><input type="radio" name="stance" value="' + s + '"' + (s === '分からない' ? ' checked' : '') + '> ' + s + '</label>').join('') +
+        '</fieldset>' +
+        '<label>理由（300文字まで）<textarea name="body" maxlength="300" rows="3" required></textarea></label>' +
+        '<label>表示名（任意・20文字まで）<input type="text" name="name" maxlength="20" autocomplete="off"></label>' +
+        '<p class="note comment-error" role="alert" hidden></p>' +
+        '<button type="submit" class="comment-submit">理由を保存する（試作・この端末のみ）</button></form>' +
+        '<details class="topicbox-correction"><summary>このページの間違いを知らせる（訂正受付）↓</summary>' +
+        '<form class="comment-form topicbox-correct" data-topic="' + esc(t.id) + '" novalidate>' +
+        '<label>どこが、どう違うか（300文字まで）<textarea name="body" maxlength="300" rows="3" required></textarea></label>' +
+        '<p class="note">出典があれば一緒に書いてください。訂正したら、直した日と内容の履歴をページに残します。</p>' +
+        '<p class="note comment-error" role="alert" hidden></p>' +
+        '<button type="submit" class="comment-submit">訂正を知らせる（試作・この端末のみ）</button></form></details></article>';
+    }).join('');
+    topicsBox.querySelectorAll('.topicbox-opinion').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const body = form.elements.body.value.trim();
+        const error = form.querySelector('.comment-error');
+        if (!body) { error.textContent = '理由を入力してください。'; error.hidden = false; return; }
+        const next = loadTopicbox();
+        const id = form.dataset.topic;
+        if (!Array.isArray(next.opinions[id])) next.opinions[id] = [];
+        next.opinions[id].push({ stance: form.elements.stance.value, body: body.slice(0, 300),
+          name: form.elements.name.value.trim().slice(0, 20) });
+        if (!saveTopicbox(next)) { error.textContent = '保存できませんでした。'; error.hidden = false; return; }
+        renderTopicbox();
+      });
+    });
+  }
+
+    topicsBox.querySelectorAll('.topicbox-correct').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const body = form.elements.body.value.trim();
+        const error = form.querySelector('.comment-error');
+        if (!body) { error.textContent = 'どこがどう違うか入力してください。'; error.hidden = false; return; }
+        const next = loadTopicbox();
+        if (!Array.isArray(next.corrections)) next.corrections = [];
+        next.corrections.push({ topic: form.dataset.topic, body: body.slice(0, 300),
+          createdAt: new Date().toISOString() });
+        if (!saveTopicbox(next)) { error.textContent = '保存できませんでした。'; error.hidden = false; return; }
+        form.innerHTML = '<p>ありがとうございます。訂正を受け付けました（試作のため、この端末にだけ保存されています）。</p>';
+      });
+    });
+  const rejBox = $('topicboxRejections');
+  if (rejBox) {
+    rejBox.innerHTML = TOPICBOX_SAMPLE_REJECTIONS.map((r) =>
+      '<article class="topicbox-rejection"><p class="comment-head"><b>' + esc(r.category) + '</b>　<span class="note">' +
+      esc(r.date) + '審査（サンプル）</span></p>' +
+      (r.question ? '<p class="comment-body">' + esc(r.question) + '</p>'
+                  : '<p class="note">本文は公開していません。理由は下のとおりです。</p>') +
+      '<p>' + esc(r.note) + '</p>' +
+      (r.linkView ? '<button type="button" class="detail-link" data-go="' + esc(r.linkView) + '">' +
+        esc(r.linkText) + ' →</button>' : '') +
+      '</article>').join('');
+    rejBox.querySelectorAll('[data-go]').forEach((btn) => {
+      btn.addEventListener('click', () => go(btn.dataset.go));
+    });
+  }
+}
+function mountTopicbox() {
+  const form = $('topicboxForm');
+  if (!form) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const question = form.elements.question.value.trim();
+    const error = $('topicboxError');
+    if (!question) {
+      error.textContent = '問いを入力してください。「これってどうなってるの？」だけでも大丈夫です。';
+      error.hidden = false; form.elements.question.focus(); return;
+    }
+    const data = loadTopicbox();
+    data.pending.push({ receipt: 'TB-' + Date.now().toString(36).toUpperCase(), question: question.slice(0, 80),
+      reason: form.elements.reason.value.trim().slice(0, 300),
+      name: form.elements.name.value.trim().slice(0, 20),
+      createdAt: new Date().toISOString() });
+    if (!saveTopicbox(data)) {
+      error.textContent = '保存できませんでした。この端末の保存領域を確認してください。';
+      error.hidden = false; return;
+    }
+    error.hidden = true; form.reset(); renderTopicbox();
+  });
+  renderTopicbox();
+}
+
 mountComments();
+mountTopicbox();
 
 /* 初期表示（ハッシュがあればその画面） */
 {

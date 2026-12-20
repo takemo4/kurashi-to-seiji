@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261220-22">
+<link rel="stylesheet" href="assets/styles.css?v=20261220-23">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -23,6 +23,7 @@
     <button type="button" data-view="categories">生活テーマ</button>
     <button type="button" data-view="records">裁判と公式記録</button>
     <button type="button" data-view="participate">政治への関わり方</button>
+    <button type="button" data-view="topicbox">トピック箱</button>
     <button type="button" data-view="politicians" class="cta">政治家一覧を見る</button>
   </nav>
 </div></header>
@@ -180,6 +181,7 @@
     <p>パーティー券のお金は記録に残っていたか、選挙でお金が配られた事件はどうなったか。税金やあなたの1票に関わる話を、裁判と公式記録で分かったことと、分からない理由に分けて並べています。噂では載せません。</p>
     <button type="button" class="topic-link" data-go="records">裁判と公式記録で確かめる →</button>
     <button type="button" class="topic-link" data-go="participate">政治への関わり方（立候補・請願・パブリックコメント・直接請求など）→</button>
+    <button type="button" class="topic-link" data-go="topicbox">みんなで話したいことを、トピック箱へ →</button>
     <div class="section-head"><h2>生活テーマ<wbr>12分類</h2><span class="rule" aria-hidden="true"></span></div>
     <p class="note">身近なものから並べています。重要さの順位ではありません。分類はどれも開けますが、中のテーマにはまだ作れていないものがあります。理由は、公式情報を確認して説明を作る作業が終わっていないからです。</p>
     
@@ -1049,6 +1051,67 @@
   <section class="comments" data-comments="participate" aria-label="政治への関わり方へのコメント"></section>
 </section>
 
+<!-- TOPIC BOX -->
+<section id="view-topicbox" class="view">
+  <button type="button" class="back" data-go="home">← トップへ</button>
+  <p class="section-label">トピック箱</p>
+  <h2 class="page-title">話したいことを、<wbr>みんなの話題に</h2>
+  <p class="page-subtitle">気になっていることを問いのかたちで送ってください。1日1回まとめて見て、翌日に、話題（トピック）になったものと、ならなかったものと、その理由を公開します。</p>
+  <p class="note">試作のため、投稿はこの端末にだけ保存され、他の人には見えません。審査する人もまだいません。下の承認・不承認の例は、仕組みの形を示すサンプルです。</p>
+
+  <div class="topicbox-flow" aria-label="投稿から公開までの流れ">
+    <p><b>1. 送る</b><span>問いと、なぜ気になるかを書く</span></p>
+    <p><b>2. 1日1回見る</b><span>翌日にまとめて審査する</span></p>
+    <p><b>3. 結果を公開</b><span>承認は話題に、不承認は理由つきで公開</span></p>
+  </div>
+
+  <section class="records-theme" aria-labelledby="topicboxSubmit">
+    <h3 id="topicboxSubmit">トピックを送る</h3>
+    <p>うまく書けなくて大丈夫です。「これってどうなってるの？」だけでも送れます。個人情報（住所・電話番号・学校名など）は書かないでください。</p>
+    <form class="comment-form" id="topicboxForm" novalidate>
+      <label>問い（80文字まで）<input type="text" name="question" maxlength="80" required placeholder="例：給料から引かれるお金は、なぜこんなに多いの？"></label>
+      <label>なぜ気になるか（任意・300文字まで）<textarea name="reason" maxlength="300" rows="4" placeholder="例：明細を見ても、何に使われているのか分からなかったから"></textarea></label>
+      <label>表示名（任意・20文字まで）<input type="text" name="name" maxlength="20" autocomplete="off"></label>
+      <p class="note comment-error" id="topicboxError" role="alert" hidden></p>
+      <button type="submit" class="comment-submit">審査待ちとして保存する（試作）</button>
+      <p class="note">本番では、送った時点で公開されません。翌日の審査で承認されたものだけが話題になります。</p>
+    </form>
+    <div id="topicboxPending"></div>
+  </section>
+
+  <section class="records-theme" aria-labelledby="topicboxApproved">
+    <h3 id="topicboxApproved">話題になったもの（サンプル）</h3>
+    <p>承認されたトピックは、投稿した人がページを作るのではなく、AIがそのトピックについて1回調べてページを作ります。訪問者ごとに答えるチャットボットではないため、費用はトピックの数だけかかります。ページの上部はAIが調べた事実・出典・分かっていないこと、下部はみんなの議論場所に分けます。議論では賛成・反対・分からない・知りたいと、その理由を書けます。意見もトピックと同じく1日1回見てから公開します。件数は投稿の件数で、人数ではなく、世論調査でもありません。多い方が正しい、という意味でもありません。</p>
+    <p class="note">AIが作るページには、AI作成であること、作成日、出典を必ず書きます。間違いを見つけたら、各トピックの下の訂正受付から知らせられます。訂正は履歴を残して直します。</p>
+    <div id="topicboxTopics"></div>
+  </section>
+
+  <section class="records-theme" aria-labelledby="topicboxRejected">
+    <h3 id="topicboxRejected">話題にならなかったものと、その理由（サンプル）</h3>
+    <p>不承認の件数・分類・理由は公開します。ただし、攻撃的な言葉や個人情報など、本文を出すと誰かを傷つけたり広めたりするものは、本文を伏せて理由と日付だけを公開します。不承認の時に表示名は出しません。記録は原則として1年残し、その後は件数だけを残します。重複のように安全なものは、内容と、既にある話題への入口を出します。</p>
+    <div id="topicboxRejections"></div>
+  </section>
+
+  <details class="records-criteria">
+    <summary>審査の基準（承認するもの・しないもの）↓</summary>
+    <div class="record-body">
+      <p><b>承認する条件</b>：政治や暮らしの決めごとに関わる問いであること。賛成・反対・分からないのどれでも理由を書けること。特定の政党や人を推したり落としたりする形になっていないこと。</p>
+      <dl>
+        <div><dt>重複</dt><dd>既に同じ話題がある時。既存の話題への入口を付けて公開します。</dd></div>
+        <div><dt>攻撃的・差別的</dt><dd>人や集団への攻撃、差別的な表現がある時。本文は伏せます。</dd></div>
+        <div><dt>個人情報</dt><dd>住所・電話番号・学校名など、個人が特定できる内容がある時。本文は伏せます。</dd></div>
+        <div><dt>事実確認できない断定</dt><dd>出典で確かめられないことを事実として断定している時。問い直せば承認できる場合があります。</dd></div>
+        <div><dt>選挙運動</dt><dd>特定の候補者・政党への投票を呼びかける内容。選挙期間中は、支持・不支持のどちらも同じ扱いにします。</dd></div>
+        <div><dt>サイトの範囲外</dt><dd>政治や暮らしの決めごとと関係がない時。</dd></div>
+        <div><dt>宣伝</dt><dd>商品・サービス・外部サイトへの誘導が目的の時。本文は伏せます。</dd></div>
+      </dl>
+      <p><b>審査の運用</b>：毎日23時59分までに届いた分を、翌日に運営する人がまとめて見て、その日のうちに結果を公開します。土日・祝日も同じです。投稿すると受付番号が出ます。本番では、その番号で自分の結果を確認できます。審査は原則として2人で見て、意見が割れたら話題にする側に倒します。審査する人の人数と立場（政治団体・企業との関係の有無）は、このページに公開します。不承認に納得できない時は、受付番号で再審査を申し立てられます。毎日の受付総数・承認数・不承認数（分類別）も公開します。1日に見られる件数には上限を置き、上限を超えた分は翌日に回して、その旨を表示します。審査が滞った時は「審査が遅れています。◯月◯日分まで公開済み」と日付で示し、黙って止めません。選挙期間中は審査を厳しくし、候補者への投票の呼びかけは理由を問わず不承認にします。</p>
+      <p><b>AIがページを作る運用</b>：承認されたトピックごとにAIが1回だけ調べてページを作り、無料で公開します。費用はトピック数に比例するため、1日に作る上限（例：1日3トピックまで）を決め、上限を超えた承認分は翌日以降に回して順番を表示します。公開前に人間が確認するかどうかは運用で選びます。おすすめは、数字・固有名詞・出典リンクだけを人間が確認してから公開する形です。確認する人がいない日は、AI作成・未確認であることを明記して出すか、公開を翌日に回すかを先に決めておきます。どちらでも、AI作成であることと作成日と出典は必ず書きます。</p>
+      <p class="note">審査する人が確保できない間は、本番の投稿受付を始めません。試作はこの端末の中だけで動きます。</p>
+    </div>
+  </details>
+</section>
+
 <!-- POLITICIANS -->
 <section id="view-politicians" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
@@ -1103,6 +1166,6 @@
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字と人物は試作サンプルです。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261220-22" defer></script>
+<script src="assets/app.js?v=20261220-23" defer></script>
 </body>
 </html>

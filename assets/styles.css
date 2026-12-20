@@ -977,3 +977,31 @@ input[type=range]{margin:0}
   .tile{aspect-ratio:auto;min-height:30px;font-size:9.5px}
   .tile-long{font-size:7.5px}
 }
+
+/* トピック箱: 説明面は線だけ。承認・不承認で色や大きさに差を付けない */
+#view-topicbox .section-label{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+#view-topicbox .page-title{display:block;font-size:clamp(30px,4.4vw,44px);margin:0 0 6px}
+.topicbox-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:22px 0 4px}
+.topicbox-flow p{border-top:2px solid var(--line);padding-top:10px;margin:0;min-width:0;overflow-wrap:anywhere}
+.topicbox-flow b{display:block;font-size:17px}
+.topicbox-flow span{color:#453b34;font-size:14.5px}
+.topicbox-topic,.topicbox-rejection{border-top:1px solid var(--line);padding:16px 2px;min-width:0}
+.topicbox-topic h4{font-family:var(--head-font);font-size:20px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
+.topicbox-topic p,.topicbox-rejection p{overflow-wrap:anywhere}
+.topicbox-stances{border:0;padding:0;margin:0;display:flex;gap:18px;flex-wrap:wrap}
+.topicbox-stances legend{font-weight:700;padding:0;margin-bottom:6px}
+.topicbox-stances label{display:inline-flex;align-items:center;gap:6px;font-weight:700;min-height:44px}
+.topicbox-stances input{width:20px;height:20px;flex:none}
+@media(max-width:640px){
+  #view-topicbox .page-title{font-size:29px;line-height:1.3}
+  .topicbox-flow{grid-template-columns:1fr;gap:14px}
+  .topicbox-topic h4{font-size:18px}
+}
+
+.topicbox-facts{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;min-width:0}
+.topicbox-facts h5,.topicbox-discuss{font-family:var(--head-font);font-size:16.5px;margin:0 0 6px}
+.topicbox-facts ul{margin:8px 0;padding-left:22px}
+.topicbox-facts li{margin:4px 0;overflow-wrap:anywhere}
+.topicbox-discuss{margin-top:18px}
+.topicbox-correction{margin-top:14px}
+.topicbox-correction summary{cursor:pointer;font-weight:800;color:var(--accent-deep);padding:8px 0;min-height:44px}
