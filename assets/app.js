@@ -6,7 +6,7 @@
 
 /* 生活テーマ12分類（設計書§1.2）。themes は§1.3の移行表＋新規テーマ。 */
 const CATEGORIES = [
-  { name: 'お金と仕事', sub: 'お給料・税金・年金・会社とお店', priority: true, view: 'tax',
+  { name: 'お金と仕事', sub: 'お給料・税金・年金・会社とお店', view: 'tax',
     themes: [
       { id: 'salary', name: 'お給料', kind: 'detail', topicId: 'topic-payroll' },
       { id: 'tax', name: '税金', kind: 'detail', topicId: 'topic-payroll' },
@@ -15,13 +15,13 @@ const CATEGORIES = [
       { id: 'prices', name: '物価と家計', kind: 'prepared' },
       { id: 'national-budget', name: '借金と国のお金（国の予算はどこにいくら配られるか）', kind: 'ledger' },
       { id: 'business', name: '会社とお店を支えるルール', kind: 'prepared' }] },
-  { name: '住まいと暮らし', sub: '家賃・電気・食べもの', priority: true, view: 'housing',
+  { name: '住まいと暮らし', sub: '家賃・電気・食べもの', view: 'housing',
     themes: [
       { id: 'housing', name: '家賃と住まい', kind: 'ledger' },
       { id: 'utilities', name: '電気・ガス・水道', kind: 'prepared' },
       { id: 'waste', name: 'ゴミとリサイクル', kind: 'prepared' },
       { id: 'food', name: '食べもの（作る人の支援・食料自給を含む）', kind: 'prepared' }] },
-  { name: '健康と安心', sub: '病院・薬・介護・困った時', priority: true, view: 'health',
+  { name: '健康と安心', sub: '病院・薬・介護・困った時', view: 'health',
     themes: [
       { id: 'medical', name: '病院と医療費', kind: 'detail', topicId: 'topic-medical' },
       { id: 'medicine', name: '薬', kind: 'prepared' },
@@ -29,41 +29,41 @@ const CATEGORIES = [
       { id: 'disability', name: '障がいと支援', kind: 'prepared' },
       { id: 'mental-health', name: '心の健康', kind: 'prepared' },
       { id: 'money-trouble', name: 'お金に困った時（使える制度と相談先）', kind: 'prepared' }] },
-  { name: '子育てと教育', sub: '子育てのお金・学校・奨学金・研究と文化', priority: false,
+  { name: '子育てと教育', sub: '子育てのお金・学校・奨学金・研究と文化',
     themes: [
       { id: 'child-money', name: '子育てのお金', kind: 'detail', topicId: 'topic-child' },
       { id: 'school', name: '保育園と学校', kind: 'guide', guideId: 'school' },
       { id: 'scholarship', name: '大学と奨学金', kind: 'guide', guideId: 'scholarship' },
       { id: 'youth', name: '若者の仕事と住まい', kind: 'prepared' },
       { id: 'research-culture', name: '研究・文化・スポーツ', kind: 'prepared' }] },
-  { name: '老後と家族', sub: '老後のお金・相続', priority: false,
+  { name: '老後と家族', sub: '老後のお金・相続',
     themes: [
       { id: 'retirement', name: '老後のお金', kind: 'prepared' },
       { id: 'family', name: '結婚と家族の形', kind: 'prepared' },
       { id: 'inheritance', name: '相続と家の片付け', kind: 'prepared' }] },
-  { name: '移動と地域', sub: '電車・車・まち', priority: false,
+  { name: '移動と地域', sub: '電車・車・まち',
     themes: [
       { id: 'transport', name: '電車・バス・車', kind: 'prepared' },
       { id: 'roads', name: '道路とまち', kind: 'prepared' },
       { id: 'local-tokyo', name: '地方と東京', kind: 'prepared' },
       { id: 'agriculture', name: '農林水産業と地域の仕事', kind: 'prepared' }] },
-  { name: '安全と災害', sub: '地震・台風・詐欺', priority: false,
+  { name: '安全と災害', sub: '地震・台風・詐欺',
     themes: [
       { id: 'disaster', name: '地震・台風・水害', kind: 'ledger' },
       { id: 'crime', name: '犯罪と警察', kind: 'prepared' },
       { id: 'consumer', name: '消費者トラブル', kind: 'prepared' }] },
-  { name: 'デジタルと情報', sub: 'スマホ・AI・個人情報', priority: false,
+  { name: 'デジタルと情報', sub: 'スマホ・AI・個人情報',
     themes: [
       { id: 'mobile', name: 'スマホとネット料金', kind: 'prepared' },
       { id: 'privacy-ai', name: '個人情報とAI', kind: 'prepared' },
       { id: 'mynumber', name: 'マイナンバーと行政手続き', kind: 'prepared' },
       { id: 'news', name: 'ニュースの確かめ方', kind: 'prepared' }] },
-  { name: '環境とエネルギー', sub: '気候・電気を作る方法', priority: false,
+  { name: '環境とエネルギー', sub: '気候・電気を作る方法',
     themes: [
       { id: 'climate', name: '気候と暑さ', kind: 'prepared' },
       { id: 'electricity', name: '電気を作る方法', kind: 'prepared' },
       { id: 'pollution', name: '自然と公害', kind: 'prepared' }] },
-  { name: '選挙と参加', sub: '投票・自分の選挙区・議員の人数・政治のお金', priority: true, view: 'politicians',
+  { name: '選挙と参加', sub: '投票・自分の選挙区・議員の人数・政治のお金', view: 'politicians',
     themes: [
       { id: 'voting', name: '投票', kind: 'guide-page' },
       { id: 'my-district', name: '自分の選挙区の議員', kind: 'list' },
@@ -71,13 +71,13 @@ const CATEGORIES = [
       { id: 'ledger-all', name: '国会で今起きていること（議論の一覧）', kind: 'all-ledger' },
       { id: 'seats', name: '議員の人数と選挙区', kind: 'detail', topicId: 'topic-seats' },
       { id: 'political-money', name: '政治のお金とルール', kind: 'prepared' }] },
-  { name: '外交と戦争・平和', sub: '外国との関係・条約・国際協力・防衛費・自衛隊', priority: false,
+  { name: '外交と戦争・平和', sub: '外国との関係・条約・国際協力・防衛費・自衛隊',
     themes: [
       { id: 'peace', name: '戦争と平和（何が決められているか）', kind: 'detail', topicId: 'topic-peace' },
       { id: 'foreign-relations', name: '外国との関係をどう決めるか（外交・条約・国際協力）', kind: 'prepared' },
       { id: 'defense', name: '防衛費と自衛隊', kind: 'prepared' },
       { id: 'okinawa-north-abduction', name: '沖縄・北方・拉致問題', kind: 'prepared' }] },
-  { name: '憲法と国の仕組み', sub: '憲法・裁判と権利・外国人のルール・皇室', priority: false,
+  { name: '憲法と国の仕組み', sub: '憲法・裁判と権利・外国人のルール・皇室',
     themes: [
       { id: 'constitution', name: '憲法はどう変えられるのか', kind: 'ledger' },
       { id: 'diet-cabinet-court', name: '国会・内閣・裁判所', kind: 'prepared' },
@@ -89,7 +89,7 @@ const CATEGORIES = [
 
 /* 議論の一覧（台帳）のサンプル（設計書§4.2）。cats は分類番号（1始まり）、空配列は「その他・まだ分類していないもの」。
    topicId がある件だけ詳細ページがあり、ない件は未作成と明記する。 */
-const LEDGER = [
+let LEDGER = [
   { id: 'topic-seats', themeId: 'seats', title: '議員の人数と選挙区は、誰がどう決めるのか', formal: '議員定数と選挙区に関する議論（サンプル正式名称）',
     status: '委員会で議論中', cats: [10], committee: '議院運営委員会', date: '2026-12-18', topicId: 'topic-seats',
     impact: '決まれば、選挙区ごとの議員の人数や投票の重みが変わります。' },
@@ -220,16 +220,69 @@ const TOPICS = {
   },
 };
 
-const REGIONS = [['東京都', 8.5], ['大阪府', 6.2], ['愛知県', 5.8], ['福岡県', 5.4], ['北海道', 5.0]];
+/* 47都道府県。タイル地図（同じ大きさの四角で並べる模式図）の位置つき。
+   小さい県も同じ大きさで押せるようにするための形で、面積は表さない。
+   rentSample は形を示すための仮の数字（サンプル）。家賃の一次確認できる
+   実数がまだないため、実数として扱わない（出典欄にもその旨を書く）。 */
+const PREFECTURES = [
+  { code: 1, name: '北海道', short: '北海道', region: '北海道', col: 11, row: 0, rentSample: 5.0 },
+  { code: 2, name: '青森県', short: '青森', region: '東北', col: 11, row: 1, rentSample: 4.2 },
+  { code: 3, name: '岩手県', short: '岩手', region: '東北', col: 11, row: 2, rentSample: 4.3 },
+  { code: 4, name: '宮城県', short: '宮城', region: '東北', col: 11, row: 3, rentSample: 5.2 },
+  { code: 5, name: '秋田県', short: '秋田', region: '東北', col: 10, row: 2, rentSample: 4.0 },
+  { code: 6, name: '山形県', short: '山形', region: '東北', col: 10, row: 3, rentSample: 4.2 },
+  { code: 7, name: '福島県', short: '福島', region: '東北', col: 10, row: 4, rentSample: 4.5 },
+  { code: 8, name: '茨城県', short: '茨城', region: '関東', col: 11, row: 5, rentSample: 5.0 },
+  { code: 9, name: '栃木県', short: '栃木', region: '関東', col: 10, row: 5, rentSample: 4.8 },
+  { code: 10, name: '群馬県', short: '群馬', region: '関東', col: 9, row: 5, rentSample: 4.7 },
+  { code: 11, name: '埼玉県', short: '埼玉', region: '関東', col: 10, row: 6, rentSample: 6.4 },
+  { code: 12, name: '千葉県', short: '千葉', region: '関東', col: 11, row: 6, rentSample: 6.2 },
+  { code: 13, name: '東京都', short: '東京', region: '関東', col: 10, row: 7, rentSample: 8.5 },
+  { code: 14, name: '神奈川県', short: '神奈川', region: '関東', col: 10, row: 8, rentSample: 7.2 },
+  { code: 15, name: '新潟県', short: '新潟', region: '中部', col: 9, row: 4, rentSample: 4.6 },
+  { code: 16, name: '富山県', short: '富山', region: '中部', col: 8, row: 4, rentSample: 4.5 },
+  { code: 17, name: '石川県', short: '石川', region: '中部', col: 7, row: 4, rentSample: 4.8 },
+  { code: 18, name: '福井県', short: '福井', region: '中部', col: 6, row: 5, rentSample: 4.4 },
+  { code: 19, name: '山梨県', short: '山梨', region: '中部', col: 9, row: 7, rentSample: 4.6 },
+  { code: 20, name: '長野県', short: '長野', region: '中部', col: 8, row: 5, rentSample: 4.8 },
+  { code: 21, name: '岐阜県', short: '岐阜', region: '中部', col: 7, row: 6, rentSample: 4.9 },
+  { code: 22, name: '静岡県', short: '静岡', region: '中部', col: 8, row: 7, rentSample: 5.4 },
+  { code: 23, name: '愛知県', short: '愛知', region: '中部', col: 7, row: 7, rentSample: 5.8 },
+  { code: 24, name: '三重県', short: '三重', region: '近畿', col: 6, row: 7, rentSample: 4.8 },
+  { code: 25, name: '滋賀県', short: '滋賀', region: '近畿', col: 6, row: 6, rentSample: 5.2 },
+  { code: 26, name: '京都府', short: '京都', region: '近畿', col: 5, row: 6, rentSample: 5.9 },
+  { code: 27, name: '大阪府', short: '大阪', region: '近畿', col: 5, row: 7, rentSample: 6.2 },
+  { code: 28, name: '兵庫県', short: '兵庫', region: '近畿', col: 4, row: 6, rentSample: 5.6 },
+  { code: 29, name: '奈良県', short: '奈良', region: '近畿', col: 5, row: 8, rentSample: 5.0 },
+  { code: 30, name: '和歌山県', short: '和歌山', region: '近畿', col: 4, row: 8, rentSample: 4.3 },
+  { code: 31, name: '鳥取県', short: '鳥取', region: '中国', col: 3, row: 6, rentSample: 3.9 },
+  { code: 32, name: '島根県', short: '島根', region: '中国', col: 2, row: 6, rentSample: 3.9 },
+  { code: 33, name: '岡山県', short: '岡山', region: '中国', col: 3, row: 7, rentSample: 4.7 },
+  { code: 34, name: '広島県', short: '広島', region: '中国', col: 2, row: 7, rentSample: 5.1 },
+  { code: 35, name: '山口県', short: '山口', region: '中国', col: 1, row: 7, rentSample: 4.3 },
+  { code: 36, name: '徳島県', short: '徳島', region: '四国', col: 4, row: 9, rentSample: 4.2 },
+  { code: 37, name: '香川県', short: '香川', region: '四国', col: 3, row: 8, rentSample: 4.5 },
+  { code: 38, name: '愛媛県', short: '愛媛', region: '四国', col: 2, row: 8, rentSample: 4.4 },
+  { code: 39, name: '高知県', short: '高知', region: '四国', col: 3, row: 9, rentSample: 4.1 },
+  { code: 40, name: '福岡県', short: '福岡', region: '九州・沖縄', col: 1, row: 9, rentSample: 5.4 },
+  { code: 41, name: '佐賀県', short: '佐賀', region: '九州・沖縄', col: 0, row: 9, rentSample: 4.1 },
+  { code: 42, name: '長崎県', short: '長崎', region: '九州・沖縄', col: 0, row: 10, rentSample: 4.3 },
+  { code: 43, name: '熊本県', short: '熊本', region: '九州・沖縄', col: 1, row: 10, rentSample: 4.6 },
+  { code: 44, name: '大分県', short: '大分', region: '九州・沖縄', col: 2, row: 9, rentSample: 4.4 },
+  { code: 45, name: '宮崎県', short: '宮崎', region: '九州・沖縄', col: 2, row: 11, rentSample: 4.1 },
+  { code: 46, name: '鹿児島県', short: '鹿児島', region: '九州・沖縄', col: 1, row: 11, rentSample: 4.2 },
+  { code: 47, name: '沖縄県', short: '沖縄', region: '九州・沖縄', col: 0, row: 12, rentSample: 5.0 },
+];
+const prefByCode = (code) => PREFECTURES.find((p) => p.code === Number(code));
 const LAND = [['東京圏', 4.2], ['大阪圏', 2.8], ['名古屋圏', 2.1], ['地方圏', 0.6]];
 const AGES = [['小学校入学前', 2], ['一般', 3], ['70〜74歳', 2], ['75歳以上', 1]];
 
 /* 人物はサンプル。実在の議員を載せる際は公式情報と出典・取得日を付ける。 */
-const PEOPLE = [
-  { name: '議員A', region: '東京都', party: '政党1', seat: '東京都・衆議院', pledge: '公約の要約（サンプル）: 生活費に関わる税と社会保険料の見直しを掲げています。' },
-  { name: '議員B', region: '大阪府', party: '政党1', seat: '大阪府・衆議院', pledge: '公約の要約（サンプル）: 子育て支援の拡充を掲げています。' },
-  { name: '議員C', region: '比例代表（全国）', party: '政党2', seat: '比例代表（全国）・参議院', pledge: '公約の要約（サンプル）: 医療費負担の見直しを掲げています。' },
-  { name: '議員D', region: '北海道', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
+let PEOPLE = [
+  { name: '議員A', prefectureCode: 13, region: '東京都', party: '政党1', seat: '東京都・衆議院', pledge: '公約の要約（サンプル）: 生活費に関わる税と社会保険料の見直しを掲げています。' },
+  { name: '議員B', prefectureCode: 27, region: '大阪府', party: '政党1', seat: '大阪府・衆議院', pledge: '公約の要約（サンプル）: 子育て支援の拡充を掲げています。' },
+  { name: '議員C', prefectureCode: null, region: '比例代表（全国）', party: '政党2', seat: '比例代表（全国）・参議院', pledge: '公約の要約（サンプル）: 医療費負担の見直しを掲げています。' },
+  { name: '議員D', prefectureCode: 1, region: '北海道', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
 ];
 
 const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'topic', 'categories', 'category', 'politicians', 'voting'];
@@ -291,7 +344,7 @@ function renderComments(box, pageId) {
     '<textarea name="body" maxlength="500" rows="4" required></textarea></label>' +
     '<p class="note">個人情報（住所・電話番号・学校名など）は書かないでください。</p>' +
     '<p class="note comment-error" role="alert" hidden></p>' +
-    '<button type="submit" class="comment-submit">この端末に保存する →</button>' +
+    '<button type="submit" class="comment-submit">この端末に保存する</button>' +
     '<p class="note">本番のルール（削除の基準・通報の仕組み）は、公開を始める前にここに示します。</p></form>';
   const bodyInput = box.querySelector('textarea[name="body"]');
   const remaining = box.querySelector('.comment-remaining');
@@ -525,11 +578,13 @@ function themeNameHtml(name) {
   return THEME_NAME_HTML[name] || esc(name);
 }
 function renderCats(id) {
+  /* 12分類すべて同じ見た目・同じ矢印にする。優先は並び順だけで示し、
+     ラベルや色の差で他を「ページがない」ように見せない（2026-12-20 本人指摘）。 */
   $(id).innerHTML = CATEGORIES.map((c, i) =>
-    '<button type="button" class="cat' + (c.priority ? ' priority' : '') + '" data-go="category" data-cat="' + i + '">' +
-    '<span class="cat-no">' + String(i + 1).padStart(2, '0') + '</span>' +
+    '<button type="button" class="cat" data-go="category" data-cat="' + i + '">' +
+    '<span class="cat-top"><span class="cat-no">' + String(i + 1).padStart(2, '0') + '</span>' +
+    '<span class="cat-open" aria-hidden="true">→</span></span>' +
     '<b>' + catNameHtml(c.name) + '</b><span class="cat-sub">' + subHtml(c.sub) + '</span>' +
-    (c.priority ? '<span class="first">まずここ</span>' : '') +
     '</button>').join('');
 }
 renderCats('catGrid');
@@ -592,7 +647,7 @@ function renderCategory(index) {
       const guide = GUIDES[theme.guideId];
       row = '<details class="guide-note" data-guide="' + esc(theme.guideId) + '">' +
         '<summary class="theme-row">' + nameSpan +
-        '<span class="theme-action">仕組みを見る →</span></summary>' +
+        '<span class="theme-action">仕組みを開いて読む ↓</span></summary>' +
         '<div class="guide-body"><h4>' + esc(guide.title) + '</h4>' + guide.body + '</div></details>';
     } else {
       row = '<div class="theme-row is-prepared" aria-disabled="true">' +
@@ -617,14 +672,71 @@ function renderCategory(index) {
   document.querySelectorAll('#catThemes details.guide-note').forEach((guide) => {
     guide.addEventListener('toggle', () => {
       const action = guide.querySelector('.theme-action');
-      if (action) action.textContent = guide.open ? '閉じる ↑' : '仕組みを見る →';
+      if (action) action.textContent = guide.open ? '閉じる ↑' : '仕組みを開いて読む ↓';
     });
   });
   $('catLedgerLink').dataset.ledgerCat = String(index + 1);
   renderComments($('catComments'), 'category-' + (index + 1));
 }
 
-/* --- 税金・社会保険料シミュレーター（簡略化した試作モデル） --- */
+/* --- 税金・社会保険料シミュレーター ---
+   料率と計算式の値は data/numbers.json（数字と計算式の台帳）で管理する。
+   ここにある NUMBERS は、台帳を読めない時のための同じ値の写し。
+   台帳を読めたら loadExternalData が NUMBERS を差し替えて再計算する。
+   簡略化: 標準報酬月額の等級・賞与・扶養・自治体の違いは入れていない。 */
+let NUMBERS = {
+  parameters: {
+    health_insurance_employee_rate: 0.04925,
+    child_support_employee_rate: 0.00115,
+    pension_employee_rate: 0.0915,
+    pension_standard_remuneration_cap_monthly: 650000,
+    employment_insurance_employee_rate: 0.005,
+    resident_tax_rate: 0.10,
+    resident_tax_flat_annual: 5000,
+    reconstruction_surtax_rate: 0.021,
+    resident_basic_deduction: 430000,
+  },
+  salary_deduction_brackets_2026: [
+    { up_to: 2200000, flat: 740000 },
+    { up_to: 3600000, rate: 0.30, plus: 80000 },
+    { up_to: 6600000, rate: 0.20, plus: 440000 },
+    { up_to: 8500000, rate: 0.10, plus: 1100000 },
+    { up_to: null, flat: 1950000 },
+  ],
+  basic_deduction_2026: [
+    { total_income_up_to: 4890000, amount: 1040000 },
+    { total_income_up_to: 6550000, amount: 670000 },
+    { total_income_up_to: 23500000, amount: 620000 },
+    { total_income_up_to: null, amount: 480000 },
+  ],
+  income_tax_brackets: [
+    { up_to: 1949000, rate: 0.05, deduction: 0 },
+    { up_to: 3299000, rate: 0.10, deduction: 97500 },
+    { up_to: 6949000, rate: 0.20, deduction: 427500 },
+    { up_to: 8999000, rate: 0.23, deduction: 636000 },
+    { up_to: 17999000, rate: 0.33, deduction: 1536000 },
+    { up_to: 39999000, rate: 0.40, deduction: 2796000 },
+    { up_to: null, rate: 0.45, deduction: 4796000 },
+  ],
+};
+function salaryDeduction(yen) {
+  for (const b of NUMBERS.salary_deduction_brackets_2026) {
+    if (b.up_to === null || yen <= b.up_to) {
+      return b.flat !== undefined ? Math.min(b.flat, yen) : yen * b.rate + b.plus;
+    }
+  }
+  return 1950000;
+}
+function basicDeduction(totalIncome) {
+  for (const b of NUMBERS.basic_deduction_2026) {
+    if (b.total_income_up_to === null || totalIncome <= b.total_income_up_to) return b.amount;
+  }
+  return 480000;
+}
+const BREAKDOWN_COLORS = {
+  incomeTax: '#b03310', residentTax: '#dd6538',
+  pension: '#6b5546', health: '#a89c92', childSupport: '#e89b00', employment: '#d8cfc7',
+};
 function calcTax(source) {
   const man = Number(source.value);
   const yen = man * 10000;
@@ -632,34 +744,62 @@ function calcTax(source) {
   $('homeIncome').value = man;
   $('incomeLabel').textContent = man + '万円';
   $('homeIncomeLabel').textContent = man + '万円';
-  const health = yen * 0.04925;
-  const pension = Math.min(yen, 7800000) * 0.0915;
-  const employ = yen * 0.005;
-  const taxable = Math.max(0, yen * 0.72 - 480000 - (health + pension + employ));
-  const rate = taxable < 1950000 ? 0.05 : taxable < 3300000 ? 0.10 : 0.20;
-  const incomeTax = taxable * rate * 1.021;
-  const resident = taxable * 0.10 + 5000;
+  const P = NUMBERS.parameters;
+  const health = yen * P.health_insurance_employee_rate;
+  const childSupport = yen * P.child_support_employee_rate;
+  const pension = Math.min(yen, P.pension_standard_remuneration_cap_monthly * 12) * P.pension_employee_rate;
+  const employ = yen * P.employment_insurance_employee_rate;
+  const social = health + childSupport + pension + employ;
+  const salaryIncome = Math.max(0, yen - salaryDeduction(yen));
+  const taxableIncome = Math.max(0, salaryIncome - social - basicDeduction(salaryIncome));
+  const bracket = NUMBERS.income_tax_brackets.find(
+    (b) => b.up_to === null || taxableIncome <= b.up_to);
+  const incomeTax = Math.max(0, taxableIncome * bracket.rate - bracket.deduction) *
+    (1 + P.reconstruction_surtax_rate);
+  const residentTaxable = Math.max(0, salaryIncome - social - P.resident_basic_deduction);
+  const resident = residentTaxable * P.resident_tax_rate + P.resident_tax_flat_annual;
   const rows = [
-    ['所得税（税金）', incomeTax, 'tax'],
-    ['住民税（税金）', resident, 'tax'],
-    ['健康保険料（社会保険料）', health, ''],
-    ['厚生年金保険料（社会保険料）', pension, ''],
-    ['雇用保険料（社会保険料）', employ, ''],
+    { key: 'incomeTax', label: '所得税', kind: '税金', value: incomeTax },
+    { key: 'residentTax', label: '住民税', kind: '税金', value: resident },
+    { key: 'pension', label: '厚生年金保険料', kind: '社会保険料', value: pension },
+    { key: 'health', label: '健康保険料', kind: '社会保険料', value: health },
+    { key: 'childSupport', label: '子ども・子育て支援金', shortLabel: '子育て支援金', kind: '社会保険料と合わせて徴収', value: childSupport },
+    { key: 'employment', label: '雇用保険料', kind: '社会保険料', value: employ },
   ];
-  const total = rows.reduce((s, r) => s + r[1], 0);
-  const max = Math.max(...rows.map((r) => r[1]));
+  const total = rows.reduce((s, r) => s + r.value, 0);
+  const taxTotal = incomeTax + resident;
+  const pct = (v, base) => (base ? (v / base * 100).toFixed(1) : '0.0');
   $('totalPay').textContent = '年 約' + fmt(total / 10000) + '万円';
   $('homeTotalPay').textContent = '年 約' + fmt(total / 10000) + '万円';
   $('homeMonthlyPay').textContent =
     '月にすると約' + (Math.round(total / 12 / 1000) / 10) + '万円／手取りは年 約' +
-    fmt((yen - total) / 10000) + '万円';
+    fmt((yen - total) / 10000) + '万円（年収の' + pct(total, yen) + '%が引かれます）';
   $('monthlyPay').textContent =
     '月にすると約' + (Math.round(total / 12 / 1000) / 10) + '万円です。' +
-    '手取りは年 約' + fmt((yen - total) / 10000) + '万円の概算です。';
-  $('taxBars').innerHTML = rows.map(([label, value, cls]) =>
-    '<div class="bar-row"><div>' + esc(label) + '</div>' +
-    '<div class="track" aria-hidden="true"><div class="fill ' + cls + '" style="width:' + (value / max * 100).toFixed(1) + '%"></div></div>' +
-    '<div>年 約' + fmt(value / 10000) + '万円</div></div>').join('');
+    '手取りは年 約' + fmt((yen - total) / 10000) + '万円の概算です。' +
+    '引かれる合計は年収の' + pct(total, yen) + '%で、そのうち税金が' + pct(taxTotal, total) +
+    '%、社会保険料などが' + pct(total - taxTotal, total) + '%です。';
+  const stackHtml = rows.map((r) =>
+    '<span class="stack-seg" style="width:' + pct(r.value, total) + '%;background:' +
+    BREAKDOWN_COLORS[r.key] + '" title="' + esc(r.label) + ' 年 約' + fmt(r.value / 10000) +
+    '万円（合計の' + pct(r.value, total) + '%）"></span>').join('');
+  $('homeStackBar').innerHTML = stackHtml;
+  $('taxStackBar').innerHTML = stackHtml;
+  const legendHtml = rows.map((r) =>
+    '<span class="legend-item"><span class="legend-swatch" style="background:' +
+    BREAKDOWN_COLORS[r.key] + '" aria-hidden="true"></span>' + esc(r.shortLabel || r.label) + ' ' +
+    pct(r.value, yen) + '%</span>').join('');
+  $('homeStackLegend').innerHTML = legendHtml;
+  const tsl = $('taxStackLegend'); if (tsl) tsl.innerHTML = legendHtml;
+  const max = total || 1;
+  $('taxBars').innerHTML = rows.map((r) =>
+    '<div class="bar-row"><div><span class="legend-swatch" style="background:' +
+    BREAKDOWN_COLORS[r.key] + '" aria-hidden="true"></span> ' + esc(r.label) +
+    '<span class="bar-kind">（' + esc(r.kind) + '）</span></div>' +
+    '<div class="track" aria-hidden="true"><div class="fill" style="width:' +
+    (r.value / max * 100).toFixed(1) + '%;background:' + BREAKDOWN_COLORS[r.key] + '"></div></div>' +
+    '<div>年 約' + fmt(r.value / 10000) + '万円<br><span class="bar-pct">年収の' +
+    pct(r.value, yen) + '%／合計の' + pct(r.value, total) + '%</span></div></div>').join('');
 }
 for (const id of ['income', 'homeIncome']) {
   $(id).addEventListener('input', (e) => calcTax(e.target));
@@ -682,10 +822,79 @@ function chipGroup(containerId, items, initialIndex, onSelect) {
   return box;
 }
 
-chipGroup('regionChips', REGIONS, 0, ([name, value]) => {
-  $('rentBig').textContent = '月 約' + value + '万円';
-  $('rentNote').textContent = name + '・一人暮らし向けを想定したサンプル値です。広さ・築年数などの条件はまだ示せていません。';
+/* --- 都道府県タイル地図（政治家一覧と家賃で共用） ---
+   地図が苦手な人・小さい県を押しにくい人のために、一覧（select）も必ず並べる。
+   選択は保存しない。 */
+function renderTileMap(containerId, onSelect, decorate) {
+  const box = $(containerId);
+  box.innerHTML = PREFECTURES.map((p) => {
+    const d = decorate ? decorate(p) : {};
+    return '<button type="button" class="tile' + (p.short.length > 2 ? ' tile-long' : '') + '" data-pref="' + p.code + '"' +
+      ' style="grid-column:' + (p.col + 1) + ';grid-row:' + (p.row + 1) +
+      (d.bg ? ';background:' + d.bg : '') + (d.fg ? ';color:' + d.fg : '') + '"' +
+      ' aria-pressed="false" aria-label="' + esc(p.name) + (d.label ? ' ' + esc(d.label) : '') + '">' +
+      esc(p.short) + '</button>';
+  }).join('');
+  if (!box.dataset.bound) {
+    box.dataset.bound = '1';
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pref]');
+      if (btn && box._onSelect) box._onSelect(Number(btn.dataset.pref));
+    });
+  }
+  box._onSelect = onSelect;
+  return box;
+}
+function markTileSelected(containerId, code) {
+  $(containerId).querySelectorAll('[data-pref]').forEach((btn) => {
+    const selected = Number(btn.dataset.pref) === Number(code);
+    btn.setAttribute('aria-pressed', String(selected));
+    btn.classList.toggle('is-selected', selected);
+  });
+}
+function fillPrefSelect(selectId, includeAll) {
+  const regions = [...new Set(PREFECTURES.map((p) => p.region))];
+  $(selectId).innerHTML =
+    (includeAll ? '<option value="all">すべての都道府県</option>' : '') +
+    regions.map((region) => '<optgroup label="' + esc(region) + '">' +
+      PREFECTURES.filter((p) => p.region === region)
+        .map((p) => '<option value="' + p.code + '">' + esc(p.name) + '</option>').join('') +
+      '</optgroup>').join('');
+}
+
+/* --- 家賃コロプレス（サンプル値。色は朱色の濃淡、数値でも読める形にする） --- */
+const RENT_BINS = [
+  { max: 4.5, label: '4.5万円未満', bg: '#fdeee7', fg: '#211a16' },
+  { max: 5.5, label: '4.5〜5.5万円', bg: '#f6c9b3', fg: '#211a16' },
+  { max: 6.5, label: '5.5〜6.5万円', bg: '#ee9a76', fg: '#211a16' },
+  { max: 7.5, label: '6.5〜7.5万円', bg: '#dd6538', fg: '#ffffff' },
+  { max: Infinity, label: '7.5万円以上', bg: '#b03310', fg: '#ffffff' },
+];
+const rentBin = (value) => RENT_BINS.find((b) => value < b.max) || RENT_BINS[RENT_BINS.length - 1];
+let rentPrefCode = 13;
+function selectRentPref(code) {
+  rentPrefCode = Number(code);
+  const p = prefByCode(rentPrefCode);
+  markTileSelected('rentMap', rentPrefCode);
+  $('rentPrefSelect').value = String(rentPrefCode);
+  $('rentBig').textContent = '月 約' + p.rentSample.toFixed(1) + '万円';
+  $('rentSelectedName').textContent = p.name + '（サンプル値）';
+  $('rentNote').textContent = p.name + '・一人暮らし向けを想定したサンプル値です。広さ・築年数などの条件はまだ示せていません。';
+}
+renderTileMap('rentMap', selectRentPref, (p) => {
+  const bin = rentBin(p.rentSample);
+  return { bg: bin.bg, fg: bin.fg, label: '月 約' + p.rentSample.toFixed(1) + '万円（サンプル）' };
 });
+fillPrefSelect('rentPrefSelect', false);
+$('rentPrefSelect').addEventListener('change', (e) => selectRentPref(e.target.value));
+$('rentLegend').innerHTML = RENT_BINS.map((b) =>
+  '<span class="legend-item"><span class="legend-swatch" style="background:' + b.bg + '" aria-hidden="true"></span>' +
+  esc(b.label) + '</span>').join('');
+$('rentTable').innerHTML = '<table><tr><th scope="col">都道府県</th><th scope="col">家賃（サンプル）</th></tr>' +
+  PREFECTURES.slice().sort((x, y) => y.rentSample - x.rentSample)
+    .map((p) => '<tr><td>' + esc(p.name) + '</td><td>月 約' + p.rentSample.toFixed(1) + '万円</td></tr>').join('') +
+  '</table><p class="note">高い順。すべてサンプル値で、実際の家賃ではありません。出典：未設定。</p>';
+selectRentPref(13);
 
 $('landBars').innerHTML = LAND.map(([name, value]) =>
   '<div class="bar-row"><div>' + esc(name) + '</div>' +
@@ -767,8 +976,8 @@ function renderLedgerSummary() {
   $('ledgerFilterReset').hidden = !ledgerHasCondition();
   const toggle = $('ledgerFilterToggle');
   const open = !$('ledgerFilters').hidden;
-  toggle.textContent = open ? '絞り込みを閉じる'
-    : ledgerHasCondition() ? '絞り込みを変える' : '絞り込みを開く';
+  toggle.textContent = open ? '絞り込みを閉じる ↑'
+    : ledgerHasCondition() ? '絞り込みを変える ↓' : '絞り込みを開く ↓';
   toggle.setAttribute('aria-expanded', String(open));
 }
 
@@ -869,17 +1078,23 @@ function renderLedger() {
       lastMonth = ym;
     }
     const catText = item.cats.length ? item.cats.map(catName).join('・') : 'その他・まだ分類していないもの';
-    const detail = item.topicId
-      ? '<button type="button" class="detail-link" data-go="topic" data-topic-id="' + esc(item.topicId) + '">詳細を見る →</button>'
-      : '<span class="note">詳細ページは未作成です。原文へのリンクは実データ化で付けます（サンプル表示／出典：未設定）</span>';
-    html += '<article class="ledger-row">' +
-      '<p class="status' + (item.status === '決まったこと' ? '' : ' discuss') + '">' + esc(item.status) + '</p>' +
-      '<h4>' + titleHtml(item.title) + '</h4>' +
-      '<p class="ledger-formal">正式な名前：' + esc(item.formal) + '</p>' +
-      '<p class="impact">' + esc(item.impact) + '</p>' +
-      '<p class="meta">分類：' + esc(catText) + '／委員会：' + esc(item.committee) +
-      '／直近の動き：<span class="date-nowrap">' + esc(fmtDate(item.date)) + '</span></p>' +
-      '<p class="meta">サンプル表示／出典：未設定</p>' + detail + '</article>';
+    /* 詳細ページがある行は、トップのカードと同じく行全体が押せて右端に矢印。
+       未作成の行は面を付けず、押せないことが見た目で分かる形にする。 */
+    const body =
+      '<span class="status' + (item.status === '決まったこと' ? '' : ' discuss') + '">' + esc(item.status) + '</span>' +
+      '<span class="ledger-title">' + titleHtml(item.title) + '</span>' +
+      '<span class="ledger-formal">正式な名前：' + esc(item.formal) + '</span>' +
+      '<span class="impact">' + esc(item.impact) + '</span>' +
+      '<span class="meta">分類：' + esc(catText) + '／委員会：' + esc(item.committee) +
+      '／直近の動き：<span class="date-nowrap">' + esc(fmtDate(item.date)) + '</span></span>' +
+      '<span class="meta">サンプル表示／出典：未設定</span>';
+    html += item.topicId
+      ? '<button type="button" class="ledger-row is-link" data-go="topic" data-topic-id="' + esc(item.topicId) + '">' +
+        '<span class="ledger-body">' + body +
+        '</span>' +
+        '<span class="card-open" aria-hidden="true">→</span></button>'
+      : '<article class="ledger-row is-uncreated">' + body +
+        '<span class="note">詳細ページは未作成です。原文へのリンクは実データ化で付けます（サンプル表示／出典：未設定）</span></article>';
   }
   $('ledgerList').innerHTML = html;
 }
@@ -921,7 +1136,7 @@ function renderTopic(id) {
     '<details class="term"><summary>言葉：' + esc(word) + '</summary><p>' + esc(definition) + '</p></details>').join('') +
     '<p class="note">言葉の説明はサンプル表示／出典：未設定です。</p>';
   const toc = TOPIC_SECTIONS.map(([key, label]) =>
-    '<button type="button" class="toc-link" data-toc="' + key + '">' + esc(label) + '</button>').join('');
+    '<button type="button" class="toc-link" data-toc="' + key + '">' + esc(label) + ' ↓</button>').join('');
   $('topicDetail').innerHTML =
     '<p class="section-label">' + esc(catText) + '</p>' +
     '<h2 class="page-title">' + titleHtml(t.title) + '</h2>' +
@@ -993,14 +1208,14 @@ function renderTopic(id) {
 const PERSON_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="6"/><path d="M10 42c2-8 7-12 14-12s12 4 14 12"/></svg>';
 function renderPeople(list) {
   if (!list.length) {
-    $('personList').innerHTML = '<p class="note">この条件に当てはまる議員はいません（サンプル表示）。</p>';
+    $('personList').innerHTML = '<p class="note">この条件の議員は、試作のサンプルデータにはまだ入っていません。実際の議員がいないという意味ではありません。</p>';
     return;
   }
   $('personList').innerHTML = list.map((p) =>
     '<button type="button" class="person" data-person="' + esc(p.name) + '">' +
     '<span class="person-icon" aria-hidden="true">' + PERSON_ICON + '</span>' +
     '<span class="who"><b>' + esc(p.name) + '</b><br><span class="party">' + esc(p.seat) + '</span></span>' +
-    '<span>' + esc(p.party) + ' →</span></button>'
+    '<span>' + esc(p.party) + '<br><span class="person-open">詳しく見る ↓</span></span></button>'
   ).join('');
 }
 $('personList').addEventListener('click', (e) => {
@@ -1013,33 +1228,95 @@ $('personList').addEventListener('click', (e) => {
     '<p class="note">サンプル表示。出典：未設定。</p>';
   if (window.innerWidth < 820) $('personDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
-const peopleFilter = { party: 'すべて', region: 'すべて' };
+/* 都道府県で絞る: 地図と一覧のどちらからでも選べる。比例代表は都道府県とは
+   別の区分なので、表示するかどうかを別に選ぶ（実データでは衆議院の比例は
+   ブロック単位、参議院の比例は全国単位で、扱いを分けて記録する）。 */
+const peopleFilter = { party: 'すべて', prefectureCode: 'all', includeProportional: false };
 function applyPeopleFilter() {
-  renderPeople(PEOPLE.filter((p) =>
+  const shown = PEOPLE.filter((p) =>
     (peopleFilter.party === 'すべて' || p.party === peopleFilter.party) &&
-    (peopleFilter.region === 'すべて' || p.region === peopleFilter.region)));
+    (peopleFilter.prefectureCode === 'all'
+      ? true
+      : p.prefectureCode === Number(peopleFilter.prefectureCode) ||
+        (peopleFilter.includeProportional && p.prefectureCode === null)));
+  renderPeople(shown);
+  const note = $('prefSelectedNote');
+  if (peopleFilter.prefectureCode === 'all') {
+    note.textContent = 'すべての都道府県の議員 ' + shown.length + '人（サンプル）を表示しています。';
+  } else {
+    const p = prefByCode(peopleFilter.prefectureCode);
+    note.textContent = p.name + 'の議員 ' + shown.length + '人を表示しています' +
+      (peopleFilter.includeProportional ? '（比例代表も含む）' : '') + '（サンプル）。';
+  }
 }
+function selectPrefecture(code) {
+  peopleFilter.prefectureCode = code === 'all' ? 'all' : Number(code);
+  markTileSelected('prefMap', peopleFilter.prefectureCode === 'all' ? -1 : peopleFilter.prefectureCode);
+  $('prefSelect').value = String(peopleFilter.prefectureCode);
+  applyPeopleFilter();
+}
+renderTileMap('prefMap', selectPrefecture, null);
+fillPrefSelect('prefSelect', true);
+$('prefSelect').addEventListener('change', (e) => selectPrefecture(e.target.value));
+$('prefClear').addEventListener('click', () => selectPrefecture('all'));
+$('propToggle').addEventListener('click', (e) => {
+  peopleFilter.includeProportional = !peopleFilter.includeProportional;
+  e.currentTarget.setAttribute('aria-pressed', String(peopleFilter.includeProportional));
+  applyPeopleFilter();
+});
 chipGroup('partyChips', [['すべて'], ...[...new Set(PEOPLE.map((p) => p.party))].map((p) => [p])], 0,
   ([party]) => { peopleFilter.party = party; applyPeopleFilter(); });
-let propChipsBox = null;
-const regionChipsBox = chipGroup('regionFilterChips',
-  [['すべて'], ...[...new Set(PEOPLE.map((p) => p.region))]
-    .filter((r) => r !== '比例代表（全国）').map((r) => [r])], 0,
-  ([region]) => {
-    peopleFilter.region = region;
-    if (propChipsBox) propChipsBox.querySelectorAll('.chip').forEach((c, i) =>
-      c.setAttribute('aria-pressed', String(i === 0)));
-    applyPeopleFilter();
-  });
-propChipsBox = chipGroup('propFilterChips',
-  [['すべて'], ['比例代表（全国）']], 0,
-  ([region]) => {
-    peopleFilter.region = region;
-    regionChipsBox.querySelectorAll('.chip').forEach((c, i) =>
-      c.setAttribute('aria-pressed', String(i === 0)));
-    applyPeopleFilter();
-  });
-renderPeople(PEOPLE);
+applyPeopleFilter();
+
+/* --- データ層: API → JSON → 内蔵サンプルの順に読む ---
+   バックエンド（server/server.mjs）があればAPIから、静的配信では
+   data/*.json から読み、どちらも読めなければ内蔵サンプルで表示する。
+   APIの場所は index.html の meta[name=kurashi-api-base] で指定する
+   （空なら同一オリジンの /api/v1 を試す）。個人の入力は送らない。 */
+async function loadExternalData() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const meta = document.querySelector('meta[name="kurashi-api-base"]');
+  const apiBase = meta ? meta.getAttribute('content').replace(/\/$/, '') : '';
+  const sources = [
+    { ledger: apiBase + '/api/v1/ledger', politicians: apiBase + '/api/v1/politicians', rent: apiBase + '/api/v1/rent', numbers: apiBase + '/api/v1/numbers' },
+    { ledger: 'data/ledger.json', politicians: 'data/politicians.json', rent: 'data/rent-sample.json', numbers: 'data/numbers.json' },
+  ];
+  for (const src of sources) {
+    try {
+      const fetchJson = async (url) => {
+        const res = await fetch(url, { signal: AbortSignal.timeout(2500) });
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      };
+      const [ledger, politicians, rent, numbers] = await Promise.all([
+        fetchJson(src.ledger), fetchJson(src.politicians), fetchJson(src.rent),
+        fetchJson(src.numbers).catch(() => null),
+      ]);
+      if (!Array.isArray(ledger.items) || !Array.isArray(politicians.people) ||
+          !Array.isArray(rent.values)) throw new Error('shape');
+      LEDGER = ledger.items;
+      PEOPLE = politicians.people.map((p) => ({
+        name: p.name, prefectureCode: p.prefecture_code,
+        region: p.prefecture_code ? prefByCode(p.prefecture_code).name : '比例代表（全国）',
+        party: p.party, seat: p.seat, pledge: p.pledge_summary || '',
+      }));
+      for (const v of rent.values) {
+        const pref = prefByCode(v.prefecture_code);
+        if (pref) pref.rentSample = v.value_man_yen;
+      }
+      if (numbers && numbers.parameters) { NUMBERS = numbers; calcTax($('income')); }
+      renderLedgerScope(); renderLedgerFilters(); renderLedger();
+      applyPeopleFilter();
+      renderTileMap('rentMap', selectRentPref, (p) => {
+        const bin = rentBin(p.rentSample);
+        return { bg: bin.bg, fg: bin.fg, label: '月 約' + p.rentSample.toFixed(1) + '万円（サンプル）' };
+      });
+      selectRentPref(rentPrefCode);
+      return;
+    } catch { /* 次の取得元へ。全部だめなら内蔵サンプルのまま */ }
+  }
+}
+loadExternalData();
 
 /* 静的ページのコメント欄を置く（動的ページは描画時に置く） */
 mountComments();

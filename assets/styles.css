@@ -138,10 +138,6 @@ h3{font-size:18.5px;margin:0 0 4px;line-height:1.45}
 .cat .cat-no{font-family:var(--head-font);font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.08em}
 .cat b{display:block;font-size:17.5px;margin-top:6px;line-height:1.4}
 .cat span{color:var(--muted);font-size:13.5px;line-height:1.5;display:block;margin-top:3px}
-.cat .first{
-  display:inline-block;margin-top:9px;font-size:12.5px;font-weight:800;color:var(--accent-deep);
-  border-bottom:2px solid var(--sun);padding-bottom:1px;
-}
 
 /* ---------- sub pages ---------- */
 .controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:20px 0}
@@ -381,7 +377,6 @@ h1{font-size:clamp(42px,6vw,72px)}
   padding:18px;margin:0 0 12px;
 }
 .metric:hover,.topic:hover,.person:hover,.cat:hover{background:#f4efe9}
-.cat.priority{border-top:3px solid var(--accent)}
 .home-sim{padding:24px}
 
 /* 1巡目（2026-12-20）: 12分類・全件台帳・トピック詳細・コメント欄。
@@ -731,3 +726,141 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 @media(max-width:360px){
   .col.politics .topic .meta-inline{font-size:12.5px}
 }
+
+/* 2026-12-20 本人指摘の修正: 強調された項目だけが有効に見え、他が
+   「ページがない・押せない」と誤認されるコントラストをなくす。
+   押せるものは全部同じ手がかり（右端の矢印・同じ濃さの文字）を持ち、
+   優先順位は並び順と面積だけで示す。準備中・未作成だけは実態どおり
+   弱く見せてよい（ページが本当にないため）。 */
+.cat .cat-top{display:flex;justify-content:space-between;align-items:baseline;margin-top:0}
+.cat .cat-open{display:inline;margin-top:0;color:var(--accent-deep);font-weight:800;font-size:17px;line-height:1}
+.cat:hover b{text-decoration:underline;text-underline-offset:4px}
+.card-open{flex:none;align-self:center;color:var(--accent-deep);font-weight:800;font-size:19px;line-height:1}
+.metric:hover .q,.topic:hover h3{text-decoration:underline;text-underline-offset:4px}
+.chip:hover{color:var(--accent-deep);border-bottom-color:var(--accent)}
+
+/* 2026-12-20 ペルソナ批評1巡目（高校生）の修正と、地図の追加。
+   薄い面は「面全体が押せるもの」専用にする。押せない説明・グラフ・コメントは
+   白地＋線だけにし、面があるのに押せない誤認をなくす。 */
+.panel,.bars,.relation,.compare-block,.comment{
+  background:none;border:0;border-top:1px solid var(--line);border-radius:0;
+  padding:16px 2px;margin:0 0 12px;
+}
+.home-sim{background:#faf7f4}
+.ledger-row.is-link{
+  display:flex;gap:14px;width:100%;text-align:left;align-items:flex-start;
+  background:#faf7f4;border:0;border-radius:12px;padding:18px;margin:0 0 12px;
+}
+.ledger-row.is-link:hover{background:#f4efe9}
+.ledger-row.is-link:hover .ledger-title{text-decoration:underline;text-underline-offset:4px}
+.ledger-body{flex:1;min-width:0}
+.ledger-title{display:block;font-size:19px;font-weight:800;line-height:1.45;margin:0 0 4px}
+.ledger-row .ledger-formal,.ledger-row .impact,.ledger-row .meta,.ledger-row .note{display:block}
+.ledger-row.is-uncreated{
+  background:none;border:0;border-top:1px solid var(--line);border-radius:0;
+  padding:16px 2px;margin:0 0 12px;
+}
+.detail-link-like{display:block;color:var(--accent);font-weight:800;margin-top:8px}
+/* チップ: 未選択も押せると分かる濃さの下線。選択中は朱色＋太字で区別する */
+.chip{color:var(--ink);border-bottom:2px solid #a89c92}
+.chip[aria-pressed="true"]{color:var(--accent-deep);font-weight:800;border-bottom:3px solid var(--accent)}
+/* 朱色の文字は押せるもの専用。分類ラベルは墨色にし、左の短い棒だけ朱色に残す */
+.section-label{color:var(--ink)}
+/* ナビ: 政治家一覧の優先は常時表示と位置で示し、文字色は他と揃える */
+#siteNav button.cta{color:var(--ink)!important}
+.header-politicians{color:var(--ink)}
+/* 開閉は「↓」の型に揃える（ページ移動の「→」と分ける） */
+.criteria summary,.status-meanings summary,.constitution-note summary,.term summary{list-style:none}
+.criteria summary::-webkit-details-marker,.status-meanings summary::-webkit-details-marker,
+.constitution-note summary::-webkit-details-marker,.term summary::-webkit-details-marker{display:none}
+.criteria summary::after,.status-meanings summary::after,
+.constitution-note summary::after,.term summary::after{content:" ↓";color:var(--accent-deep);font-weight:800}
+.criteria[open] summary::after,.status-meanings[open] summary::after,
+.constitution-note[open] summary::after,.term[open] summary::after{content:" ↑"}
+.person-open{color:var(--accent-deep);font-weight:800;font-size:14px}
+@media(max-width:820px){
+  .sim-links .detail-link{font-size:13.5px}
+}
+/* 都道府県タイル地図: 同じ大きさの四角で並べる模式図。
+   小さい県も同じ大きさで押せる。色は朱色系の濃淡だけを使う。 */
+.pref-picker{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);gap:28px;align-items:start;margin:10px 0 18px}
+.tile-map{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:560px}
+.tile{
+  aspect-ratio:1;border:0;border-radius:4px;background:#faf7f4;color:var(--ink);
+  font-size:12px;font-weight:700;line-height:1;padding:0;min-height:34px;
+  display:grid;place-items:center;
+}
+.tile:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.tile.is-selected{outline:3px solid var(--ink);outline-offset:-3px;font-weight:800}
+#prefMap .tile[aria-pressed="true"]{background:var(--accent);color:#fff}
+.pref-select{
+  font:inherit;font-weight:700;width:100%;max-width:320px;padding:12px;
+  border:0;border-bottom:2px solid #a89c92;background:#faf7f4;color:var(--ink);border-radius:8px 8px 0 0;
+  min-height:48px;margin:6px 0 12px;
+}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 4px;font-size:13.5px;font-weight:700}
+.legend-item{display:inline-flex;align-items:center;gap:6px}
+.legend-swatch{width:18px;height:18px;border-radius:4px;display:inline-block}
+@media(max-width:820px){
+  .pref-picker{grid-template-columns:1fr;gap:16px}
+  .tile-map{max-width:none}
+  .tile{font-size:10.5px;min-height:28px}
+}
+
+/* 内訳の積み上げグラフ: 色だけに頼らず、項目名・金額・%を併記する */
+.stack-wrap{margin:10px 0 4px}
+.stack-bar{display:flex;width:100%;height:22px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.stack-bar-large{height:34px;margin:12px 0 6px}
+.stack-seg{display:block;height:100%;min-width:2px}
+.stack-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:13px;font-weight:700}
+.bar-kind{color:var(--muted);font-size:13px}
+.bar-pct{color:var(--muted);font-size:13px;font-weight:700}
+.source-list{margin:10px 0;padding-left:20px}
+.source-list li{margin:4px 0}
+@media(max-width:820px){
+  .bar-row{grid-template-columns:128px 1fr 108px}
+}
+
+.pref-picker>*{min-width:0}
+.tile-map{width:100%}
+.tile{min-width:0;overflow:hidden}
+@media(max-width:820px){
+  .stack-bar{height:18px}
+  .stack-legend{font-size:12.5px;gap:2px 10px}
+  .bar-row{grid-template-columns:118px 1fr 118px;gap:8px}
+}
+
+/* 1巡目批評（無関心な一般の人）の残り: ナビ・矢印位置・検索欄などの統一 */
+.topic.ledger-entry h3{color:var(--ink);text-decoration:none}
+.card-open{align-self:flex-start;margin-top:2px}
+.ledger-search{background:#faf7f4;border-bottom:2px solid #a89c92;border-radius:8px 8px 0 0}
+.progress li+li::before{content:"／　"}
+.comment-delete{text-decoration:underline;text-underline-offset:3px}
+.footer-inner .foot-logo{border:0;background:none;padding:0;cursor:pointer;text-align:left}
+@media(max-width:820px){
+  #siteNav.open{gap:0}
+  #siteNav button{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  #siteNav button::after{content:"→";color:var(--accent-deep);font-weight:800}
+  #siteNav button[aria-current="page"]::after{display:block}
+}
+@media(max-width:820px){
+  #siteNav button[aria-current="page"]::after{
+    position:static;width:auto;height:auto;margin:0;border-radius:0;background:none;
+  }
+}
+
+.stack-caption{font-size:12.5px;color:var(--sub);margin:10px 0 6px}
+.big{color:var(--ink)}
+.legend-swatch{border:1px solid var(--line)}
+.tile-long{font-size:8.5px;letter-spacing:-.02em}
+@media(max-width:640px){
+  .pref-picker{display:flex;flex-direction:column}
+  .pref-picker>div:last-child{order:-1}
+  .tile-map button{min-height:34px}
+  .bar-row{grid-template-columns:1fr auto;grid-template-areas:"name value" "track track";row-gap:4px}
+  .bar-row>:nth-child(1){grid-area:name}
+  .bar-row>:nth-child(2){grid-area:track}
+  .bar-row>:nth-child(3){grid-area:value;white-space:nowrap;text-align:right}
+  .nav-people{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+}
+#prefMap .tile{background:#f1e9e1}
