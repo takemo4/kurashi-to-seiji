@@ -6,7 +6,7 @@
 <title>くらしと政治 — 試作</title>
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%232b3a8f'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f2c14e' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c24327'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261220-5">
+<link rel="stylesheet" href="assets/styles.css?v=20261220-6">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -30,10 +30,6 @@
     <div>
       <p class="section-label">国民のための政治プラットフォーム <span class="sample">試作・数字はサンプル</span></p>
       <h1>政治は、あなたの<span class="hl">生活</span>の<br>どこに<span class="hl-coral">触れている？</span></h1>
-      <p class="lead">給料から引かれる金額、家賃、病院の窓口で払う割合。生活の数字と、国会で今起きていることを並べて、その間にある「どう影響するか」を短く、出典つきでつなぎます。</p>
-      <div class="hero-points" aria-label="このサイトで分かること">
-        <span>自分の払っている金額</span><span>今週の国会</span><span>政治家は誰か</span>
-      </div>
     </div>
     <figure class="hero-art">
       <svg viewBox="0 0 420 270" role="img" aria-label="家と給与明細から国会議事堂へ点線がつながる図">
@@ -56,7 +52,6 @@
         </g>
         <path d="M30 218h360" stroke="#f0b8a3" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/>
       </svg>
-      <figcaption>家計の数字から、国会の決定まで。点線の間にある影響を、このサイトで確かめられます。</figcaption>
     </figure>
   </div>
 
@@ -64,7 +59,6 @@
     <div class="home-sim-copy">
       <p class="section-label">触ってみる</p>
       <h2 id="homeSimTitle">年収を動かすと、払う金額が変わる</h2>
-      <p>税金と社会保険料の概算です。会社員・独身・扶養なし・40歳未満の前提で、入力は保存しません。</p>
     </div>
     <div class="home-sim-control">
       <label for="homeIncome"><b>年収</b>　<span id="homeIncomeLabel">420万円</span></label>
@@ -81,7 +75,7 @@
   <div class="columns">
     <div class="col">
       <div class="col-head"><span class="no" aria-hidden="true">1</span><h2>あなたの生活</h2></div>
-      <p class="sub">数字の前提は、数字のすぐそばに書きます。</p>
+      
       <button type="button" class="metric" data-go="tax">
         <span class="thumb t-indigo" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="7" width="28" height="34" rx="4" fill="#fff" stroke="#1d2138" stroke-width="2.5"/><path d="M17 17h14M17 24h14M17 31h8" stroke="#c93a12" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="34" r="7" fill="#f5b921" stroke="#1d2138" stroke-width="2.5"/></svg></span>
         <span class="body"><span class="q">今、自分が払っている税金と社会保険料</span>
@@ -110,7 +104,7 @@
 
     <div class="col politics">
       <div class="col-head"><span class="no" aria-hidden="true">2</span><h2>政治で今起きていること</h2></div>
-      <p class="sub">選挙の時期だけではなく、常に見える場所に置きます。</p>
+      
       <button type="button" class="topic" data-go="diet">
         <span class="thumb t-pink" aria-hidden="true">医</span>
         <span class="body"><span class="status discuss">議論中</span>
@@ -139,33 +133,8 @@
   </div>
 
   <div class="section">
-    <div class="section-head"><h2>決まったことは、生活にどう届く？</h2><span class="rule" aria-hidden="true"></span></div>
-    <p class="sub">このサイトの中心は、このつながりです。難しい言葉ではなく、誰に・いつから・いくら変わるかで書きます。</p>
-    <div class="flow">
-      <div class="step" data-step="STEP 1"><b>国会で議論・決定</b><p>医療費の負担割合の見直しが議論されています。まだ決まっていません。</p></div>
-      <div class="arr">→</div>
-      <div class="step" data-step="STEP 2"><b>制度が変わる</b><p>決まれば、年齢や収入の区分ごとに窓口負担の割合が変わります。</p></div>
-      <div class="arr">→</div>
-      <div class="step" data-step="STEP 3"><b>あなたの生活</b><p>病院で1万円の医療を受けた時の支払いが、3,000円からどう変わるかで見せます。</p></div>
-    </div>
-    <p class="note">決まったこと、政府や政党が言っていること、推測は分けて書きます。要約の根拠になった原文へ1タップで行ける形にします。</p>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><h2>今・これから・過去の要約</h2><span class="rule" aria-hidden="true"></span></div>
-    <p class="sub">扱うのは今の生活と今の議題が中心です。過去は、なぜ今こうなっているかを理解するための要約だけを置きます。</p>
-    <div class="flow">
-      <div class="step" data-step="今"><b>今の生活と議題</b><p>あなたの生活の数字と、国会で議論されているテーマを常に見せます。</p></div>
-      <div class="arr">→</div>
-      <div class="step" data-step="これから"><b>起こりうる変化</b><p>決まった場合に何がどう変わる可能性があるかを、可能性として分けて書きます。予測を事実のように書きません。</p></div>
-      <div class="arr">→</div>
-      <div class="step" data-step="過去"><b>過去の要約</b><p>制度が今の形になった経緯を短くまとめ、詳しい記録は出典へ案内します。</p></div>
-    </div>
-  </div>
-
-  <div class="section">
     <div class="section-head"><h2>生活テーマ10分類</h2><span class="rule" aria-hidden="true"></span></div>
-    <p class="sub">全部を一面に。色が付いた4つが、最初の画面で目に入る身近なテーマです。</p>
+    
     <div class="grid10" id="catGrid"></div>
   </div>
 </section>
@@ -195,13 +164,11 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">住まいと暮らし</p>
   <h2 class="page-title">家賃と土地の値段</h2>
-  <p class="lead">家賃の平均は、広さや築年数で大きく変わります。条件を数字のそばに書いて、自分の住む地域で見られるようにします。</p>
   <div class="controls" id="regionChips" role="group" aria-label="地域を選ぶ"></div>
   <div class="big" id="rentBig">月 約8.5万円</div>
   <p class="sub" id="rentNote">東京都・一人暮らし向け・サンプル値です。</p>
   <div class="section">
     <h2>土地の値段の上がり下がり</h2>
-    <p class="sub">本番では日本地図の中で、地域ごとの変化と出典を見られる形にします。試作では地域別の棒で示します。</p>
     <div class="bars" id="landBars"></div>
   </div>
   <div class="panel"><h3>政治とのつながり</h3><p>住宅支援、固定資産税、空き家対策、都市計画が、住まいの費用に関わります。決まったことと議論中のことを分けて表示します。</p></div>
@@ -212,7 +179,6 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">健康と安心</p>
   <h2 class="page-title">病院の窓口で、何割払う？</h2>
-  <p class="lead">補助の総額よりも、自分の支払い割合の方がピンときます。年齢や収入の区分で変わることを、その場で見せます。</p>
   <div class="controls" id="ageChips" role="group" aria-label="年齢区分を選ぶ"></div>
   <div class="big" id="copayBig">3割</div>
   <p class="sub" id="copayNote">1万円の医療を受けた場合、窓口では3,000円です。サンプル表示です。</p>
@@ -225,7 +191,6 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">国会で今議論されていること</p>
   <h2 class="page-title">生活の言葉で、3つだけ。</h2>
-  <p class="lead">議題の言葉そのままではなく、あなたの生活のどこに触れるかで見出しを作ります。</p>
   <div id="dietList"></div>
   <p class="note">テーマの選び方の基準は公開します。決まったこと、言われていること、推測を分け、出典と原文への導線を付けます。</p>
 </section>
@@ -235,7 +200,6 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">生活テーマ</p>
   <h2 class="page-title">10分類、全部ここに。</h2>
-  <p class="lead">身近なところから入って、必要な時に広げられます。どのテーマから入っても、読む順番は同じです。</p>
   <div class="grid10" id="catGrid2"></div>
   <div class="panel"><h3>どのページも同じ順番</h3><p>何が起きているか → 今どこまで進んだか → 誰が何と言っているか（同じ条件で並べる）→ 次に何が起きるか → 出典。</p></div>
 </section>
@@ -245,13 +209,11 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">政治家を見る <span class="sample">試作・人物はサンプル</span></p>
   <h2 class="page-title">誰が国会議員なのか、分かるように。</h2>
-  <p class="lead">政党で分類し、公約とプロフィールへすぐ飛べる形にします。関係図の線は、確かめられる事実だけに引きます。</p>
   <div class="controls" id="partyChips" role="group" aria-label="政党で絞る"></div>
   <div class="two">
     <div><h2>一覧</h2><div id="personList"></div></div>
     <div>
       <h2>関係図</h2>
-      <p class="sub">同じ政党、同じ委員会、共同で出した法案など、根拠のある関係だけを表示します。</p>
       <div class="relation"><svg viewBox="0 0 420 300" width="100%" role="img" aria-label="政治家の関係図の試作">
         <line x1="110" y1="80" x2="300" y2="70" stroke="#565d78" stroke-width="2.5"/>
         <line x1="110" y1="80" x2="210" y2="210" stroke="#565d78" stroke-width="2" stroke-dasharray="7 5"/>
@@ -277,6 +239,6 @@
   特定の政党・政治家を推したり批判したりしません。出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。表示中の数字と人物は試作サンプルです。
 </div></footer>
 
-<script src="assets/app.js?v=20261220-5" defer></script>
+<script src="assets/app.js?v=20261220-6" defer></script>
 </body>
 </html>
