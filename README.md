@@ -24,3 +24,8 @@
 - `scripts/fetch-diet.mjs` — 国会会議録検索システムの公式APIから会議一覧を取得する
 - `scripts/validate.mjs` — 公開前ゲート。出典・日付・前提が揃わない実データの公開を止める
 - `docs/architecture.md` — 自動化とデータベースの設計メモ（情報源ごとの取得方法、MCPの使い分け、人の判断が残る所）
+- `data/ledger.json` / `data/politicians.json` / `data/rent-sample.json` — 台帳・議員・家賃のデータ（試作。スキーマは `data/schema/`）
+- `data/numbers.json` — 数字と計算式の台帳（料率・計算式・公式出典・確認日を1か所で管理。説明は `docs/numbers-ledger.md`）
+- `server/server.mjs` — 最小バックエンド（依存なし）。`npm start` でサイトとAPI（`/api/v1/...`）が動く。設計と段階移行は `docs/backend.md`
+- `scripts/check-sources.mjs` — 公式出典の到達確認と変更検知（月1回、GitHub Actions）。計算式は自動で書き換えず、人が確認する
+- `npm test` — データ検証とAPIテスト（外部通信なし）

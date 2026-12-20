@@ -1,0 +1,10 @@
+{
+  "name": "kurashi-to-seiji",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && node scripts/test-api.mjs"
+  }
+}

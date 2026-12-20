@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>くらしと政治 — 試作</title>
+<meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261220-18">
+<link rel="stylesheet" href="assets/styles.css?v=20261220-19">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -58,15 +59,21 @@
       <div class="range-ends" aria-hidden="true"><span>150万円</span><span>1,200万円</span></div>
       <div class="home-sim-result" aria-live="polite">
         <span>税金と社会保険料</span>
-        <strong id="homeTotalPay">年 約91万円</strong>
-        <span id="homeMonthlyPay">月にすると約7.6万円</span>
+        <strong id="homeTotalPay">年 約87万円</strong>
+        <span id="homeMonthlyPay">月にすると約7.3万円</span>
+      </div>
+      <div class="stack-wrap">
+        <p class="stack-caption">棒の長さは「引かれる合計」の中の割合、%は年収の何%かです</p>
+        <div class="stack-bar" id="homeStackBar" role="img" aria-label="税金と社会保険料の内訳の積み上げグラフ"></div>
+        <p class="stack-legend" id="homeStackLegend"></p>
+        <button type="button" class="detail-link" data-go="tax" data-scroll-to="taxSources">出典と前提を見る →</button>
       </div>
       <button type="button" class="connect-link" data-go="topic" data-topic-id="topic-payroll">この金額は、国会で決まります →</button>
       <p class="permission-note">自分の年収でなくても大丈夫です。家族の年収で動かしてみてください。</p>
       <p class="note premise-note">会社員1人・独身・扶養なし・40歳未満の概算（サンプル）／入力は保存しません</p>
       <div class="sim-links">
-        <button type="button" class="detail-link" data-go="tax" data-scroll-to="outsideRange">年収150万円未満の人はこちら →</button>
-        <button type="button" class="detail-link" data-go="tax" data-scroll-to="incomeMeasure">内訳と物差しを見る →</button>
+        <button type="button" class="detail-link" data-go="tax" data-scroll-to="outsideRange">150万円未満の人はこちら →</button>
+        <button type="button" class="detail-link" data-go="tax" data-scroll-to="incomeMeasure">内訳と物差し →</button>
       </div>
     </div>
   </section>
@@ -80,23 +87,23 @@
         <span class="body"><span class="status discuss">委員会で議論中</span> <span class="meta-inline">直近の動き：<span class="date-nowrap">2026年12月16日</span></span>
         <h3>医療費の<wbr>負担割合を<wbr>どうするか</h3>
         <span class="impact">決まれば、病院の窓口で払う金額が変わります。</span><span class="reason">選んだ理由：病院にかかる人全員に関わり、直近に委員会で動きがあったため</span><span class="meta">サンプル表示／出典：未設定</span></span>
-      </button>
+      <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="topic" data-go="topic" data-topic-id="topic-seats">
         <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38a17 17 0 0 1 32 0"/><path d="M15 38a10 10 0 0 1 18 0" stroke="#c93a12"/><path d="M6 42h36"/><circle cx="14" cy="24" r="1.8" fill="#211a16" stroke="none"/><circle cx="24" cy="19" r="1.8" fill="#211a16" stroke="none"/><circle cx="34" cy="24" r="1.8" fill="#211a16" stroke="none"/></svg></span>
         <span class="body"><span class="status discuss">委員会で議論中</span> <span class="meta-inline">直近の動き：<span class="date-nowrap">2026年12月18日</span></span>
         <h3>議員の人数と選挙区は、<wbr>誰がどう決めるのか</h3>
         <span class="impact">決まれば、選挙区ごとの議員の人数や投票の重みが変わります。</span><span class="reason">選んだ理由：選挙制度は投票する全員に関わり、直近に動きがあったため</span><span class="meta">サンプル表示／出典：未設定</span></span>
-      </button>
+      <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="topic" data-go="topic" data-topic-id="topic-peace">
         <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c4 4 6 9 6 15s-2 11-6 15c-4-4-6-9-6-15s2-11 6-15" stroke="#c93a12"/></svg></span>
         <span class="body"><span class="status discuss">委員会で議論中</span> <span class="meta-inline">直近の動き：<span class="date-nowrap">2026年12月17日</span></span>
         <h3>戦争と平和について、<wbr>国会で何が<wbr>決められているか</h3>
         <span class="impact">防衛費や自衛隊の役割など、国の決めごとが変わりえます。</span><span class="reason">選んだ理由：分類の偏りを避ける基準で選んだため、外交と戦争・平和の議論を入れています</span><span class="meta">サンプル表示／出典：未設定</span></span>
-      </button>
+      <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="topic ledger-entry" data-go="ledger">
-        <span class="body"><h3>国会の議論の一覧を見る →</h3>
+        <span class="body"><h3>国会の議論の一覧を見る</h3>
         <span class="impact">分類や状態で絞れます。今はサンプル12件だけです。</span><span class="meta">サンプル表示／出典：未設定</span></span>
-      </button>
+      <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="shortcut-link" data-scroll-home="homeCategories">生活テーマ12分類へ ↓</button>
     </div>
 
@@ -106,20 +113,21 @@
         <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24 24 10l16 14"/><path d="M15 21v19h18V21"/><path d="M21 40V30h6v10" stroke="#c93a12"/></svg></span>
         <span class="body"><span class="q">東京都で一人暮らしの家賃</span>
         <span class="num">月 約8.5万円</span>
-        <span class="note">東京都・一人暮らし向けを想定したサンプル値です。広さ・築年数などの条件はまだ示せていません。</span><span class="note card-next">土地の値段の地図へ →</span></span>
-      </button>
+        <span class="note">東京都・一人暮らし向けを想定したサンプル値です。広さ・築年数などの条件はまだ示せていません。</span><span class="note card-next">家賃の地図と土地の値段へ</span></span>
+      <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="metric" data-go="health">
         <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20v36l-3.3-2.6L27.4 42l-3.4-2.6L20.6 42l-3.3-2.6L14 42z"/><path d="M20 16h8M20 23h8" stroke="#c93a12"/><path d="M20 30h5"/></svg></span>
         <span class="body"><span class="q">病院の窓口で払う割合</span>
         <span class="num">3割</span>
-        <span class="note">一般的な会社員の場合。年齢や収入で変わります。子どもの医療費は、自治体によって助成があり、実際の負担は下がることがあります。自分の割合へ →</span></span>
-      </button>
+        <span class="note">一般的な会社員の場合。年齢や収入で変わります。子どもの医療費は、自治体によって助成があり、実際の負担は下がることがあります。自分の割合へ</span></span>
+      <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="shortcut-link" data-go="category" data-cat="3">子育てのお金・<wbr>保育園と学校は<wbr>「子育てと教育」へ →</button>
     </div>
   </div>
 
   <div class="section" id="homeCategories">
     <div class="section-head"><h2>生活テーマ<wbr>12分類</h2><span class="rule" aria-hidden="true"></span></div>
+    <p class="note">身近なものから並べています。重要さの順位ではありません。どれも開けます。</p>
     
     <div class="grid10" id="catGrid"></div>
   </div>
@@ -139,18 +147,35 @@
     <p class="note">自分の年収でなくても大丈夫です。家族の年収で動かしてみてください。会社員・独身・扶養なし・40歳未満の概算（サンプル）なので、家庭の金額とは少し違います。入力は保存しません。扶養する家族がいる場合は、税金はこの概算より下がることがあります。</p>
     <p class="note">開始値の420万円は試作で決めた金額で、平均や中央値ではありません。年収150万円未満と1,200万円を超える場合は、この概算の範囲外です。</p>
   </div>
-  <div class="big" id="totalPay">年 約91万円</div>
-  <p class="sub" id="monthlyPay">月にすると約7.6万円です。</p>
+  <div class="big" id="totalPay">年 約87万円</div>
+  <p class="sub" id="monthlyPay">月にすると約7.3万円です。</p>
+  <h3>内訳（何に、何%引かれているか）</h3>
+  <p class="note">棒の長さは引かれる合計の中の割合です。%は「年収の何%か」と「引かれる合計の何%か」の両方を書いています。朱色系が税金、茶・灰色系が社会保険料です。</p>
+  <div class="stack-bar stack-bar-large" id="taxStackBar" role="img" aria-label="税金と社会保険料の内訳の積み上げグラフ"></div>
+  <p class="stack-legend" id="taxStackLegend"></p>
+  <button type="button" class="detail-link" data-go="tax" data-scroll-to="taxSources">出典と前提を見る ↓</button>
   <div class="bars" id="taxBars"></div>
   <div class="two">
     <div class="panel"><h3>この数字が変わる時</h3><p>税率や保険料率、控除の金額が変わると、この概算も変わります。国会で議論されている変更は、決まったかどうかを分けて表示します。</p></div>
-    <div class="panel"><h3>出典と前提</h3><p>出典：未設定（サンプル）。計算は簡略化した概算です。</p></div>
+    <div class="panel" id="taxSources"><h3>出典と前提</h3>
+      <p>料率と計算式は公式文書で確認した値を使い、簡略化した概算です（標準報酬月額の等級、賞与、扶養、自治体の違いは入れていません）。数字と計算式は、出典と確認日を付けた管理表で管理しています。</p>
+      <ul class="source-list">
+        <li>所得税の税率：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm" target="_blank" rel="noopener">国税庁 No.2260 所得税の税率 ↗</a></li>
+        <li>給与所得控除：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm" target="_blank" rel="noopener">国税庁 No.1410 給与所得控除 ↗</a></li>
+        <li>基礎控除：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm" target="_blank" rel="noopener">国税庁 No.1199 基礎控除 ↗</a></li>
+        <li>住民税：<a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html" target="_blank" rel="noopener">総務省 個人住民税 ↗</a></li>
+        <li>健康保険料率・子ども・子育て支援金：<a href="https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/" target="_blank" rel="noopener">協会けんぽ 都道府県毎の保険料率 ↗</a></li>
+        <li>厚生年金保険料率：<a href="https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html" target="_blank" rel="noopener">日本年金機構 厚生年金保険の保険料 ↗</a></li>
+        <li>雇用保険料率：<a href="https://jsite.mhlw.go.jp/yamagata-roudoukyoku/koyouhoken-20260316.html" target="_blank" rel="noopener">厚生労働省 令和8年度の雇用保険料率について ↗</a></li>
+      </ul>
+      <p class="note">最終確認：2026年12月20日。料率は年度で変わるため、定期確認の仕組みで変更を検知します。</p>
+    </div>
   </div>
   <div class="section" id="incomeMeasure">
     <h2>年収の物差し</h2>
     <p class="note">開始値の420万円は試作で決めた金額で、平均や中央値ではありません。平均と中央値は違う物差しです。全世帯では、平均以下の世帯が61.5%です（厚生労働省「2025年 国民生活基礎調査」）。</p>
     <table class="measure-table">
-      <tr><th scope="row">個人の平均給与</th><td>平均給与は478万円です（2024年分、1年を通じて勤務した給与所得者、国税庁「民間給与実態統計調査」）。平均は、高い年収の人に引っ張られます。内訳は、男性587万円／女性333万円、正社員（正職員）545万円／正社員（正職員）以外206万円です（いずれも2024年分、1年を通じて勤務した給与所得者、国税庁）。</td></tr>
+      <tr><th scope="row">個人の平均給与</th><td>平均給与は478万円です（2024年分、1年を通じて勤務した給与所得者、国税庁「民間給与実態統計調査」）。平均は、高い年収の人に引っ張られます。内訳は、男性587万円／女性333万円、正社員（正職員）545万円／正社員（正職員）以外206万円です（いずれも2024年分、1年を通じて勤務した給与所得者、国税庁）。<br><a href="https://www.nta.go.jp/publication/statistics/kokuzeicho/minkan/gaiyou/2024.htm" target="_blank" rel="noopener">出典：国税庁「令和6年分 民間給与実態統計調査」→</a></td></tr>
       <tr><th scope="row">世帯の所得</th><td>世帯の所得の中央値は451万円、18歳未満の子どもがいる世帯では766万円です（2024年の1年間の所得、税金や社会保険料を引く前、厚生労働省「2025年 国民生活基礎調査」）。世帯の所得は、家族全員の収入を合わせたものです。このページの年収バーの計算（会社員1人・独身・扶養なし）とは単位が違います。全世帯の451万円には高齢者世帯（全世帯の31.9%）が含まれるため低く見えます。だから、子どもがいる世帯の766万円と並べて示しています。<br><a href="https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/" target="_blank" rel="noopener">出典：厚生労働省「2025年 国民生活基礎調査の<span class="keep-tail">概況」→</span></a></td></tr>
     </table>
   </div>
@@ -172,9 +197,22 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">住まいと暮らし</p>
   <h2 class="page-title">家賃と土地の値段</h2>
-  <div class="controls" id="regionChips" role="group" aria-label="地域を選ぶ"></div>
-  <div class="big" id="rentBig">月 約8.5万円</div>
+  <p class="filter-label" id="rentMapLabel">都道府県を選ぶ（地図か一覧から）</p>
+  <div class="pref-picker">
+    <div>
+      <div class="tile-map" id="rentMap" role="group" aria-labelledby="rentMapLabel"></div>
+      <div class="map-legend" id="rentLegend" aria-label="家賃の色の凡例"></div>
+      <p class="note">地図は都道府県を同じ大きさの四角で並べた模式図です。色が濃いほど家賃が高いことを表します（サンプル値）。</p>
+    </div>
+    <div>
+      <label class="filter-label" for="rentPrefSelect">一覧から選ぶ</label>
+      <select id="rentPrefSelect" class="pref-select"></select>
+      <div class="big" id="rentBig">月 約8.5万円</div>
+      <p class="note" id="rentSelectedName">東京都</p>
+    </div>
+  </div>
   <p class="sub" id="rentNote">東京都・一人暮らし向けを想定したサンプル値です。広さ・築年数などの条件はまだ示せていません。</p>
+  <details class="criteria" id="rentTableWrap"><summary>47都道府県の数値を一覧で見る</summary><div id="rentTable"></div></details>
   <p class="note">この金額はサンプルです。本番では、国の統計（総務省「住宅・土地統計調査」、2023年10月時点）から、地域・借家の種類（民営など）・世帯人数・広さ・建築時期をそろえた平均家賃を、共益費を含むかどうかと一緒に示します。統計の家賃は住んでいる人の家賃で、今募集している部屋の値段ではありません。駅からの距離はこの統計では示せません。</p>
   <div class="section">
     <h2>土地の値段の上がり下がり</h2>
@@ -189,6 +227,7 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">健康と安心</p>
   <h2 class="page-title">病院の窓口で、何割払う？</h2>
+  <p class="filter-label">年齢を選ぶ</p>
   <div class="controls" id="ageChips" role="group" aria-label="年齢区分を選ぶ"></div>
   <div class="big" id="copayBig">3割</div>
   <p class="sub" id="copayNote">1万円の医療を受けた場合、窓口では3,000円です。サンプル表示です。</p>
@@ -202,12 +241,12 @@
 <section id="view-ledger" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
   <h2 class="page-title">国会の議論の<wbr>一覧（台帳・試作）</h2>
-  <p class="ledger-range"><span id="ledgerRangeText">試作のサンプル12件だけです。全部ではありません。</span>　<button type="button" class="inline-link" id="ledgerScopeJump">表示範囲と選び方の基準</button></p>
+  <p class="ledger-range"><span id="ledgerRangeText">試作のサンプル12件だけです。全部ではありません。</span>　<button type="button" class="inline-link" id="ledgerScopeJump">表示範囲と選び方の基準 ↓</button></p>
   <label class="ledger-search-label" for="ledgerSearch">言葉で探す（議案名・委員会名・生活の言葉）</label>
   <input id="ledgerSearch" class="ledger-search" type="search" autocomplete="off" placeholder="例：医療費、憲法、予算委員会">
   <div class="filter-summary">
     <span id="ledgerFilterSummary" aria-live="polite"></span>
-    <button type="button" class="filter-toggle" id="ledgerFilterToggle" aria-expanded="false" aria-controls="ledgerFilters">絞り込みを開く</button>
+    <button type="button" class="filter-toggle" id="ledgerFilterToggle" aria-expanded="false" aria-controls="ledgerFilters">絞り込みを開く ↓</button>
     <button type="button" class="filter-reset" id="ledgerFilterReset" hidden>すべてに戻す</button>
   </div>
   <div id="ledgerFilters" hidden></div>
@@ -245,7 +284,7 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">生活テーマ</p>
   <h2 class="page-title">12分類、全部ここに。</h2>
-  <p class="note">身近なものから並べています。重要さの順位ではありません。</p>
+  <p class="note">身近なものから並べています。重要さの順位ではありません。どれも開けます。</p>
   <div class="grid10" id="catGrid2"></div>
   <div class="panel"><h3>どのページも同じ順番</h3><p>何が起きているか → 生活への影響 → どこまで進んだか → 誰が何と言っているか（同じ条件で並べる）→ 次に何が起きるか → 参加の入口 → 出典。</p></div>
   <section class="comments" data-comments="categories" aria-label="生活テーマ一覧へのコメント"></section>
@@ -314,10 +353,22 @@
   <h2 class="page-title">誰が国会議員なのか、分かるように。</h2>
   <p class="filter-label" id="partyFilterLabel">政党で絞る</p>
   <div class="controls filter-chips" id="partyChips" role="group" aria-labelledby="partyFilterLabel"></div>
-  <p class="filter-label" id="regionFilterLabel">地域で絞る</p>
-  <div class="controls filter-chips" id="regionFilterChips" role="group" aria-labelledby="regionFilterLabel"></div>
-  <p class="filter-label" id="propFilterLabel">比例代表で絞る</p>
-  <div class="controls filter-chips" id="propFilterChips" role="group" aria-labelledby="propFilterLabel"></div>
+  <p class="filter-label" id="prefMapLabel">都道府県で絞る（地図か一覧から）</p>
+  <div class="pref-picker">
+    <div>
+      <div class="tile-map" id="prefMap" role="group" aria-labelledby="prefMapLabel"></div>
+      <p class="note">地図は都道府県を同じ大きさの四角で並べた模式図です。小さい県も同じ大きさで押せます。押しにくい時は一覧から選んでください。</p>
+    </div>
+    <div>
+      <label class="filter-label" for="prefSelect">一覧から選ぶ</label>
+      <select id="prefSelect" class="pref-select"></select>
+      <div class="controls filter-chips">
+        <button type="button" class="chip" id="propToggle" aria-pressed="false">比例代表（全国）の議員も表示</button>
+        <button type="button" class="chip" id="prefClear">すべての都道府県</button>
+      </div>
+      <p class="note" id="prefSelectedNote" aria-live="polite"></p>
+    </div>
+  </div>
   <div class="two">
     <div><h2>一覧</h2><div id="personList"></div></div>
     <div>
@@ -343,11 +394,11 @@
 </main>
 
 <footer><div class="footer-inner">
-  <div class="foot-logo">くらし<span>と</span>政治</div>
+  <button type="button" class="foot-logo" data-go="home">くらし<span>と</span>政治 ↑</button>
   目的は、日本で暮らす人が政治の決めごとを知り、参加できる入口を増やすことです。参加には、調べることや意見を伝えることも含みます。特定の政党・政治家を推したり批判したりしません。<br>
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。表示中の数字と人物は試作サンプルです。
 </div></footer>
 
-<script src="assets/app.js?v=20261220-18" defer></script>
+<script src="assets/app.js?v=20261220-19" defer></script>
 </body>
 </html>
