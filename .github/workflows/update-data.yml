@@ -2,23 +2,31 @@ name: Update data
 
 on:
   schedule:
-    # 毎日 09:00 JST（UTC 00:00）
+    # 毎日 09:00 JST（UTC 00:00）。取得先への負荷を考え、頻度は1日1回に留める。
     - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: 国会会議録を取得
+      - name: 国会会議録の会議一覧を取得
         run: node scripts/fetch-diet.mjs
+      - name: 公開前ゲート（出典・日付・前提の検証）
+        run: node scripts/validate.mjs
       - name: 変更があればコミット
         run: |
           git config user.name "github-actions[bot]"
@@ -26,3 +34,13 @@ jobs:
           git add data/
           git diff --cached --quiet || git commit -m "データを更新"
           git push
+      - name: 失敗したらIssueで知らせる（古いデータはそのまま残る）
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="データ更新に失敗しました"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -z "$existing" ]; then
+            gh issue create --title "$title" --body "定期データ更新が失敗しました。サイトには前回のデータが残っています。Actionsのログを確認してください: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
