@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "都道府県別の家賃",
+  "type": "object",
+  "required": ["is_sample", "unit", "assumptions", "values"],
+  "properties": {
+    "is_sample": { "type": "boolean" },
+    "note": { "type": "string" },
+    "unit": { "type": "string" },
+    "assumptions": { "type": "string" },
+    "source_url": { "type": ["string", "null"], "format": "uri" },
+    "source_date": { "type": ["string", "null"], "format": "date" },
+    "values": {
+      "type": "array", "minItems": 47, "maxItems": 47,
+      "items": {
+        "type": "object",
+        "required": ["prefecture_code", "prefecture", "value_man_yen"],
+        "properties": {
+          "prefecture_code": { "type": "integer", "minimum": 1, "maximum": 47 },
+          "prefecture": { "type": "string" },
+          "value_man_yen": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    }
+  }
+}

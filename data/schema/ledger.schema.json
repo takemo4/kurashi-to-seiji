@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "国会の議論の台帳",
+  "type": "object",
+  "required": ["is_sample", "statuses", "items"],
+  "properties": {
+    "is_sample": { "type": "boolean" },
+    "note": { "type": "string" },
+    "statuses": { "type": "array", "items": { "type": "string" } },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "formal", "status", "cats", "committee", "date", "impact"],
+        "properties": {
+          "id": { "type": "string" },
+          "themeId": { "type": ["string", "null"] },
+          "title": { "type": "string" },
+          "formal": { "type": "string" },
+          "status": { "enum": ["提出", "委員会で議論中", "本会議で議論中", "決まったこと", "決まらなかったこと", "継続審議"] },
+          "cats": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 12 } },
+          "committee": { "type": "string" },
+          "date": { "type": "string", "format": "date" },
+          "topicId": { "type": ["string", "null"] },
+          "impact": { "type": "string" },
+          "source_url": { "type": ["string", "null"], "format": "uri" },
+          "source_date": { "type": ["string", "null"], "format": "date" }
+        }
+      }
+    }
+  }
+}

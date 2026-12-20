@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "議員データ",
+  "type": "object",
+  "required": ["is_sample", "people"],
+  "properties": {
+    "is_sample": { "type": "boolean" },
+    "note": { "type": "string" },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "prefecture_code", "party", "seat", "seat_type"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "prefecture_code": { "type": ["integer", "null"], "minimum": 1, "maximum": 47 },
+          "party": { "type": "string" },
+          "seat": { "type": "string" },
+          "seat_type": { "enum": ["district", "proportional_block", "proportional_national"] },
+          "pledge_summary": { "type": ["string", "null"] },
+          "source_url": { "type": ["string", "null"], "format": "uri" },
+          "source_date": { "type": ["string", "null"], "format": "date" }
+        }
+      }
+    }
+  }
+}
