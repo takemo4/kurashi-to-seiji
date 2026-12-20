@@ -12,7 +12,10 @@
 <a class="skip" href="#main">本文へ移動</a>
 <header><div class="bar">
   <a class="logo" href="#home"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="24" r="14" fill="#2b3a8f"/><circle cx="32" cy="24" r="14" fill="#f2c14e" fill-opacity=".85"/><path d="M14 27v-7l5-4 5 4v7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="24" r="3.2" fill="#c24327"/></svg>くらし<span>と</span>政治</a>
-  <nav aria-label="主な画面">
+  <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="メニューを開く">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+  <nav id="siteNav" aria-label="主な画面">
     <button type="button" data-view="home" aria-current="page">トップ</button>
     <button type="button" data-view="diet">国会</button>
     <button type="button" data-view="categories">生活テーマ</button>
@@ -56,6 +59,24 @@
       <figcaption>家計の数字から、国会の決定まで。点線の間にある影響を、このサイトで確かめられます。</figcaption>
     </figure>
   </div>
+
+  <section class="home-sim" aria-labelledby="homeSimTitle">
+    <div class="home-sim-copy">
+      <p class="section-label">触ってみる</p>
+      <h2 id="homeSimTitle">年収を動かすと、払う金額が変わる</h2>
+      <p>税金と社会保険料の概算です。会社員・独身・扶養なし・40歳未満の前提で、入力は保存しません。</p>
+    </div>
+    <div class="home-sim-control">
+      <label for="homeIncome"><b>年収</b>　<span id="homeIncomeLabel">420万円</span></label>
+      <input id="homeIncome" type="range" min="150" max="1000" step="10" value="420">
+      <div class="home-sim-result" aria-live="polite">
+        <span>税金と社会保険料</span>
+        <strong id="homeTotalPay">年 約91万円</strong>
+        <span id="homeMonthlyPay">月にすると約7.6万円</span>
+      </div>
+      <button type="button" class="detail-link" data-go="tax">内訳を見る →</button>
+    </div>
+  </section>
 
   <div class="columns">
     <div class="col">
