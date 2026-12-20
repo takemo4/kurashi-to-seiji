@@ -502,3 +502,6 @@ h1{font-size:clamp(42px,6vw,72px)}
   .menu-toggle{margin-left:2px}
   .logo{font-size:16px}
 }
+
+.menu-label{white-space:nowrap}
+.menu-toggle{flex:none}
