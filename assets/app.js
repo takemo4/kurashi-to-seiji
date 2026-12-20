@@ -117,7 +117,6 @@ function renderCats(id) {
   $(id).innerHTML = CATEGORIES.map(([name, sub, priority, view, mark], i) =>
     `<button type="button" class="cat${priority ? ' priority c' + (i % 5) : ''}" data-go="${priority ? view : 'category'}" data-cat="${i}">` +
     `<span class="cat-no">${String(i + 1).padStart(2, '0')}</span>` +
-    `<span class="cat-mark" aria-hidden="true">${esc(mark)}</span>` +
     `<b>${esc(name)}</b><span>${esc(sub)}</span>` +
     (priority ? '<span class="first">まずここ</span>' : '') +
     '</button>').join('');

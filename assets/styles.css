@@ -505,3 +505,9 @@ h1{font-size:clamp(42px,6vw,72px)}
 
 .menu-label{white-space:nowrap}
 .menu-toggle{flex:none}
+
+
+/* サムネイルの丸い囲いと一文字をやめ、線だけの絵にする */
+.metric .thumb,.topic .thumb{background:none;border:0;border-radius:0;width:56px;height:56px}
+.metric .thumb svg,.topic .thumb svg{width:44px;height:44px}
+.col .metric:first-of-type .thumb,.col .topic:first-of-type .thumb{width:64px;height:64px}
