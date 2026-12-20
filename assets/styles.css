@@ -473,3 +473,18 @@ footer{background:#2a1c14;border-top:3px solid var(--sun)}
 .step:nth-of-type(5)::before{background:var(--ink);color:#fff}
 .col.politics .col-head .no{background:var(--ink)}
 .hero-points span{border-color:var(--ink)}
+
+
+/* 企業サイトのシンプルさを取り入れる調整（2026-12-20）。
+   情報を厳選し、余白と大きな文字で強弱を作る。カードの太い枠と影は外す。 */
+.hero{padding:64px 0 44px}
+h1{font-size:clamp(42px,6vw,72px)}
+.metric,.topic,.panel,.diet-card,.person,.home-sim,.bars,.relation{
+  border:1px solid var(--line);border-radius:14px;box-shadow:none;
+}
+.metric:hover,.topic:hover{transform:none;box-shadow:none;border-color:var(--ink)}
+.metric .thumb,.topic .thumb{border:0}
+.cat{border:1px solid var(--line);border-top-width:5px;border-radius:14px}
+.cat:hover{transform:none;border-color:var(--ink)}
+.section{padding:52px 0 8px}
+.columns{gap:44px}
