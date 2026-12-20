@@ -2,17 +2,18 @@
 
 /* 試作データ。実データに置き換える際は data/current.json と同じ形で、
    出典URL・日付・前提条件を各項目に付けること（scripts/validate.mjs が検査する）。 */
+/* mark は分類を一目で見分けるための一文字。色は分類の識別だけに使う。 */
 const CATEGORIES = [
-  ['お金と仕事', 'お給料・税金・年金', true, 'tax'],
-  ['住まいと暮らし', '家賃・電気・食べもの', true, 'housing'],
-  ['健康と安心', '病院・薬・介護', true, 'health'],
-  ['子育てと教育', '子育てのお金・学校', false, 'categories'],
-  ['老後と家族', '老後のお金・相続', false, 'categories'],
-  ['移動と地域', '電車・車・まち', false, 'categories'],
-  ['安全と災害', '地震・台風・詐欺', false, 'categories'],
-  ['デジタルと情報', 'スマホ・AI・個人情報', false, 'categories'],
-  ['環境とエネルギー', '気候・電気を作る方法', false, 'categories'],
-  ['選挙と参加', '投票・自分の選挙区の議員', true, 'politicians'],
+  ['お金と仕事', 'お給料・税金・年金', true, 'tax', '円'],
+  ['住まいと暮らし', '家賃・電気・食べもの', true, 'housing', '家'],
+  ['健康と安心', '病院・薬・介護', true, 'health', '医'],
+  ['子育てと教育', '子育てのお金・学校', false, 'categories', '子'],
+  ['老後と家族', '老後のお金・相続', false, 'categories', '年'],
+  ['移動と地域', '電車・車・まち', false, 'categories', '駅'],
+  ['安全と災害', '地震・台風・詐欺', false, 'categories', '守'],
+  ['デジタルと情報', 'スマホ・AI・個人情報', false, 'categories', '情'],
+  ['環境とエネルギー', '気候・電気を作る方法', false, 'categories', '空'],
+  ['選挙と参加', '投票・自分の選挙区の議員', true, 'politicians', '票'],
 ];
 
 const TOPICS = [
@@ -81,9 +82,13 @@ document.addEventListener('click', (e) => {
 
 /* --- 生活テーマ10分類 --- */
 function renderCats(id) {
-  $(id).innerHTML = CATEGORIES.map(([name, sub, priority, view]) =>
-    `<button type="button" class="cat${priority ? ' priority' : ''}" data-go="${view}">` +
-    `<b>${esc(name)}</b><span>${esc(sub)}</span></button>`).join('');
+  $(id).innerHTML = CATEGORIES.map(([name, sub, priority, view, mark], i) =>
+    `<button type="button" class="cat${priority ? ' priority c' + (i % 5) : ''}" data-go="${view}">` +
+    `<span class="cat-no">${String(i + 1).padStart(2, '0')}</span>` +
+    `<span class="cat-mark" aria-hidden="true">${esc(mark)}</span>` +
+    `<b>${esc(name)}</b><span>${esc(sub)}</span>` +
+    (priority ? '<span class="first">まずここ</span>' : '') +
+    '</button>').join('');
 }
 renderCats('catGrid');
 renderCats('catGrid2');
@@ -155,18 +160,26 @@ chipGroup('ageChips', AGES, 1, ([, rate]) => {
 
 /* --- 国会テーマ --- */
 $('dietList').innerHTML = TOPICS.map((t) =>
-  `<div class="section"><p class="status ${t.cls}">${esc(t.status)}</p><h3>${esc(t.title)}</h3>` +
+  `<article class="diet-card"><p class="status ${t.cls}">${esc(t.status)}</p><h3>${esc(t.title)}</h3>` +
   '<table>' + t.rows.map(([k, v]) =>
     `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('') + '</table>' +
-  '<p class="note">出典: 本番では議案情報・会議録などの一次情報と、要約の根拠になった原文へのリンクをここに置きます。</p></div>'
+  '<p class="note">出典: 本番では議案情報・会議録などの一次情報と、要約の根拠になった原文へのリンクをここに置きます。</p></article>'
 ).join('');
 
 /* --- 政治家一覧 --- */
+/* 政党の識別は灰色の濃淡+政党名併記。サイトの基調色を政党色にしない。 */
+const PARTY_COLORS = { '政党1': '#343a55', '政党2': '#7a8199', '政党3': '#b9bfe0' };
+const AVATAR_BG = ['#e9ebf7', '#fde9e2', '#fdf0d2', '#fbe7ef'];
 function renderPeople(list) {
-  $('personList').innerHTML = list.map((p) =>
-    `<button type="button" class="person" data-person="${esc(p.name)}">` +
-    `<span><b>${esc(p.name)}</b><br><span class="party">${esc(p.seat)}</span></span>` +
-    `<span>${esc(p.party)} →</span></button>`).join('');
+  $('personList').innerHTML = list.map((p) => {
+    const initial = esc(p.name.replace('議員', ''));
+    const bg = AVATAR_BG[PEOPLE.indexOf(p) % AVATAR_BG.length];
+    const dot = PARTY_COLORS[p.party] || '#565d78';
+    return `<button type="button" class="person" data-person="${esc(p.name)}">` +
+      `<span class="avatar" style="background:${bg}" aria-hidden="true">${initial}</span>` +
+      `<span class="who"><b>${esc(p.name)}</b><br><span class="party">${esc(p.seat)}</span></span>` +
+      `<span><span class="party-dot" style="background:${dot}" aria-hidden="true"></span>${esc(p.party)} →</span></button>`;
+  }).join('');
 }
 $('personList').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-person]');
@@ -176,6 +189,7 @@ $('personList').addEventListener('click', (e) => {
   $('personDetail').innerHTML =
     `<h3>${esc(p.name)}（${esc(p.party)}）</h3><p>${esc(p.seat)}</p><p>${esc(p.pledge)}</p>` +
     '<p class="note">本番では、公式プロフィール、公約の原文、国会での発言、投票結果へ飛べるようにします。要約と原文は分けます。</p>';
+  if (window.innerWidth < 820) $('personDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 chipGroup('partyChips', [['すべて'], ...[...new Set(PEOPLE.map((p) => p.party))].map((p) => [p])], 0,
   ([party]) => renderPeople(party === 'すべて' ? PEOPLE : PEOPLE.filter((p) => p.party === party)));
