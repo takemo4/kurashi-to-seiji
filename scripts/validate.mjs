@@ -45,3 +45,75 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`検証OK（is_sample=${data.is_sample}、生活の数字 ${data.life_numbers?.length ?? 0}件、国会テーマ ${data.diet_topics?.length ?? 0}件）`);
+
+// --- 追加データ（台帳・議員・家賃）の検証 ---
+// 実データ（is_sample: false）には出典URLと日付を必須にし、
+// サンプルはサンプルであることの明記を必須にする。
+async function checkDataFile(rel, check) {
+  let parsed;
+  try {
+    parsed = JSON.parse(await readFile(new URL('../' + rel, import.meta.url), 'utf8'));
+  } catch (e) {
+    errors.push(`${rel} が読めません: ${e.message}`);
+    return;
+  }
+  if (typeof parsed.is_sample !== 'boolean') {
+    errors.push(`${rel} is_sample（true/false）がありません`);
+    return;
+  }
+  if (!parsed.is_sample) {
+    const items = parsed.items ?? parsed.people ?? [parsed];
+    for (const item of items) {
+      const url = item.source_url ?? parsed.source_url;
+      const date = item.source_date ?? parsed.source_date;
+      if (!url || !/^https:\/\//.test(url)) errors.push(`${rel} 実データには https の source_url が必要です`);
+      if (!date) errors.push(`${rel} 実データには source_date が必要です`);
+    }
+  }
+  check(parsed);
+}
+await checkDataFile('data/ledger.json', (d) => {
+  const statuses = new Set(d.statuses ?? []);
+  for (const item of d.items ?? []) {
+    if (!statuses.has(item.status)) errors.push(`data/ledger.json ${item.id} status が6語の外です: ${item.status}`);
+    for (const c of item.cats ?? []) {
+      if (c < 1 || c > 12) errors.push(`data/ledger.json ${item.id} 分類番号が範囲外です: ${c}`);
+    }
+  }
+});
+await checkDataFile('data/politicians.json', (d) => {
+  for (const p of d.people ?? []) {
+    if (p.prefecture_code !== null && (p.prefecture_code < 1 || p.prefecture_code > 47)) {
+      errors.push(`data/politicians.json ${p.id} prefecture_code が範囲外です`);
+    }
+    if (!['district', 'proportional_block', 'proportional_national'].includes(p.seat_type)) {
+      errors.push(`data/politicians.json ${p.id} seat_type が不正です`);
+    }
+  }
+});
+await checkDataFile('data/rent-sample.json', (d) => {
+  const codes = new Set((d.values ?? []).map((v) => v.prefecture_code));
+  if (codes.size !== 47) errors.push(`data/rent-sample.json 47都道府県が揃っていません（${codes.size}件）`);
+  if (!d.assumptions) errors.push('data/rent-sample.json assumptions（前提条件）がありません');
+});
+if (errors.length) {
+  console.error('検証で止めました:\n- ' + errors.join('\n- '));
+  process.exit(1);
+}
+console.log('追加データ（台帳・議員・家賃）の検証OK');
+
+// 数字と計算式の台帳: 全項目に出典URL・最終確認日・次回確認目安があること
+{
+  const ledger = JSON.parse(await readFile(new URL('../data/numbers.json', import.meta.url), 'utf8'));
+  for (const e of ledger.entries ?? []) {
+    if (!e.source_url || !/^https:\/\//.test(e.source_url)) errors.push(`data/numbers.json ${e.id} source_url がありません`);
+    if (!e.last_checked) errors.push(`data/numbers.json ${e.id} last_checked がありません`);
+    if (!e.next_check) errors.push(`data/numbers.json ${e.id} next_check がありません`);
+    if (!e.formula_location) errors.push(`data/numbers.json ${e.id} formula_location がありません`);
+  }
+  if (errors.length) {
+    console.error('検証で止めました:\n- ' + errors.join('\n- '));
+    process.exit(1);
+  }
+  console.log(`数字と計算式の台帳の検証OK（${ledger.entries?.length ?? 0}件）`);
+}
