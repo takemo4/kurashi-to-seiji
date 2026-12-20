@@ -1,22 +1,57 @@
-// 国会会議録検索システムのAPIから取得する雛形。
-// 公式ヘルプ: https://kokkai.ndl.go.jp/help.html
-// 会議録は収録に遅れがあるため、「今日の国会」をそのまま映す用途には向かない点に注意する。
-import { writeFile } from 'node:fs/promises';
+// 国会会議録検索システムの公式APIから、直近の会議一覧（メタデータのみ）を取得する。
+// 公式仕様: https://kokkai.ndl.go.jp/api.html
+// - 手続き・APIキーは不要。多重リクエストを避け、取得後は数秒空けること（公式の利用条件）。
+// - 発言本文の著作権は原則として発言者に帰属するため、ここでは本文を保存せず、
+//   会議名・開催日・原文URLなどのメタデータだけを保存する。
+// - 会議録は収録に遅れがある。「今日の国会」をそのまま映す用途には向かない。
+// - 取得や検証に失敗したら既存ファイルを上書きしない（古いデータを残し、失敗を通知する）。
+import { writeFile, rename } from 'node:fs/promises';
 
-const endpoint = 'https://kokkai.ndl.go.jp/api/speech';
+const DAYS = 21;
+const until = new Date();
+const from = new Date(until.getTime() - DAYS * 24 * 60 * 60 * 1000);
+const fmtDate = (d) => d.toISOString().slice(0, 10);
+
 const params = new URLSearchParams({
-  maximumRecords: '10',
+  from: fmtDate(from),
+  until: fmtDate(until),
+  maximumRecords: '100',
   recordPacking: 'json',
 });
+const url = `https://kokkai.ndl.go.jp/api/meeting_list?${params}`;
 
-const res = await fetch(`${endpoint}?${params}`);
-if (!res.ok) {
-  throw new Error(`取得に失敗しました: ${res.status}`);
-}
+const res = await fetch(url, {
+  headers: { 'User-Agent': 'kurashi-to-seiji data updater (GitHub Actions; once daily)' },
+  signal: AbortSignal.timeout(30000),
+});
+if (!res.ok) throw new Error(`取得に失敗しました: HTTP ${res.status}`);
 const data = await res.json();
 
-await writeFile(
-  new URL('../data/diet-speeches.json', import.meta.url),
-  JSON.stringify({ fetched_at: new Date().toISOString(), data }, null, 2),
-);
-console.log('data/diet-speeches.json を更新しました');
+const records = data.meetingRecord ?? data.records ?? null;
+if (!Array.isArray(records)) {
+  throw new Error('想定と違う応答形式のため、既存データを保持して終了します');
+}
+
+const meetings = records.map((r) => ({
+  session: r.session ?? null,
+  house: r.nameOfHouse ?? null,
+  meeting: r.nameOfMeeting ?? null,
+  issue: r.issue ?? null,
+  date: r.date ?? null,
+  meeting_url: r.meetingURL ?? null,
+}));
+
+const out = {
+  fetched_at: new Date().toISOString(),
+  range: { from: fmtDate(from), until: fmtDate(until) },
+  source: '国会会議録検索システム（国立国会図書館）',
+  source_url: 'https://kokkai.ndl.go.jp/',
+  count: meetings.length,
+  meetings,
+};
+
+const dest = new URL('../data/diet-meetings.json', import.meta.url);
+const tmp = new URL('../data/.diet-meetings.json.tmp', import.meta.url);
+await writeFile(tmp, JSON.stringify(out, null, 2) + '\n');
+await rename(tmp, dest);
+console.log(`data/diet-meetings.json を更新しました（${meetings.length}件、${out.range.from}〜${out.range.until}）`);
