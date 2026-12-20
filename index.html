@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261220-20">
+<link rel="stylesheet" href="assets/styles.css?v=20261220-21">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -21,6 +21,7 @@
     <button type="button" data-view="home" aria-current="page">トップ</button>
     <button type="button" data-view="ledger">国会の議論の一覧</button>
     <button type="button" data-view="categories">生活テーマ</button>
+    <button type="button" data-view="records">裁判と公式記録</button>
     <button type="button" data-view="politicians" class="cta">政治家一覧を見る</button>
   </nav>
 </div></header>
@@ -147,6 +148,9 @@
   </div>
 
   <div class="section" id="homeCategories">
+    <div class="section-head"><h2>確定したこと、<wbr>していないこと</h2><span class="rule" aria-hidden="true"></span></div>
+    <p>パーティー券のお金は記録に残っていたか、選挙でお金が配られた事件はどうなったか。税金やあなたの1票に関わる話を、裁判と公式記録で分かったことと、分からない理由に分けて並べています。噂では載せません。</p>
+    <button type="button" class="topic-link" data-go="records">裁判と公式記録で確かめる →</button>
     <div class="section-head"><h2>生活テーマ<wbr>12分類</h2><span class="rule" aria-hidden="true"></span></div>
     <p class="note">身近なものから並べています。重要さの順位ではありません。分類はどれも開けますが、中のテーマにはまだ作れていないものがあります。理由は、公式情報を確認して説明を作る作業が終わっていないからです。</p>
     
@@ -426,6 +430,228 @@
   <section class="comments" data-comments="guide-voting" aria-label="投票の仕組みへのコメント"></section>
 </section>
 
+<!-- RECORDS -->
+<section id="view-records" class="view">
+  <button type="button" class="back" data-go="home">← トップへ</button>
+  <p class="section-label">政治資金・選挙・公文書を、裁判と公式記録で確かめる</p>
+  <h2 class="page-title">確定したこと、<wbr>していないこと</h2>
+  <p class="lead">噂では載せません。裁判と公式記録で分かったことだけを書き、分かっていないことは、なぜ分からないのかまで書きます。</p>
+  <p>政治のお金や選挙、公文書をめぐっては、疑いが報じられても、裁判で確定したことと、そうでないことが混ざりがちです。このページは、誰がどうなったかを人ごとに分け、確定したことと、していないことを同じ大きさで並べます。不起訴は「検察が裁判にかけなかった」という手続きの結論で、無罪判決とは違います。無罪は「裁判所が有罪と認めなかった」という判断です。</p>
+  <p class="note">選定は党派を問わず同じ基準で行うため、長く政権を担ってきた政党に関わる事例が多くなります。対象は原則として直近15年の代表事例です。構造を説明するために必要な古い事例は「昔の事例」と明記して分けます。網羅は名乗りません。理由は、基準を満たす事例が過去に多数あり、全部を確認する作業が終わっていないからです。最終確認日：2026年12月20日。</p>
+
+  <section class="records-theme" aria-labelledby="recordsTheme1">
+    <h3 id="recordsTheme1">1. 政治資金の記録</h3>
+    <p>政党や議員のお金には、税金から出る政党交付金も含まれます。お金の流れが記録に残らないと、国民が確かめようがありません。</p>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">パーティー券のお金は、記録に残っていたか（派閥の政治資金パーティー不記載）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">清和政策研究会の元会計責任者：有罪が確定（2024年9月30日判決）／大野泰正元参院議員：一部有罪・一部無罪の一審判決、双方控訴中（未確定）／池田佳隆元衆院議員：起訴され、初公判の日程は2026年7月時点で決まっていなかった（その後の状態は確認できていない）</span>
+      <span class="record-status">分かったこと：派閥側の収支報告書に虚偽の記載があったこと。分からないこと：還流を誰が決めたか、使い道の全容。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何が起きたか</dt><dd>複数の派閥で、政治資金パーティー券の販売ノルマを超えた分を議員側に戻し（還流）、派閥側・議員側のどちらの収支報告書にも記載していなかったとされます。「還流」は、集めたお金を議員側へ戻すことです。「収支報告書」は、政治団体が収入と支出を総務省などへ届け出る記録です。</dd></div>
+        <div><dt>状態と日付</dt><dd><p>清和政策研究会（旧安倍派）の元会計責任者・松本淳一郎氏：東京地裁2024年9月30日、禁錮3年・執行猶予5年の有罪判決（政治資金規正法違反）。</p><p>大野泰正元参院議員：東京地裁2026年6月23日、起訴された5年分のうち2022年分のみ有罪で罰金60万円、2018〜21年分は無罪。元秘書は罰金20万円。2026年7月6日に双方が控訴し、判決は確定していません。控訴審のその後の状態は、このページでは確認できていません。理由は、裁判所の公式発表で確認できる情報を見つけられていないからです。</p><p>池田佳隆元衆院議員：逮捕・起訴され、2026年7月時点の報道では初公判の日程が決まっていませんでした。その後の状態は確認できていません。理由は同じく、公式発表で確認できていないからです。起訴された段階であり、有罪が確定するまでは無罪と推定されます（推定無罪）。</p></dd></div>
+        <div><dt>確定したこと</dt><dd>派閥側の収支報告書に虚偽の記載があったこと（松本氏の判決）。</dd></div>
+        <div><dt>確定していないこと</dt><dd>還流の開始・再開を誰が決めたか。受け取った議員全員が記載義務を認識していたか。還流金の最終的な使い道。大野氏については、還流金が「寄付」に当たるかどうかも控訴審で争われています。</dd></div>
+        <div><dt>なぜ分からないのか</dt><dd>記載されなかったお金は記録に残らないため、使い道は本人の説明に頼るしかありません。国会の質疑でも、関係者の認識が食い違っています。</dd></div>
+        <div><dt>本人の説明</dt><dd>大野氏は、還流金は寄付ではなく「預かり金」だったとして無罪を主張しています（一審は2022年分について退けました）。</dd></div>
+        <div><dt>責任の取り方</dt><dd>起訴された議員は離党・議員辞職などの対応をしていますが、人によって違います。全員の対応をこのページではまだ確認できていません。理由は、公式記録で一人ずつ確認する作業が終わっていないからです。</dd></div>
+        <div><dt>出典</dt><dd><p><a href="https://www.courts.go.jp/hanrei/93547/detail4/index.html" target="_blank" rel="noopener">裁判所：松本淳一郎氏の判決 ↗</a></p><p><a href="https://www.shugiin.go.jp/Internet/itdb_kaigiroku.nsf/html/kaigiroku/001821720250527024.htm" target="_blank" rel="noopener">衆議院会議録：政治資金問題の参考人質疑（2025年5月27日）↗</a></p><p class="note">大野氏・池田氏の状態は報道によるものです。理由は、判決文や公判日程の公式公開を確認できていないからです。</p></dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">桜を見る会の前夜祭のお金は、記録に残っていたか</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">元秘書・配川博之氏：罰金100万円の略式命令が確定（2020年12月）／安倍晋三元首相本人：不起訴で捜査終結（2021年12月28日に再び不起訴）</span>
+      <span class="record-status">分かったこと：会費との差額を安倍氏側が補填し、収支報告書に記載されなかったこと。分からないこと：招待の基準と実態。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何が起きたか</dt><dd>2013〜19年、安倍晋三後援会が「桜を見る会」の前日に夕食会を開き、会費5,000円との差額を安倍氏側が補填していました。「略式起訴」は、正式な裁判を開かず、書面で罰金などを決める手続きです。</dd></div>
+        <div><dt>状態と日付</dt><dd><p>公判は開かれていません。後援会代表だった元公設第1秘書・配川博之氏が政治資金規正法違反（不記載）で略式起訴され、罰金100万円の略式命令が確定しました。対象は2016〜19年の収支約3,022万円の不記載です。</p><p>安倍氏本人は不起訴となりました。検察審査会（市民が不起訴の当否を審査する機関）が2021年7月15日に「不起訴不当」と議決しましたが、再捜査でも2021年12月28日に再び不起訴となり、捜査は終結しました。「不起訴不当」は有罪の判断ではなく、再捜査を求める議決です。</p></dd></div>
+        <div><dt>確定したこと</dt><dd>補填があったこと。収支報告書に記載されなかったこと（配川氏の略式命令確定）。安倍氏本人については不起訴となり、手続きが終結したこと。</dd></div>
+        <div><dt>確定していないこと</dt><dd>補填の原資の詳細、安倍氏本人の認識、招待の基準と実態。</dd></div>
+        <div><dt>なぜ分からないのか</dt><dd>招待者名簿が廃棄されたためです。また、不起訴理由の詳細は公表されません。</dd></div>
+        <div><dt>本人の説明</dt><dd>安倍氏は国会で補填を否定する答弁を繰り返していましたが、捜査で補填の事実が判明した後、2020年12月に陳謝しました。</dd></div>
+        <div><dt>責任の取り方</dt><dd>配川氏は罰金を納めました。安倍氏は首相を退任した後の陳謝で、議員辞職はしていません。</dd></div>
+        <div><dt>出典</dt><dd><p class="note">検察の公式発表文として引用できる文書を確認できていないため、経緯は報道によります。理由は、不起訴処分の公表範囲が限られるからです。</p><p><a href="https://www.soumu.go.jp/senkyo/seiji_s/naruhodo03.html" target="_blank" rel="noopener">総務省：政治資金収支報告書の公表制度 ↗</a></p></dd></div>
+      </dl></div>
+    </details>
+
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">昔の事例：土地購入費の記載と、無罪が確定した裁判（陸山会事件）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">小沢一郎氏：無罪が確定（2012年11月12日）／元秘書3人：有罪が確定</span>
+      <span class="record-status">分かったこと：秘書による虚偽記載があったことと、小沢氏本人との共謀は立証されなかったこと。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何が起きたか</dt><dd>資金管理団体「陸山会」の土地購入費4億円の記載を巡り、元秘書3人が虚偽記載で起訴されました。小沢氏本人は不起訴となりましたが、検察審査会が2度「起訴すべき」と議決し、強制起訴されました。</dd></div>
+        <div><dt>状態と日付</dt><dd>東京地裁2012年4月26日無罪判決。東京高裁2012年11月12日控訴棄却で無罪が確定しました。元秘書3人は有罪が確定しています。</dd></div>
+        <div><dt>確定したこと</dt><dd>秘書による虚偽記載があったこと。小沢氏本人と秘書の共謀は立証されなかったこと。</dd></div>
+        <div><dt>確定していないこと</dt><dd>4億円の原資の全容は、判決の認定範囲の外です。</dd></div>
+        <div><dt>なぜ分からないのか</dt><dd>無罪判決は「共謀が立証されなかった」という判断であり、資金の流れ全体を明らかにする手続きではないからです。</dd></div>
+        <div><dt>本人の説明</dt><dd>小沢氏は一貫して関与を否定していました。</dd></div>
+        <div><dt>責任の取り方</dt><dd>秘書3人は刑を受けました。小沢氏は議員を続けました。</dd></div>
+        <div><dt>出典</dt><dd><p class="note">判決文の裁判所サイトでの公開を確認できていないため、報道によります。</p></dd></div>
+      </dl></div>
+    </details>
+    <p class="note records-overseas" data-overseas="funds">海外では：英国の選挙委員会は、政党への寄付や選挙運動支出を寄付者・支出先からも検索できる仕組みを公開しています。カナダでは連邦政治資金への寄付が個人に限られ、上限があり、一定額超は寄付者名などが公開されます。前提条件が違います。寄付上限の有無や政党助成の仕組みが国ごとに違うため、そのまま移植できるわけではありません。<a href="https://pefonline.electoralcommission.org.uk/Help.aspx?pi=1" target="_blank" rel="noopener">英国選挙委員会 ↗</a>／<a href="https://elections.ca/content.aspx?section=fin&dir=cont&document=index&lang=e" target="_blank" rel="noopener">Elections Canada ↗</a></p>
+  </section>
+
+  <section class="records-theme" aria-labelledby="recordsTheme2">
+    <h3 id="recordsTheme2">2. 選挙の公正</h3>
+    <p>票がお金で動くと、選挙そのものの意味が崩れます。あなたの1票の重さに関わる話です。</p>
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">選挙でお金が配られた事件（河井夫妻の買収）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">河井案里氏：有罪が確定し当選無効（2021年2月5日確定）／河井克行氏：懲役3年の実刑判決が確定（2021年10月21日）</span>
+      <span class="record-status">分かったこと：約100人への大規模な買収があったこと。分からないこと：党本部からの1億5,000万円が買収に使われたかどうか。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何が起きたか</dt><dd>2019年参院選広島選挙区で、河井案里氏を当選させる目的で、地方議員ら約100人に現金が配られました。</dd></div>
+        <div><dt>状態と日付</dt><dd><p>河井案里氏：東京地裁2021年1月21日、懲役1年4月・執行猶予5年の有罪判決。2021年2月5日に確定し、当選は無効になりました。</p><p>河井克行氏（元法務大臣）：東京地裁2021年6月18日、懲役3年・追徴金130万円の実刑判決。約100人に計約2,870万円の提供が認定されました。控訴を取り下げ、2021年10月21日に確定しました。「追徴金」は、犯罪で得た利益に当たる金額を国に納めることです。</p></dd></div>
+        <div><dt>確定したこと</dt><dd>大規模な買収があったこと。両名の刑事責任。</dd></div>
+        <div><dt>確定していないこと</dt><dd>自民党本部から支部に交付された1億5,000万円が買収資金に使われたかどうかは、裁判の認定範囲の外で、公式に確定した事実はありません。</dd></div>
+        <div><dt>なぜ分からないのか</dt><dd>政党交付金の使途は収支報告書で追える範囲に限られ、現金の流れの全容は裁判でも認定されていないからです。</dd></div>
+        <div><dt>本人の説明</dt><dd>河井克行氏は公判で、一部の現金提供の趣旨を争いましたが、買収の大部分は認める姿勢に変わりました。</dd></div>
+        <div><dt>責任の取り方</dt><dd>案里氏は当選無効で議員を失職し、克行氏は議員辞職しました。</dd></div>
+        <div><dt>出典</dt><dd><p><a href="http://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/ugoki/r3ugoki29_15_kokkainenpyou.pdf/$File/r3ugoki29_15_kokkainenpyou.pdf" target="_blank" rel="noopener">衆議院「令和3年 衆議院の動き」国会年表（判決と確定の日付）↗</a></p><p class="note">買収の金額などの詳細は報道によります。理由は、判決文の裁判所サイトでの公開を確認できていないからです。</p></dd></div>
+      </dl></div>
+    </details>
+    <p class="note">1票の重さの格差については、最高裁の判断がありますが、このページではまだ載せていません。理由は、最新の判断を一次出典で確認する作業が終わっていないからです。</p>
+    <p class="note records-overseas" data-overseas="election">海外では：オーストラリアと英国には、選挙を監督する独立した機関があり、買収は選挙犯罪として定められています。前提条件が違います。機関が取り締まりまで担うかどうかは国ごとに分かれます。<a href="https://www.aec.gov.au/About_AEC/Publications/electoral_pocketbook/index.htm" target="_blank" rel="noopener">Australian Electoral Commission ↗</a>／<a href="https://www.electoralcommission.org.uk/sites/default/files/2021-03/Media%20handbook%20for%20London%20Mayor%20and%20London%20Assembly%20elections%20_%20May%202021_0.pdf" target="_blank" rel="noopener">英国選挙委員会 ↗</a></p>
+  </section>
+
+  <section class="records-theme" aria-labelledby="recordsTheme3">
+    <h3 id="recordsTheme3">3. 公職と私的利益</h3>
+    <p>職務の権限と、お金や便宜の交換が起きていないかを確かめるテーマです。</p>
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">担当大臣が企業からお金を受け取った事件（秋元司元衆院議員）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">秋元司氏：懲役4年の有罪判決が確定（最高裁2024年12月17日上告棄却）。本人は無罪を主張し続けています</span>
+      <span class="record-status">分かったこと：収賄と証人買収の刑事責任が最高裁まで争われ確定したこと。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何が起きたか</dt><dd>カジノを含む統合型リゾート（IR）担当の内閣府副大臣などを務めていた2017〜18年、IR参入を目指す中国企業側から計約758万円相当の賄賂を受け取ったと認定されました。保釈中に証人買収も行ったと認定されています。</dd></div>
+        <div><dt>状態と日付</dt><dd>東京地裁2021年9月有罪（懲役4年・追徴金約758万円）。東京高裁2024年3月控訴棄却。最高裁2024年12月17日上告棄却で確定しました。</dd></div>
+        <div><dt>確定したこと</dt><dd>収賄と証人等買収の刑事責任。</dd></div>
+        <div><dt>確定していないこと</dt><dd>判決が確定しているため、手続き上は結論が出ています。本人の主張との食い違いは残ります。</dd></div>
+        <div><dt>なぜ分からないのか</dt><dd>確定判決があるため「分からない」部分は小さいですが、本人が主張する経緯は裁判で退けられています。</dd></div>
+        <div><dt>本人の説明</dt><dd>秋元氏は一貫して無罪を主張しています。主張は併記しますが、確定判決が手続き上の結論です。</dd></div>
+        <div><dt>責任の取り方</dt><dd>議員辞職し、実刑判決を受けました。</dd></div>
+        <div><dt>出典</dt><dd><p class="note">判決文の裁判所サイトでの公開を確認できていないため、報道によります。</p></dd></div>
+      </dl></div>
+    </details>
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">秘書の給与を国から受け取った事件（昔の事例：辻元清美氏／起訴中：石井章氏）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">辻元清美氏：有罪が確定（2004年2月12日判決）／石井章氏：起訴され、公判の状態は確認できていない（起訴の段階であり、推定無罪です）</span>
+      <span class="record-status">石井氏については、まだ何も確定していません。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何が起きたか</dt><dd><p>辻元清美氏（当時社民党）は、勤務実態のない政策秘書の給与約1,880万円を詐取したとして有罪が確定しました。</p><p>石井章元参院議員（日本維新の会を除名・議員辞職）は、勤務実態のない公設第2秘書の給与約828万円を詐取したとして、2025年9月30日に詐欺罪で在宅起訴されました。これは検察の主張であり、裁判で確定した事実ではありません。</p></dd></div>
+        <div><dt>状態と日付</dt><dd><p>辻元氏：東京地裁2004年2月12日、懲役2年・執行猶予5年の有罪判決が確定。</p><p>石井氏：起訴後の公判の状態を、このページでは確認できていません。理由は、公判日程や判決の公式発表を確認できていないからです。</p></dd></div>
+        <div><dt>確定したこと</dt><dd>辻元氏の有罪。秘書給与の支払い方法が制度変更された後も、口座管理を通じて詐取したとして起訴されていること（石井事件の起訴内容）。</dd></div>
+        <div><dt>確定していないこと</dt><dd>石井氏については、起訴内容の真否そのものがまだ裁判で判断されていません。</dd></div>
+        <div><dt>なぜ分からないのか</dt><dd>勤務実態の有無は事務所内部の記録に依存し、外部からは見えにくいからです。</dd></div>
+        <div><dt>本人の説明</dt><dd>石井氏の認否は、検察から公表されていません。このページでも確認できていません。</dd></div>
+        <div><dt>責任の取り方</dt><dd>辻元氏は議員辞職し、給与相当額を返納した後に国政へ復帰しました。石井氏は除名と議員辞職をしています。</dd></div>
+        <div><dt>出典</dt><dd><p class="note">判決文・起訴の公式文書の公開を確認できていないため、報道によります。</p></dd></div>
+      </dl></div>
+    </details>
+    <p class="note records-overseas" data-overseas="interest">海外では：アイルランドにはロビー活動の登録簿があり、誰に何を働きかけたかが公開されます。カナダでは公職者が資産などを監督機関へ申告し、公開対象の情報が登録簿に載ります。前提条件が違います。登録の対象者や活動の定義が国ごとに違います。<a href="https://www.lobbying.ie/help-resources/information-for-lobbyists/guidelines-for-people-carrying-on-lobbying-activities/register-of-lobbying/" target="_blank" rel="noopener">アイルランド ロビー活動登録 ↗</a>／<a href="https://ciec-ccie.parl.gc.ca/en/rules-reglements/Pages/Reporting-RPOH-Declarer-TCPP.aspx" target="_blank" rel="noopener">カナダ利益相反・倫理コミッショナー ↗</a></p>
+  </section>
+
+  <section class="records-theme" aria-labelledby="recordsTheme4">
+    <h3 id="recordsTheme4">4. 公文書と情報公開</h3>
+    <p>記録が消えると、後から確かめられなくなります。あなたの税金がどう使われたかを追うための前提です。</p>
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">国の文書が書き換えられた事件（森友学園問題）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">財務省の調査：改ざんを認定（2018年6月4日報告）／刑事：関係者は不起訴で終結／民事：国が請求を受け入れ約1億700万円の支払いで終結（2021年12月15日、法廷で事実認定はされなかった）</span>
+      <span class="record-status">分かったこと：決裁文書14件が改ざんされたこと。分からないこと：指示の全容と、政治家側の関与の有無。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何が起きたか</dt><dd>森友学園への国有地売却を巡り、財務省が決裁文書14件を改ざんしました。近畿財務局の職員・赤木俊夫氏が2018年3月に亡くなりました。</dd></div>
+        <div><dt>状態と日付</dt><dd><p>財務省の調査報告書（2018年6月4日）は改ざんの事実を認め、職員20人を処分しました。会計検査院も、国有地の貸付・売却の経緯や文書管理について検査結果を報告しています。</p><p>刑事では、大阪地検特捜部が2018年5月に佐川宣寿氏らを不起訴とし、検察審査会の「不起訴不当」後の再捜査でも2019年8月に再び不起訴となりました。</p><p>遺族の国家賠償請求では、国が2021年12月15日に請求約1億700万円を受け入れ（認諾）、国との訴訟は終結しました。「認諾」は請求を受け入れて支払うことで、裁判所が責任を認定したわけではありません。そのため、法廷での証人尋問は行われませんでした。</p><p>情報公開では、大阪高裁2025年1月30日に不開示決定を取り消す判決が出て確定し、財務省は2025年4月〜2026年4月に主要文書約14万6,000ページを開示しました。2026年7月、遺族が担当職員のノートと音声ファイルの不開示決定の取り消しを求めて大阪地裁に提訴したと報じられています。財務省は、音声と職員の私用のノートは個人の権利利益を害するおそれなどを理由に不開示としたと公式に説明しています。提訴の詳細は報道によります。理由は、訴状や裁判所の公式記録を確認できていないからです。</p></dd></div>
+        <div><dt>確定したこと</dt><dd>改ざんがあったこと。刑事の手続きは不起訴で終結したこと。国が賠償請求を受け入れて支払ったこと。</dd></div>
+        <div><dt>確定していないこと</dt><dd>改ざんの指示の全容、政治家側の関与の有無、国有地価格の妥当性の最終評価。</dd></div>
+        <div><dt>なぜ分からないのか</dt><dd>応接録が廃棄されたこと。認諾により法廷で証人尋問が行われなかったこと。開示されていない文書が残っていること。</dd></div>
+        <div><dt>本人の説明</dt><dd>財務省は調査報告書で改ざんを認めました。政治家側の関与については、公式調査で認定されていません。</dd></div>
+        <div><dt>責任の取り方</dt><dd>財務省職員20人が処分され、当時の理財局長は辞任しました。刑事責任を問われた人はいません。</dd></div>
+        <div><dt>出典</dt><dd><p><a href="https://www.mof.go.jp/public_relations/statement/other/20180604chousahoukoku.html" target="_blank" rel="noopener">財務省：調査報告書（2018年6月4日）↗</a></p><p><a href="https://report.jbaudit.go.jp/org/h29/YOUSEI1/2017-h29-Y1091-0.htm" target="_blank" rel="noopener">会計検査院：検査結果 ↗</a></p><p><a href="https://www.mof.go.jp/public_relations/conference/my20260414a.html" target="_blank" rel="noopener">財務省：2026年4月14日記者会見（文書開示）↗</a></p></dd></div>
+      </dl></div>
+    </details>
+    <p class="note records-overseas" data-overseas="documents">海外では：英国には情報公開と個人情報保護を担う独立した規制機関があります。米国では連邦機関の記録を廃棄するのに国立公文書館の承認が必要です。前提条件が違います。公開とプライバシー保護の調整の仕方が国ごとに違います。<a href="https://archives.gov/records-mgmt/sch-appraisal" target="_blank" rel="noopener">米国国立公文書館 ↗</a>／<a href="https://ico.org.uk/media2/dtolsdv0/20250820ico-response-to-pacac-consultation.pdf" target="_blank" rel="noopener">英国ICO ↗</a></p>
+  </section>
+
+  <section class="records-theme" aria-labelledby="recordsTheme5">
+    <h3 id="recordsTheme5">5. 公金の使い道の妥当性</h3>
+    <p>違法でなくても、使い道として妥当かどうかを毎年検査する機関があります。</p>
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">国のお金の使い道を毎年検査する仕組み（会計検査院）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">令和7年度（2025年度）決算検査報告：2026年11月5日に内閣へ送付</span>
+      <span class="record-status">分かったこと：指摘された個別事項と是正の状況。分からないこと：指摘されなかった支出がすべて妥当だったかどうか。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何が起きているか</dt><dd>会計検査院は毎年、国の決算を検査して報告します。指摘には「不当事項」（法令や予算に反するもの）、「意見表示・処置要求」（制度の改善を求めるもの）、「改善処置済み」があります。指摘金額は「無駄になった税金の総額」ではありません。徴収不足や過大交付など、性質の違うものが混ざっています。</dd></div>
+        <div><dt>状態と日付</dt><dd>令和7年度決算検査報告は2026年11月5日に内閣へ送付されました。令和6年度は、不当事項271件・86億7,155万円、総計319件・540億8,151万円でした。</dd></div>
+        <div><dt>確定したこと</dt><dd>検査院が指摘した個別事項の内容と、省庁の是正措置の状況。</dd></div>
+        <div><dt>確定していないこと</dt><dd>指摘されなかった支出がすべて妥当だったかどうか。</dd></div>
+        <div><dt>なぜ分からないのか</dt><dd>検査は全件ではなく、抽出と重点化に基づくため、全体の妥当性を保証するものではないからです。</dd></div>
+        <div><dt>本人の説明</dt><dd>指摘を受けた省庁は、是正措置の状況を報告します。</dd></div>
+        <div><dt>責任の取り方</dt><dd>返還や制度改善などの是正措置が取られます。刑事責任とは別の仕組みです。</dd></div>
+        <div><dt>出典</dt><dd><p><a href="https://www.jbaudit.go.jp/report/new/index.html" target="_blank" rel="noopener">会計検査院：決算検査報告 ↗</a></p><p><a href="https://report.jbaudit.go.jp/org/r06/2024-r06-0007-0.htm" target="_blank" rel="noopener">会計検査院：令和6年度決算検査報告の概要 ↗</a></p></dd></div>
+      </dl></div>
+    </details>
+    <p class="note records-overseas" data-overseas="audit">海外では：英国のNational Audit Officeや米国のGovernment Accountability Officeは、議会と結び付いた独立の監査機関として公金の使われ方を調べ、議会へ報告します。前提条件が違います。議会との関係や調査依頼の経路が国ごとに違います。<a href="https://www.nao.org.uk/about-us/" target="_blank" rel="noopener">NAO ↗</a>／<a href="https://www.gao.gov/assets/2023-08/About-GAO_Brochure_2023.pdf" target="_blank" rel="noopener">GAO ↗</a></p>
+  </section>
+
+  <section class="records-theme" aria-labelledby="recordsTheme6">
+    <h3 id="recordsTheme6">6. 政治と団体・宗教（司法判断が出た範囲）</h3>
+    <p>信教の自由に関わるため、裁判で判断が出た範囲だけを書きます。政治家との関係は、この裁判の対象ではありません。</p>
+    <details class="record-case">
+      <summary><span class="record-head"><span class="record-title">宗教法人への解散命令（旧統一教会）</span><span class="record-open">開く ↓</span></span>
+      <span class="record-status">解散命令が確定（最高裁2026年6月22日特別抗告棄却）</span>
+      <span class="record-status">分かったこと：法人格が失われ清算に入ること。宗教活動そのものが禁止されるわけではありません。</span></summary>
+      <div class="record-body"><dl>
+        <div><dt>何が起きたか</dt><dd>献金勧誘による被害を巡り、文部科学省が宗教法人法に基づく解散命令を請求しました。</dd></div>
+        <div><dt>状態と日付</dt><dd>東京地裁2025年3月25日解散命令決定。東京高裁2026年3月4日維持決定。最高裁2026年6月22日特別抗告棄却で確定しました。</dd></div>
+        <div><dt>確定したこと</dt><dd>民法上の不法行為が解散命令の要件「法令違反」に当たること。教団の法人格は失われ、清算に入ること。</dd></div>
+        <div><dt>確定していないこと</dt><dd>政治家との関係の全容は、この裁判の対象ではありません。被害者への弁済の最終額も未定です。</dd></div>
+        <div><dt>なぜ分からないのか</dt><dd>解散命令の裁判は教団の行為を対象としており、政治との関係を認定する手続きではないからです。</dd></div>
+        <div><dt>本人の説明</dt><dd>教団側は解散命令を争いましたが、最高裁で退けられました。</dd></div>
+        <div><dt>責任の取り方</dt><dd>法人格を失い、清算手続きの中で被害者への弁済が進められます。</dd></div>
+        <div><dt>出典</dt><dd><p><a href="http://www.bunka.go.jp/seisaku/shukyohojin/94340501.html" target="_blank" rel="noopener">文化庁：解散命令に関する発表 ↗</a></p></dd></div>
+      </dl></div>
+    </details>
+    <p class="note records-overseas" data-overseas="religion">海外では：まだ調べていないため、ここには書いていません。</p>
+  </section>
+
+  <section class="records-theme" aria-labelledby="recordsTheme7">
+    <h3 id="recordsTheme7">7. 二世議員・世襲</h3>
+    <p>二世であること自体は、違法でも不正でもありません。ここでは、制度として確認できることと、評価が分かれることを分けて書きます。</p>
+    <dl>
+        <div><dt>数え方で数字が変わる</dt><dd>「二世」「世襲」は、国会や総務省が統一した定義で公表する公式統計の分類ではありません。親が国会議員だった人だけを数えるか、祖父母・義父母まで含めるか、地方議員・首長の子まで含めるか、親族と同じ選挙区から出た場合だけを数えるかで、人数も割合も大きく変わります。2005年時点の研究では、同じ衆議院でも、狭い定義で25.8%、地方政治家の親族まで含めた広い定義で44.7%になりました。定義を付けない「国会議員の○割が世襲」という言い方は、このページでは使いません。</dd></div>
+        <div><dt>確認できた数字</dt><dd>2026年2月衆院選では、時事通信の定義（父母・義父母・祖父母に国会議員経験者がいる、または3親等内の親族に国会議員経験者がいて同一選挙区から出馬）で、世襲候補の当選者は111人でした。衆議院の定数465人に対して計算上23.9%です。地方議員・首長の子は原則含まれていません。参議院全体を同じ定義で数えた集計は確認できていないため、両院合計の割合は出しません。理由は、同じ定義の集計を見つけられていないからです。</dd></div>
+        <div><dt>制度として確認できること</dt><dd><p>議席そのものが相続される制度はありません。立候補して当選する必要があります。</p><p>政治団体（後援会や政党支部、資金管理団体）は、代表者を変更して団体を継続できます。政治団体の資金は団体に帰属するため、代表者が親族に交代しても、個人が財産を取得したとは扱われず、相続税・贈与税は生じないという政府答弁があります。一方、政治家個人名義の財産を相続すれば、通常どおり相続税の対象になります。「政治資金は無税で相続できる」という言い方は、この区別を落としているため不正確です。</p><p>2024年の政治資金規正法改正では、政治団体の代表者が親族間で異動することによる政治資金の移動の制限について検討することが附帯決議に盛り込まれました。制限の是非は、まだ決まっていません。</p></dd></div>
+        <div><dt>なぜ論点になるのか</dt><dd>選挙に必要とされる「地盤（後援会などの組織）・看板（知名度）・カバン（資金）」を引き継げる場合があるため、組織も資金も知名度もない新人と比べて、候補者選定の段階から有利になりやすいのではないか、という指摘があります。公募が形だけになるのではないかという批判もあります。</dd></div>
+        <div><dt>反対側の見方</dt><dd>最終的には有権者が投票して選んだ結果であること。政治家の家庭で育ち、秘書経験などを通じて政策知識や地域課題への理解を受け継ぐ場合があり、強みにもなること。親が政治家であることだけで立候補を禁じると、職業選択や立候補の自由の問題になること。世襲候補でも、政党の選考で選ばれなかった例が報じられています。</dd></div>
+        <div><dt>確定していないこと</dt><dd>代表者の交代で全国でどれだけの資金が親族へ事実上引き継がれたか、その総額の公式統計は確認できていません。理由は、集計した公式統計を見つけられていないからです。</dd></div>
+        <div><dt>出典</dt><dd><p><a href="https://www.jiji.com/jc/article?k=2026020900937&g=pol" target="_blank" rel="noopener">時事通信：2026年衆院選の世襲当選者集計 ↗</a></p><p><a href="https://laws.e-gov.go.jp/law/323AC1000000194?occasion_date=20261020" target="_blank" rel="noopener">e-Gov法令検索：政治資金規正法 ↗</a></p><p><a href="https://niigata-u.repo.nii.ac.jp/record/29818/files/18_0003.pdf" target="_blank" rel="noopener">田村秀「世襲政治の研究」（定義で人数が変わる集計）↗</a></p><p><a href="https://www.shugiin.go.jp/internet/itdb_rchome.nsf/html/rchome/Shiryo/doukou221seizikaikaku.pdf/$File/doukou221seizikaikaku.pdf" target="_blank" rel="noopener">衆議院：政治改革に関する特別委員会資料（2024年改正の附帯決議）↗</a></p><p><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm" target="_blank" rel="noopener">国税庁：相続税がかかる場合 ↗</a></p></dd></div>
+      </dl>
+    <p class="note records-overseas" data-overseas="hereditary">海外では：親族であることだけを理由に国会議員への立候補を包括的に禁止している国の例は、今回確認した範囲では確認できませんでした。フィリピンの憲法には政治的世襲を禁止する規定がありますが、包括的な実施法は長く制定されていないと報じられています。英国で廃止されたのは非公選の上院の世襲議席であり、親族の立候補禁止ではありません。<a href="https://www.officialgazette.gov.ph/constitutions/the-1987-constitution-of-the-republic-of-the-philippines/the-1987-constitution-of-the-republic-of-the-philippines-article-ii/" target="_blank" rel="noopener">フィリピン憲法 ↗</a>／<a href="https://www.parliament.uk/about/faqs/house-of-lords-faqs/lords-legislation" target="_blank" rel="noopener">英国議会 ↗</a></p>
+  </section>
+
+  <section class="records-theme" aria-labelledby="recordsTheme8">
+    <h3 id="recordsTheme8">説明責任と責任の取り方（全テーマに共通）</h3>
+    <p>辞職・離党・政治倫理審査会への出席・証人喚問のどれになるかは、法令で一律に決まっていません。そのため、同じような事案でも対応が人によって違います。各事例には「本人がどう説明したか」「どう責任を取ったか」を事実として付けています。政治倫理審査会は弁明と質疑の場で、事実認定や処分の権限は限られます。この制度の限界自体も、確かめる対象です。</p>
+    <p class="note records-overseas" data-overseas="accountability">海外では：英国下院には議員の行動規範と、違反申立てを独立して調査するコミッショナー、議員と民間委員で構成される基準委員会があります。前提条件が違います。重い制裁には本会議の承認が必要で、完全な外部機関だけの処分ではありません。<a href="https://committees.parliament.uk/committee/290/committee-on-standards/news/214914/standards-committee-explainer-the-house-of-commons-standards-process/" target="_blank" rel="noopener">英国下院 基準委員会 ↗</a></p>
+  </section>
+
+  <details class="records-criteria">
+    <summary>掲載基準と、載せていないもの ↓</summary>
+    <ul class="plain-list">
+      <li>載せるもの：有罪が確定したもの、民事判決・認諾・和解、会計検査院の指摘、国会の調査・政治倫理審査会、第三者委員会・省庁の調査報告、検察審査会の議決。</li>
+      <li>状態を明記して載せるもの：有罪判決・控訴中、起訴・公判中（検察の主張と被告側の主張を分け、推定無罪を明記します）。</li>
+      <li>同じ大きさで載せるもの：不起訴（嫌疑不十分・嫌疑なし・起訴猶予の区分は、公表範囲で確認できた場合に区別して書きます。確認できない場合は、その旨を書きます）、無罪が確定したもの。載せないと「疑いだけ残る」形になり、不公平になるためです。</li>
+      <li>原則載せないもの：告発・捜査・逮捕のみの段階、報道のみの疑惑。逮捕は有罪ではありません。</li>
+      <li>断定表現（「裏金議員」など）をこのサイトの言葉として使いません。判決や公式文書の言葉を引用する場合は、引用と分かる形にします。</li>
+      <li>選定は党派を問わず同じ基準で行います。各党から同数を出すような機械的な均衡はしません。理由は、実態を歪めるからです。長期政権党の事例が多くなる場合は、基準の結果として説明できる形にします。</li>
+      <li>載せていない例：加計学園問題は、便宜供与の有無について司法・公式調査で確定した事実が乏しく、「確定したこと」がほぼ書けないため保留しています。国会議員の私生活・家族に関する報道は、公職に関わらないため対象外です。</li>
+      <li>状態が変わったら、見出しと要約も含めて同じ大きさで直し、更新履歴を残します。選挙期間中は新規事例の追加を止めますが、無罪・不起訴への状態更新は止めません。理由は、更新を止めること自体が偏りになるからです。</li>
+      <li>コメント欄はこのページには付けていません。理由は、個人攻撃や名誉毀損、推測の拡散の危険が高く、事前に確認する運用の人手が確保できていないからです。共有コメントを始める場合は、事前承認を前提とします。</li>
+    </ul>
+  </details>
+  <p class="note">確かめる入口：<a href="https://www.soumu.go.jp/senkyo/seiji_s/naruhodo03.html" target="_blank" rel="noopener">総務省：政治資金収支報告書の公表制度 ↗</a>／<a href="https://www.jbaudit.go.jp/report/new/index.html" target="_blank" rel="noopener">会計検査院：決算検査報告 ↗</a></p>
+</section>
+
 <!-- POLITICIANS -->
 <section id="view-politicians" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
@@ -480,6 +706,6 @@
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字と人物は試作サンプルです。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261220-20" defer></script>
+<script src="assets/app.js?v=20261220-21" defer></script>
 </body>
 </html>
