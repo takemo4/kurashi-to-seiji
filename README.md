@@ -29,3 +29,13 @@
 - `server/server.mjs` — 最小バックエンド（依存なし）。`npm start` でサイトとAPI（`/api/v1/...`）が動く。設計と段階移行は `docs/backend.md`
 - `scripts/check-sources.mjs` — 公式出典の到達確認と変更検知（月1回、GitHub Actions）。計算式は自動で書き換えず、人が確認する
 - `npm test` — データ検証とAPIテスト（外部通信なし）
+
+## 開発の進め方
+
+- `main` へ直接コミットしません。変更は作業ブランチに一式そろえてコミットし、Pull Request でマージします（`main` はブランチ保護で直接コミット禁止、PR必須・承認0人可、管理者も例外なし、force pushとブランチ削除は禁止）。
+- ブランチ名は `種類/内容` の形式です（英語の短い言葉、ハイフン区切り）。日付や版番号は入れず、名前から中身が分かることを優先します。
+  - 種類: `feat`（新機能・新ページ）/ `fix`（不具合修正）/ `content`（文章・データ更新）/ `design`（見た目）/ `docs`（文書のみ）/ `chore`（運用・設定）
+  - 例: `feat/topicbox`、`feat/topicbox-account`、`fix/card-overflow`、`content/records-headings`、`design/heading-hierarchy`
+- マージ済みブランチは削除します（残すと一覧が読めなくなるため）。
+- CSS/JSを変更したら、`index.html` の参照に付く版番号（`?v=...`）も上げます。古いキャッシュと新しいHTMLが混ざる事故を防ぐためです。
+- 公開前に `npm test` を通し、スマートフォン幅で文字がカードの外にはみ出していないか、年収バーなどの操作部品が実際に動くかを確認します。
