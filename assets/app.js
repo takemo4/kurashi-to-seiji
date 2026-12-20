@@ -1,31 +1,224 @@
 'use strict';
 
 /* 試作データ。実データに置き換える際は data/current.json と同じ形で、
-   出典URL・日付・前提条件を各項目に付けること（scripts/validate.mjs が検査する）。 */
+   出典URL・日付・前提条件を各項目に付けること（scripts/validate.mjs が検査する）。
+   ここにある議案・見解・人物はすべてサンプルで、実在の主張ではない。 */
+
+/* 生活テーマ12分類（設計書§1.2）。themes は§1.3の移行表＋新規テーマ。 */
 const CATEGORIES = [
-  ['お金と仕事', 'お給料・税金・年金', true, 'tax'],
-  ['住まいと暮らし', '家賃・電気・食べもの', true, 'housing'],
-  ['健康と安心', '病院・薬・介護', true, 'health'],
-  ['子育てと教育', '子育てのお金・学校', false, 'categories'],
-  ['老後と家族', '老後のお金・相続', false, 'categories'],
-  ['移動と地域', '電車・車・まち', false, 'categories'],
-  ['安全と災害', '地震・台風・詐欺', false, 'categories'],
-  ['デジタルと情報', 'スマホ・AI・個人情報', false, 'categories'],
-  ['環境とエネルギー', '気候・電気を作る方法', false, 'categories'],
-  ['選挙と参加', '投票・自分の選挙区の議員', true, 'politicians'],
+  { name: 'お金と仕事', sub: 'お給料・税金・年金・会社とお店', priority: true, view: 'tax',
+    themes: [
+      { id: 'salary', name: 'お給料', kind: 'detail', topicId: 'topic-payroll' },
+      { id: 'tax', name: '税金', kind: 'detail', topicId: 'topic-payroll' },
+      { id: 'pension', name: '年金', kind: 'guide', guideId: 'pension' },
+      { id: 'work', name: '仕事と働き方', kind: 'prepared' },
+      { id: 'prices', name: '物価と家計', kind: 'prepared' },
+      { id: 'national-budget', name: '借金と国のお金（国の予算はどこにいくら配られるか）', kind: 'ledger' },
+      { id: 'business', name: '会社とお店を支えるルール', kind: 'prepared' }] },
+  { name: '住まいと暮らし', sub: '家賃・電気・食べもの', priority: true, view: 'housing',
+    themes: [
+      { id: 'housing', name: '家賃と住まい', kind: 'ledger' },
+      { id: 'utilities', name: '電気・ガス・水道', kind: 'prepared' },
+      { id: 'waste', name: 'ゴミとリサイクル', kind: 'prepared' },
+      { id: 'food', name: '食べもの（作る人の支援・食料自給を含む）', kind: 'prepared' }] },
+  { name: '健康と安心', sub: '病院・薬・介護・困った時', priority: true, view: 'health',
+    themes: [
+      { id: 'medical', name: '病院と医療費', kind: 'detail', topicId: 'topic-medical' },
+      { id: 'medicine', name: '薬', kind: 'prepared' },
+      { id: 'care', name: '介護', kind: 'prepared' },
+      { id: 'disability', name: '障がいと支援', kind: 'prepared' },
+      { id: 'mental-health', name: '心の健康', kind: 'prepared' },
+      { id: 'money-trouble', name: 'お金に困った時（使える制度と相談先）', kind: 'prepared' }] },
+  { name: '子育てと教育', sub: '子育てのお金・学校・奨学金・研究と文化', priority: false,
+    themes: [
+      { id: 'child-money', name: '子育てのお金', kind: 'detail', topicId: 'topic-child' },
+      { id: 'school', name: '保育園と学校', kind: 'guide', guideId: 'school' },
+      { id: 'scholarship', name: '大学と奨学金', kind: 'guide', guideId: 'scholarship' },
+      { id: 'youth', name: '若者の仕事と住まい', kind: 'prepared' },
+      { id: 'research-culture', name: '研究・文化・スポーツ', kind: 'prepared' }] },
+  { name: '老後と家族', sub: '老後のお金・相続', priority: false,
+    themes: [
+      { id: 'retirement', name: '老後のお金', kind: 'prepared' },
+      { id: 'family', name: '結婚と家族の形', kind: 'prepared' },
+      { id: 'inheritance', name: '相続と家の片付け', kind: 'prepared' }] },
+  { name: '移動と地域', sub: '電車・車・まち', priority: false,
+    themes: [
+      { id: 'transport', name: '電車・バス・車', kind: 'prepared' },
+      { id: 'roads', name: '道路とまち', kind: 'prepared' },
+      { id: 'local-tokyo', name: '地方と東京', kind: 'prepared' },
+      { id: 'agriculture', name: '農林水産業と地域の仕事', kind: 'prepared' }] },
+  { name: '安全と災害', sub: '地震・台風・詐欺', priority: false,
+    themes: [
+      { id: 'disaster', name: '地震・台風・水害', kind: 'ledger' },
+      { id: 'crime', name: '犯罪と警察', kind: 'prepared' },
+      { id: 'consumer', name: '消費者トラブル', kind: 'prepared' }] },
+  { name: 'デジタルと情報', sub: 'スマホ・AI・個人情報', priority: false,
+    themes: [
+      { id: 'mobile', name: 'スマホとネット料金', kind: 'prepared' },
+      { id: 'privacy-ai', name: '個人情報とAI', kind: 'prepared' },
+      { id: 'mynumber', name: 'マイナンバーと行政手続き', kind: 'prepared' },
+      { id: 'news', name: 'ニュースの確かめ方', kind: 'prepared' }] },
+  { name: '環境とエネルギー', sub: '気候・電気を作る方法', priority: false,
+    themes: [
+      { id: 'climate', name: '気候と暑さ', kind: 'prepared' },
+      { id: 'electricity', name: '電気を作る方法', kind: 'prepared' },
+      { id: 'pollution', name: '自然と公害', kind: 'prepared' }] },
+  { name: '選挙と参加', sub: '投票・自分の選挙区・議員の人数・政治のお金', priority: true, view: 'politicians',
+    themes: [
+      { id: 'voting', name: '投票', kind: 'guide-page' },
+      { id: 'my-district', name: '自分の選挙区の議員', kind: 'list' },
+      { id: 'petition', name: '意見を伝える（請願の仕組みを含む）', kind: 'guide', guideId: 'petition' },
+      { id: 'ledger-all', name: '国会で今起きていること（議論の一覧）', kind: 'all-ledger' },
+      { id: 'seats', name: '議員の人数と選挙区', kind: 'detail', topicId: 'topic-seats' },
+      { id: 'political-money', name: '政治のお金とルール', kind: 'prepared' }] },
+  { name: '外交と戦争・平和', sub: '外国との関係・条約・国際協力・防衛費・自衛隊', priority: false,
+    themes: [
+      { id: 'peace', name: '戦争と平和（何が決められているか）', kind: 'detail', topicId: 'topic-peace' },
+      { id: 'foreign-relations', name: '外国との関係をどう決めるか（外交・条約・国際協力）', kind: 'prepared' },
+      { id: 'defense', name: '防衛費と自衛隊', kind: 'prepared' },
+      { id: 'okinawa-north-abduction', name: '沖縄・北方・拉致問題', kind: 'prepared' }] },
+  { name: '憲法と国の仕組み', sub: '憲法・裁判と権利・外国人のルール・皇室', priority: false,
+    themes: [
+      { id: 'constitution', name: '憲法はどう変えられるのか', kind: 'ledger' },
+      { id: 'diet-cabinet-court', name: '国会・内閣・裁判所', kind: 'prepared' },
+      { id: 'court-rights', name: '裁判と権利', kind: 'prepared' },
+      { id: 'foreign-residents', name: '日本で暮らす外国人のルール', kind: 'ledger' },
+      { id: 'imperial', name: '天皇と皇室', kind: 'ledger' },
+      { id: 'municipality', name: '住む自治体の仕組み', kind: 'prepared' }] },
 ];
 
-const TOPICS = [
-  { status: '議論中', cls: 'discuss', title: '医療費の負担割合をどうするか',
-    rows: [['誰に', '病院にかかる人全員'], ['いつから', 'まだ決まっていません'],
-           ['どう変わる', '窓口で払う割合が変わる可能性があります'], ['未定', '対象の年齢・収入区分と開始時期']] },
-  { status: '議論中', cls: 'discuss', title: '給料から引かれる金額をどうするか',
-    rows: [['誰に', '給料をもらって働く人'], ['いつから', 'まだ決まっていません'],
-           ['どう変わる', '手取りの金額が変わる可能性があります'], ['未定', '税率・控除・保険料率のどれを変えるか']] },
-  { status: '決まったこと', cls: '', title: '子育て支援の金額と開始時期',
-    rows: [['誰に', '子育て中の世帯'], ['いつから', '決まった開始時期を表示します'],
-           ['どう変わる', '受け取る金額が変わります'], ['未定', '手続きの詳細は公式案内へ']] },
+/* 議論の一覧（台帳）のサンプル（設計書§4.2）。cats は分類番号（1始まり）、空配列は「その他・まだ分類していないもの」。
+   topicId がある件だけ詳細ページがあり、ない件は未作成と明記する。 */
+const LEDGER = [
+  { id: 'topic-seats', themeId: 'seats', title: '議員の人数と選挙区は、誰がどう決めるのか', formal: '議員定数と選挙区に関する議論（サンプル正式名称）',
+    status: '委員会で議論中', cats: [10], committee: '議院運営委員会', date: '2026-12-18', topicId: 'topic-seats',
+    impact: '決まれば、選挙区ごとの議員の人数や投票の重みが変わります。' },
+  { id: 'topic-peace', themeId: 'peace', title: '戦争と平和について、国会で何が決められているか', formal: '安全保障と外交に関する議論（サンプル正式名称）',
+    status: '委員会で議論中', cats: [11], committee: '安全保障委員会', date: '2026-12-17', topicId: 'topic-peace',
+    impact: '金額では表せません。防衛費や自衛隊の役割など、国の決めごとが変わりえます。' },
+  { id: 'topic-medical', themeId: 'medical', title: '医療費の負担割合をどうするか', formal: '医療保険制度の見直しに関する議案（サンプル正式名称）',
+    status: '委員会で議論中', cats: [3], committee: '厚生労働委員会', date: '2026-12-16', topicId: 'topic-medical',
+    impact: '決まれば、病院の窓口で払う金額が変わります。' },
+  { id: 'topic-payroll', themeId: 'salary', title: '給料から引かれる金額をどうするか', formal: '税と社会保険料に関する議案（サンプル正式名称）',
+    status: '委員会で議論中', cats: [1], committee: '財務金融委員会', date: '2026-12-15', topicId: 'topic-payroll',
+    impact: '決まれば、手取りが変わります。' },
+  { id: 'topic-budget', themeId: 'national-budget', title: '国のお金はどこにいくら配られるか', formal: '国の予算に関する議論（サンプル正式名称）',
+    status: '本会議で議論中', cats: [1, 12], committee: '予算委員会', date: '2026-12-12', topicId: null,
+    impact: '税金の使い道と、生活に関わる制度の予算が決まります。' },
+  { id: 'topic-child', themeId: 'child-money', title: '子育て支援の金額と開始時期', formal: '子育て支援に関する議案（サンプル正式名称）',
+    status: '決まったこと', cats: [4], committee: '内閣委員会', date: '2026-12-10', topicId: 'topic-child',
+    impact: 'いつから、誰に、いくら届くかを確認できます。' },
+  { id: 'topic-foreign-residents', themeId: 'foreign-residents', title: '日本で暮らす外国人のルール', formal: '在留と働く人の受け入れに関する議案（サンプル正式名称）',
+    status: '委員会で議論中', cats: [12], committee: '法務委員会', date: '2026-12-08', topicId: null,
+    impact: '日本で暮らす外国籍の人の在留や働き方のルールが変わりえます。' },
+  { id: 'topic-other-operations', themeId: null, title: '国会の運営に関する事項', formal: '議院運営に関する事項（サンプル正式名称）',
+    status: '提出', cats: [], committee: '議院運営委員会', date: '2026-12-05', topicId: null,
+    impact: '生活の言葉の見出しは未作成です。台帳にのみ載せます。' },
+  { id: 'topic-constitution', themeId: 'constitution', title: '憲法はどう変えられるのか', formal: '憲法審査会での議論（サンプル正式名称）',
+    status: '委員会で議論中', cats: [12], committee: '憲法審査会', date: '2026-11-26', topicId: null,
+    impact: '憲法を変える手続きと論点が議論されています。' },
+  { id: 'topic-imperial', themeId: 'imperial', title: '天皇と皇室の仕事と費用は、どう決まっているか', formal: '皇室に関する事項（サンプル正式名称）',
+    status: '提出', cats: [12], committee: '内閣委員会', date: '2026-11-20', topicId: null,
+    impact: '仕事と費用の決め方が対象です。' },
+  { id: 'topic-disaster', themeId: 'disaster', title: '地震・台風・水害への備えをどうするか', formal: '災害対策に関する議案（サンプル正式名称）',
+    status: '提出', cats: [7], committee: '災害対策特別委員会', date: '2026-11-12', topicId: null,
+    impact: '避難や復旧の仕組みが変わりえます。' },
+  { id: 'topic-housing-support', themeId: 'housing', title: '家賃と住まいの支援をどうするか', formal: '住宅支援に関する議案（サンプル正式名称）',
+    status: '継続審議', cats: [2], committee: '国土交通委員会', date: '2026-10-28', topicId: null,
+    impact: '住まいの費用への支援の形が変わりえます。' },
 ];
+
+/* トピック詳細（設計書§5の固定した型）。政党の見解は形だけのサンプルで実在の主張ではない。 */
+const SAMPLE_PARTIES = [
+  { name: '政党1（提出者・サンプル）', stance: 'A案を提案する立場（要約・サンプル）',
+    reason: '公式発表に基づく理由を、ここに同じ分量の目安で書きます（サンプル）。',
+    impact: 'この立場が実現した場合の生活への影響を、前提つきで書きます（サンプル）。',
+    source: '政党公式発表（サンプル表示／出典：未設定）' },
+  { name: '政党2（サンプル）', stance: 'B案を提案する立場（要約・サンプル）',
+    reason: '公式発表に基づく理由を、ここに同じ分量の目安で書きます（サンプル）。',
+    impact: 'この立場が実現した場合の生活への影響を、前提つきで書きます（サンプル）。',
+    source: '政党公式発表（サンプル表示／出典：未設定）' },
+  { name: '政党3（サンプル）', stance: '未表明', reason: '公式見解は未確認です（サンプル表示）。',
+    impact: '見解が確認できていないため、影響の見方は書いていません。',
+    source: '公式見解は未確認（2026年12月20日時点・サンプル）' },
+];
+
+const TOPICS = {
+  'topic-medical': {
+    title: '医療費の負担割合をどうするか', formal: '医療保険制度の見直しに関する議案（サンプル正式名称）',
+    status: '委員会で議論中', cats: [3], recent: '2026年12月16日', committee: '厚生労働委員会', updated: '2026年12月16日',
+    reason: '病院にかかる人全員に関わり、直近に委員会で動きがあったため（サンプル）。',
+    summary: { status: '委員会で議論中（まだ決まっていません）', impact: '決まれば、病院の窓口で払う割合が変わる可能性があります', next: '次に決めるのは国会の審議と採決です。委員会の次の日程は未定です' },
+    what: '病院の窓口で払う割合をどうするかが議論されています。対象の年齢や収入の区分、開始時期はまだ決まっていません。（要約・サンプル）',
+    terms: [['負担割合', '医療費全体のうち、窓口で自分が払う割合のことです。残りは健康保険から支払われます。']],
+    impactRows: [['誰に', '病院にかかる人全員'], ['いつから', 'まだ決まっていません'],
+      ['どう変わる', '窓口で払う割合が変わる可能性があります'], ['未定', '対象の年齢・収入区分と開始時期']],
+    steps: ['提出', '委員会で議論中', '本会議', '成立・実施'], currentStep: 1,
+    history: [['2026年12月16日', '委員会で議論（サンプル）'], ['2026年11月18日', '議案が提出された形で記録（サンプル）']],
+    next: '次は委員会での議論が続きます。決まる時期は未定です。決めるのは国会の審議と採決です。（サンプル）',
+  },
+  'topic-payroll': {
+    title: '給料から引かれる金額をどうするか', formal: '税と社会保険料に関する議案（サンプル正式名称）',
+    status: '委員会で議論中', cats: [1], recent: '2026年12月15日', committee: '財務金融委員会', updated: '2026年12月15日',
+    reason: '給料をもらって働く人の手取りに直結し、直近に動きがあったため（サンプル）。',
+    summary: { status: '委員会で議論中（まだ決まっていません）', impact: '決まれば、給料から引かれる金額と手取りが変わる可能性があります', next: '税率・控除・保険料率のどれを変えるかが論点で、決まる時期は未定です' },
+    what: '所得税・住民税と、健康保険料・厚生年金保険料などの社会保険料をどうするかが議論されています。どれをどう変えるかはまだ決まっていません。（要約・サンプル）',
+    terms: [['社会保険料', '健康保険や年金など、病気や老後の備えのために払うお金です。税金とは別のものです。'], ['手取り', '給料から税金と社会保険料を引いた後に、実際に受け取る金額のことです。'], ['控除', '税金や保険料を計算する時に、対象の金額から差し引く金額のことです。']],
+    impactRows: [['誰に', '給料をもらって働く人'], ['いつから', 'まだ決まっていません'],
+      ['どう変わる', '手取りの金額が変わる可能性があります'], ['未定', '税率・控除・保険料率のどれを変えるか']],
+    steps: ['提出', '委員会で議論中', '本会議', '成立・実施'], currentStep: 1,
+    history: [['2026年12月15日', '委員会で議論（サンプル）'], ['2026年11月10日', '議案が提出された形で記録（サンプル）']],
+    next: '次は委員会での議論が続きます。決まる時期は未定です。（サンプル）',
+  },
+  'topic-child': {
+    title: '子育て支援の金額と開始時期', formal: '子育て支援に関する議案（サンプル正式名称）',
+    status: '決まったこと', cats: [4], recent: '2026年12月10日', committee: '内閣委員会', updated: '2026年12月10日',
+    reason: '決まったばかりで、受け取る人の手続きが始まるため（サンプル）。',
+    summary: { status: '決まったこと（実施の手続きが始まります）', impact: '子育て中の世帯に届く金額が変わります。対象年齢といつからかは、公式案内で確認します（サンプル）', next: '実施に向けた手続きの案内が出ます。時期は公式発表で確認します' },
+    what: '子育て支援の金額と開始時期が決まったものとして表示するサンプルです。実際の金額・時期・手続きは公式案内で確認する形にします。（要約・サンプル）',
+    terms: [['給付', '国や自治体からお金が支給される仕組みのことです。']],
+    impactNote: '以下は行の形を示すサンプルで、金額・時期・手続きは未設定です。',
+    impactRows: [['誰に', '子育て中の世帯'],
+      ['対象年齢', '—（未設定）'],
+      ['金額', '—（未設定）'],
+      ['いつから', '—（未設定）'],
+      ['手続き', '—（未設定）'],
+      ['自治体で違うかどうか', '—（未設定）'],
+      ['未定', '手続きの詳細は公式案内へ']],
+    steps: ['提出', '委員会で議論', '本会議', '決まったこと・実施'], currentStep: 3,
+    history: [['2026年12月10日', '決まったこととして記録（サンプル）'], ['2026年11月25日', '委員会で議論（サンプル）']],
+    next: '次は実施に向けた手続きの案内です。案内の時期は公式発表で確認します。（サンプル）',
+  },
+  'topic-seats': {
+    title: '議員の人数と選挙区は、誰がどう決めるのか', formal: '議員定数と選挙区に関する議論（サンプル正式名称）',
+    status: '委員会で議論中', cats: [10], recent: '2026年12月18日', committee: '議院運営委員会', updated: '2026年12月18日',
+    reason: '選挙制度は投票する全員に関わり、直近に動きがあったため（サンプル）。',
+    summary: { status: '委員会で議論中（まだ決まっていません）', impact: '決まれば、選挙区ごとの議員の人数や一票の重みが変わりえます', next: '人数と区割りの案が出る時期は未定です。決めるのは国会の審議と採決です' },
+    what: '議員の人数（定数）と選挙区の分け方を、誰がどう決めるかが議論されています。人数を増やすか減らすかという結論ではなく、決め方と影響を分けて書きます。（要約・サンプル）',
+    terms: [['定数', '議員の人数として決められている数のことです。'], ['選挙区', '議員を選ぶために分けられた地域の範囲のことです。'], ['一票の重み', '選挙区ごとの有権者の数と議員の数の違いによって、一票が結果に与える影響の大きさが変わることを表す言葉です。'], ['比例代表', '政党の得票数に応じて議席を配分する選挙の仕組みのことです。']],
+    impactRows: [['誰に', '投票する人全員と、候補者'], ['いつから', 'まだ決まっていません'],
+      ['どう変わる', '選挙区ごとの議員の人数や、一票の重みが変わりえます'],
+      ['金額では表せない影響', '自分の地域の声が国会にどう届くか、という代表のされ方が変わりえます'],
+      ['未定', '人数・区割りの案と、決める時期']],
+    steps: ['提出', '委員会で議論中', '本会議', '成立・実施'], currentStep: 1,
+    history: [['2026年12月18日', '委員会で議論（サンプル）'], ['2026年11月27日', '議論の記録を開始（サンプル）']],
+    next: '次は委員会での議論が続きます。決まる時期は未定です。決めるのは国会の審議と採決です。（サンプル）',
+  },
+  'topic-peace': {
+    title: '戦争と平和について、国会で何が決められているか', formal: '安全保障と外交に関する議論（サンプル正式名称）',
+    status: '委員会で議論中', cats: [11], recent: '2026年12月17日', committee: '安全保障委員会', updated: '2026年12月17日',
+    reason: '分類の偏りを避ける基準で選んだため、外交と戦争・平和の議論を入れています（サンプル）。',
+    summary: { status: '委員会で議論中（まだ決まっていません）', impact: '防衛費や自衛隊の役割など、国の決めごとが変わりえます', next: '防衛費と自衛隊の役割の案の議論が委員会で続き、決まる時期は未定です' },
+    what: '外国との関係をどう決めるか、防衛費と自衛隊の役割をどうするかが国会で議論されています。何が決まっていて、何がまだ決まっていないかを分けて書きます。（要約・サンプル）',
+    terms: [['安全保障', '外交や防衛など、国と暮らしの安全に関わる決めごとの総称です。'], ['外交', '外国との関係について、国同士で話し合いや取り決めを行うことです。'], ['条約', '国同士で結ぶ、文書による取り決めのことです。'], ['防衛費', '自衛隊の活動や装備など、防衛に関わる支出のことです。'], ['自衛隊', '日本の防衛などを担う組織です。']],
+    impactRows: [['誰に', '日本で暮らす人全員'], ['いつから', '決まったものと、まだ決まっていないものを分けて表示します'],
+      ['金額では表せない影響', '外交や防衛の決めごとは、税金の使い道だけでなく、安全や国際関係のあり方に関わります'],
+      ['未定', 'まだ決まっていない案の内容と、決める時期']],
+    steps: ['提出', '委員会で議論中', '本会議', '成立・実施'], currentStep: 1,
+    history: [['2026年12月17日', '委員会で議論（サンプル）'], ['2026年11月20日', '議論の記録を開始（サンプル）']],
+    next: '次は委員会での議論が続きます。決まる時期は未定です。（サンプル）',
+  },
+};
 
 const REGIONS = [['東京都', 8.5], ['大阪府', 6.2], ['愛知県', 5.8], ['福岡県', 5.4], ['北海道', 5.0]];
 const LAND = [['東京圏', 4.2], ['大阪圏', 2.8], ['名古屋圏', 2.1], ['地方圏', 0.6]];
@@ -33,17 +226,18 @@ const AGES = [['小学校入学前', 2], ['一般', 3], ['70〜74歳', 2], ['75�
 
 /* 人物はサンプル。実在の議員を載せる際は公式情報と出典・取得日を付ける。 */
 const PEOPLE = [
-  { name: '議員A', party: '政党1', seat: '東京都・衆議院', pledge: '公約の要約（サンプル）: 生活費に関わる税と社会保険料の見直しを掲げています。' },
-  { name: '議員B', party: '政党1', seat: '大阪府・衆議院', pledge: '公約の要約（サンプル）: 子育て支援の拡充を掲げています。' },
-  { name: '議員C', party: '政党2', seat: '全国比例・参議院', pledge: '公約の要約（サンプル）: 医療費負担の見直しを掲げています。' },
-  { name: '議員D', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
+  { name: '議員A', region: '東京都', party: '政党1', seat: '東京都・衆議院', pledge: '公約の要約（サンプル）: 生活費に関わる税と社会保険料の見直しを掲げています。' },
+  { name: '議員B', region: '大阪府', party: '政党1', seat: '大阪府・衆議院', pledge: '公約の要約（サンプル）: 子育て支援の拡充を掲げています。' },
+  { name: '議員C', region: '比例代表（全国）', party: '政党2', seat: '比例代表（全国）・参議院', pledge: '公約の要約（サンプル）: 医療費負担の見直しを掲げています。' },
+  { name: '議員D', region: '北海道', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
 ];
 
-const VIEWS = ['home', 'tax', 'housing', 'health', 'diet', 'categories', 'category', 'politicians'];
+const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'topic', 'categories', 'category', 'politicians', 'voting'];
 const TITLES = {
   home: 'くらしと政治 — 試作', tax: '税金と社会保険料 | くらしと政治',
   housing: '家賃と土地の値段 | くらしと政治', health: '医療費の負担割合 | くらしと政治',
-  diet: '国会で今議論されていること | くらしと政治', categories: '生活テーマ10分類 | くらしと政治', category: '生活テーマ | くらしと政治',
+  ledger: '国会の議論の一覧（台帳・試作） | くらしと政治', voting: '投票の仕組み | くらしと政治', topic: 'トピック | くらしと政治',
+  categories: '生活テーマ12分類 | くらしと政治', category: '生活テーマ | くらしと政治',
   politicians: '政治家一覧 | くらしと政治',
 };
 
@@ -51,29 +245,151 @@ const $ = (id) => document.getElementById(id);
 const fmt = (n) => Math.round(n).toLocaleString('ja-JP');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const catName = (n) => CATEGORIES[n - 1].name;
+const fmtDate = (iso) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return y + '年' + m + '月' + d + '日';
+};
 
-/* --- 画面遷移（ハッシュで深いリンクと戻るボタンに対応） --- */
-function go(name, { focus = true } = {}) {
+/* --- コメント欄（試作: この端末の localStorage のみに保存） --- */
+const COMMENT_PREFIX = 'kurashi-comments-v1:';
+function loadComments(pageId) {
+  try {
+    const raw = localStorage.getItem(COMMENT_PREFIX + pageId);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list.filter((c) => c && typeof c.body === 'string') : [];
+  } catch (e) { return []; }
+}
+function saveComments(pageId, list) {
+  try { localStorage.setItem(COMMENT_PREFIX + pageId, JSON.stringify(list)); return true; }
+  catch (e) { return false; }
+}
+function renderComments(box, pageId) {
+  const list = loadComments(pageId);
+  const items = list.map((c, i) => {
+    const when = c.createdAt ? new Date(c.createdAt) : null;
+    const whenText = when && !isNaN(when)
+      ? when.getFullYear() + '年' + (when.getMonth() + 1) + '月' + when.getDate() + '日 ' +
+        String(when.getHours()).padStart(2, '0') + ':' + String(when.getMinutes()).padStart(2, '0')
+      : '';
+    return '<article class="comment"><p class="comment-head"><b>' + esc(c.name || '名前なし') + '</b>' +
+      (whenText ? '　<span class="note">' + esc(whenText) + '</span>' : '') + '</p>' +
+      '<p class="comment-body">' + esc(c.body) + '</p>' +
+      '<button type="button" class="comment-delete" data-delete="' + i + '">このコメントを削除</button></article>';
+  }).join('');
+  box.innerHTML =
+    '<h2>このページへのコメント</h2>' +
+    '<p class="comment-invite">質問や、分からないことでも大丈夫です。例：「負担割合ってどういう意味ですか」だけでも書けます。</p>' +
+    '<p class="note">試作のため、この端末にだけ保存され、他の人には見えません。本番で他の人のコメントが見えるようになっても、意見は書いた人の声で、世論調査ではありません。</p>' +
+    (list.length
+      ? '<p class="note">この端末に保存されたコメント' + list.length + '件</p>' : '') +
+    '<div class="comment-list">' + items + '</div>' +
+    '<form class="comment-form" novalidate>' +
+    '<label>表示名（任意・20文字まで）<input type="text" name="name" maxlength="20" autocomplete="off"></label>' +
+    '<label><span class="comment-label-row"><span>コメント（500文字まで）</span>' +
+    '<span class="comment-remaining-wrap">あと<span class="comment-remaining">500</span>文字</span></span>' +
+    '<textarea name="body" maxlength="500" rows="4" required></textarea></label>' +
+    '<p class="note">個人情報（住所・電話番号・学校名など）は書かないでください。</p>' +
+    '<p class="note comment-error" role="alert" hidden></p>' +
+    '<button type="submit" class="comment-submit">この端末に保存する →</button>' +
+    '<p class="note">本番のルール（削除の基準・通報の仕組み）は、公開を始める前にここに示します。</p></form>';
+  const bodyInput = box.querySelector('textarea[name="body"]');
+  const remaining = box.querySelector('.comment-remaining');
+  bodyInput.addEventListener('input', () => {
+    remaining.textContent = String(500 - bodyInput.value.length);
+  });
+  box.querySelector('.comment-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const body = form.elements.body.value.trim();
+    const name = form.elements.name.value.trim().slice(0, 20);
+    const error = box.querySelector('.comment-error');
+    if (!body) {
+      error.textContent = 'コメントを入力してください。';
+      error.hidden = false;
+      form.elements.body.focus();
+      return;
+    }
+    const next = loadComments(pageId);
+    next.push({ name, body: body.slice(0, 500), createdAt: new Date().toISOString() });
+    if (!saveComments(pageId, next)) {
+      error.textContent = '保存できませんでした。この端末の保存領域を確認してください。';
+      error.hidden = false;
+      return;
+    }
+    renderComments(box, pageId);
+  });
+  box.querySelectorAll('[data-delete]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = loadComments(pageId);
+      next.splice(Number(btn.dataset.delete), 1);
+      saveComments(pageId, next);
+      renderComments(box, pageId);
+    });
+  });
+}
+function mountComments() {
+  document.querySelectorAll('[data-comments]').forEach((box) => {
+    renderComments(box, box.dataset.comments);
+  });
+}
+
+/* --- 画面遷移（ハッシュで深いリンクと戻るボタンに対応） ---
+   #topic/topic-seats 、#category/11 のように対象IDも持てる。旧 #diet は台帳を表示する。 */
+let currentTopicId = null;
+let currentCategoryIndex = null;
+
+function parseHash() {
+  const raw = location.hash.replace('#', '');
+  const [name, param] = raw.split('/');
+  if (name === 'diet') return { name: 'ledger', param: null };
+  return { name: VIEWS.includes(name) ? name : 'home', param: param || null };
+}
+
+function go(name, { focus = true, param = null, push = true } = {}) {
+  if (name === 'diet') name = 'ledger';
   if (!VIEWS.includes(name)) name = 'home';
+  if (name === 'topic') {
+    currentTopicId = TOPICS[param] ? param : (currentTopicId || 'topic-medical');
+    param = currentTopicId;
+    renderTopic(currentTopicId);
+  }
+  if (name === 'category') {
+    const idx = Number(param);
+    currentCategoryIndex = (idx >= 1 && idx <= CATEGORIES.length) ? idx - 1
+      : (currentCategoryIndex !== null ? currentCategoryIndex : 0);
+    param = String(currentCategoryIndex + 1);
+    renderCategory(currentCategoryIndex);
+  }
   document.querySelectorAll('.view').forEach((v) =>
     v.classList.toggle('active', v.id === 'view-' + name));
-  document.querySelectorAll('nav button[data-view]').forEach((b) => {
+  document.querySelectorAll('#siteNav button[data-view]').forEach((b) => {
     if (b.dataset.view === name) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
-  document.title = TITLES[name];
-  if (typeof closeMenu === 'function' && document.getElementById('siteNav')) closeMenu();
-  if (location.hash !== '#' + name) history.pushState(null, '', '#' + name);
-  window.scrollTo({ top: 0 });
+  document.title = name === 'topic' ? TOPICS[currentTopicId].title + ' | くらしと政治'
+    : name === 'category' ? CATEGORIES[currentCategoryIndex].name + ' | くらしと政治'
+    : TITLES[name];
+  closeMenu();
+  const hash = '#' + name + (param ? '/' + param : '');
+  if (push && location.hash !== hash) history.pushState(null, '', hash);
   if (focus) {
     const heading = document.querySelector('#view-' + name + ' h1, #view-' + name + ' .page-title');
     if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
   }
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
-window.addEventListener('popstate', () =>
-  go(location.hash.replace('#', '') || 'home', { focus: false }));
-window.addEventListener('hashchange', () =>
-  go(location.hash.replace('#', '') || 'home', { focus: false }));
+window.addEventListener('popstate', () => {
+  const { name, param } = parseHash();
+  go(name, { focus: false, param, push: false });
+});
+window.addEventListener('hashchange', () => {
+  const { name, param } = parseHash();
+  const expected = '#' + name + (param ? '/' + param : '');
+  if (location.hash === expected || location.hash === '#diet') {
+    go(name, { focus: false, param, push: false });
+  }
+});
 
 /* --- スマホ用ハンバーガーメニュー --- */
 const menuToggle = $('menuToggle');
@@ -93,35 +409,220 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.addEventListener('click', (e) => {
-  const navBtn = e.target.closest('nav button[data-view]');
+  const navBtn = e.target.closest('#siteNav button[data-view]');
   if (navBtn) { go(navBtn.dataset.view); return; }
+  const scrollHome = e.target.closest('[data-scroll-home]');
+  if (scrollHome) {
+    const el = $(scrollHome.dataset.scrollHome);
+    if (el) {
+      el.scrollIntoView({ block: 'start' });
+      const heading = el.querySelector('h2');
+      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+    }
+    return;
+  }
+  const openGuide = e.target.closest('[data-open-guide]');
+  if (openGuide) {
+    go('category', { param: '10' });
+    const guide = document.querySelector('details[data-guide="' + openGuide.dataset.openGuide + '"]');
+    if (guide) {
+      guide.open = true;
+      guide.scrollIntoView({ block: 'start' });
+      const summary = guide.querySelector('summary');
+      if (summary) summary.focus({ preventScroll: true });
+    }
+    return;
+  }
+  const removeTheme = e.target.closest('[data-remove-theme]');
+  if (removeTheme) {
+    ledgerFilter.theme = 'all';
+    ledgerFilter.themeName = '';
+    renderLedgerFilters();
+    renderLedger();
+    return;
+  }
+  const resetBtn = e.target.closest('[data-reset-ledger]');
+  if (resetBtn) { resetLedgerFilters(); return; }
   const goBtn = e.target.closest('[data-go]');
-  if (goBtn) {
-    if (goBtn.dataset.go === 'category') {
-      const [name, sub] = CATEGORIES[Number(goBtn.dataset.cat)];
-      $('catDetailTitle').textContent = name;
-      $('catDetailSub').textContent = sub;
-      $('catDetailTopic').textContent = name + 'に関わる今の議題';
+  if (!goBtn) return;
+  const target = goBtn.dataset.go;
+  if (target === 'topic') { go('topic', { param: goBtn.dataset.topicId }); return; }
+  if (target === 'category') { go('category', { param: String(Number(goBtn.dataset.cat) + 1) }); return; }
+  if (target === 'ledger') {
+    if (goBtn.dataset.ledgerTheme !== undefined) {
+      setLedgerTheme(goBtn.dataset.ledgerTheme, goBtn.dataset.ledgerThemeName || '');
+    } else if (goBtn.dataset.ledgerCat !== undefined) {
+      ledgerFilter.theme = 'all'; ledgerFilter.themeName = '';
+      setLedgerFilter('cat', goBtn.dataset.ledgerCat);
+    } else if (goBtn.dataset.openCriteria !== undefined) {
+      go('ledger');
+      const criteria = $('selectionCriteria');
+      if (criteria) {
+        criteria.open = true;
+        criteria.scrollIntoView({ block: 'start' });
+        const summary = criteria.querySelector('summary');
+        if (summary) { summary.setAttribute('tabindex', '-1'); summary.focus({ preventScroll: true }); }
+      }
+      return;
     }
-    go(goBtn.dataset.go);
-    if (goBtn.dataset.topic !== undefined) {
-      const card = document.getElementById('topic-' + goBtn.dataset.topic);
-      if (card) card.scrollIntoView({ block: 'start' });
-    }
+    go('ledger');
+    return;
+  }
+  go(target);
+  if (goBtn.dataset.scrollTo) {
+    const el = $(goBtn.dataset.scrollTo);
+    if (el) el.scrollIntoView({ block: 'start' });
   }
 });
 
-/* --- 生活テーマ10分類 --- */
+/* --- 生活テーマ12分類 --- */
+const CAT_NAME_HTML = {
+  'お金と仕事': 'お金と<wbr>仕事', '住まいと暮らし': '住まいと<wbr>暮らし',
+  '健康と安心': '健康と<wbr>安心', '子育てと教育': '子育てと<wbr>教育',
+  '老後と家族': '老後と<wbr>家族', '移動と地域': '移動と<wbr>地域',
+  '安全と災害': '安全と<wbr>災害', 'デジタルと情報': 'デジタルと<wbr>情報',
+  '環境とエネルギー': '環境と<wbr>エネルギー', '選挙と参加': '選挙と<wbr>参加',
+  '外交と戦争・平和': '外交と<wbr>戦争・平和', '憲法と国の仕組み': '憲法と<wbr>国の仕組み',
+};
+function catNameHtml(name) {
+  return CAT_NAME_HTML[name] || esc(name);
+}
+/* サブ表示は「・」の後でのみ折れるよう、語＋「・」を折れない単位にする */
+function subHtml(sub) {
+  const words = sub.split('・');
+  return words.map((w, i) =>
+    '<span class="sub-chunk">' + esc(w) + (i < words.length - 1 ? '・' : '') + '</span>').join('');
+}
+const TITLE_HTML = {
+  '医療費の負担割合をどうするか': '医療費の<wbr>負担割合を<wbr>どうするか',
+  '給料から引かれる金額をどうするか': '給料から<wbr>引かれる金額を<wbr>どうするか',
+  '子育て支援の金額と開始時期': '子育て支援の<wbr>金額と開始時期',
+  '議員の人数と選挙区は、誰がどう決めるのか': '議員の人数と選挙区は、<wbr>誰がどう決めるのか',
+  '戦争と平和について、国会で何が決められているか': '戦争と平和について、<wbr>国会で何が<wbr>決められているか',
+  '国のお金はどこにいくら配られるか': '国のお金は<wbr>どこにいくら<wbr>配られるか',
+  '日本で暮らす外国人のルール': '日本で暮らす<wbr>外国人のルール',
+  '国会の運営に関する事項': '国会の運営に<wbr>関する事項',
+  '憲法はどう変えられるのか': '憲法は<wbr>どう変えられるのか',
+  '天皇と皇室の仕事と費用は、どう決まっているか': '天皇と皇室の<wbr>仕事と費用は、<wbr>どう決まっているか',
+  '地震・台風・水害への備えをどうするか': '地震・台風・水害への<wbr>備えをどうするか',
+  '家賃と住まいの支援をどうするか': '家賃と住まいの<wbr>支援をどうするか',
+};
+function titleHtml(title) {
+  return TITLE_HTML[title] || esc(title);
+}
+const THEME_NAME_HTML = {
+  '借金と国のお金（国の予算はどこにいくら配られるか）': '借金と国のお金（国の予算は<wbr>どこにいくら配られるか）',
+  '会社とお店を支えるルール': '会社とお店を<wbr>支えるルール',
+  '食べもの（作る人の支援・食料自給を含む）': '食べもの（作る人の支援・<wbr>食料自給を含む）',
+  'お金に困った時（使える制度と相談先）': 'お金に困った時（使える制度と<wbr>相談先）',
+  '意見を伝える（請願の仕組みを含む）': '意見を伝える（請願の仕組みを<wbr>含む）',
+  '国会で今起きていること（議論の一覧）': '国会で今起きていること（議論の<wbr>一覧）',
+  '外国との関係をどう決めるか（外交・条約・国際協力）': '外国との関係をどう決めるか（外交・<wbr>条約・国際協力）',
+  '日本で暮らす外国人のルール': '日本で暮らす<wbr>外国人のルール',
+  '戦争と平和（何が決められているか）': '戦争と平和（何が<wbr>決められているか）',
+};
+function themeNameHtml(name) {
+  return THEME_NAME_HTML[name] || esc(name);
+}
 function renderCats(id) {
-  $(id).innerHTML = CATEGORIES.map(([name, sub, priority, view], i) =>
-    `<button type="button" class="cat${priority ? ' priority' : ''}" data-go="${priority ? view : 'category'}" data-cat="${i}">` +
-    `<span class="cat-no">${String(i + 1).padStart(2, '0')}</span>` +
-    `<b>${esc(name)}</b><span>${esc(sub)}</span>` +
-    (priority ? '<span class="first">まずここ</span>' : '') +
+  $(id).innerHTML = CATEGORIES.map((c, i) =>
+    '<button type="button" class="cat' + (c.priority ? ' priority' : '') + '" data-go="category" data-cat="' + i + '">' +
+    '<span class="cat-no">' + String(i + 1).padStart(2, '0') + '</span>' +
+    '<b>' + catNameHtml(c.name) + '</b><span class="cat-sub">' + subHtml(c.sub) + '</span>' +
+    (c.priority ? '<span class="first">まずここ</span>' : '') +
     '</button>').join('');
 }
 renderCats('catGrid');
 renderCats('catGrid2');
+
+/* 決まっている仕組みの説明（ガイド）。金額・締切は自治体・学校・年度で変わるため固定表示しない。 */
+const GUIDES = {
+  school: {
+    title: '保育園と学校の仕組み（決まっていること）',
+    body: '<p>保育園の申込み・保育料・入れるかどうかの決め方は、住んでいる市区町村ごとに違います。国の制度では、市区町村から「保育が必要」と認められる認定を受けて、住民票のある市区町村に申し込み、市区町村が希望と保育の必要性の程度を踏まえて利用調整をします。保育料は、認定の区分と保護者の所得に応じて、国が定める上限の範囲内で市区町村が定めます。申込みの時期も市区町村で異なります。時期と保育料は、住んでいる市区町村の案内で確認してください。</p>',
+  },
+  petition: {
+    title: '意見を伝える仕組み（請願）',
+    body: '<p>国会への請願は、紹介議員を通じて衆議院または参議院へ請願書を提出する仕組みです。請願する人の国籍や年齢に制限はありません。受理されると委員会で審査され、採択されて内閣へ送るのが適当と認められたものは内閣に送られ、処理の経過が報告されます。紹介議員が必要であること、採択されることと実現することは同じではないことに注意してください。</p>' +
+      '<p class="note">出典・調べ方：<a href="https://ndlsearch.ndl.go.jp/rnavi/politics/post_1115" target="_blank" rel="noopener">国立国会図書館 リサーチ・ナビ「日本-請願の調べ方」→</a></p>',
+  },
+  scholarship: {
+    title: '大学と奨学金の仕組み',
+    body: '<p>高等教育の修学支援新制度は、授業料等の減免と給付型奨学金を組み合わせた制度です。高校生は、進学する前年の春頃から、在籍する学校を通じて日本学生支援機構へ予約採用を申し込みます。学力と家計の基準があり、時期と方法は学校で異なります。金額や年収の目安は区分と世帯の構成で変わるため、ここでは固定して書きません。学校の窓口で確認してください。</p>' +
+      '<p class="note">公式案内：<a href="https://www.mext.go.jp/kyufu/high-school/index.html" target="_blank" rel="noopener">文部科学省「高等教育の修学支援新制度（高校生の皆さんへ）」→</a></p>',
+  },
+  pension: {
+    title: '年金の仕組み（決まっていること）',
+    body: '<p>年金の目安（2026年度、日本年金機構）：老齢基礎年金は、40年間保険料を納めた場合の満額で月70,608円です（昭和31年4月1日以前生まれは月70,408円）。納めた期間などで実際の額は変わります。</p>' +
+      '<p>夫婦2人分の標準的な年金額は月237,279円とされています（2026年度）。これは平均的な収入で40年間働いた場合のモデルで、受け取っている人の平均ではありません。</p>' +
+      '<p class="note">出典：<a href="https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html" target="_blank" rel="noopener">日本年金機構「令和8年4月分からの年金額等について」→</a></p>',
+  },
+};
+function themeLedgerCount(themeId) {
+  return LEDGER.filter((item) => item.themeId === themeId).length;
+}
+function renderCategory(index) {
+  const c = CATEGORIES[index];
+  $('catDetailTitle').innerHTML = catNameHtml(c.name);
+  $('catDetailSub').innerHTML = subHtml(c.sub);
+  const preparedCount = c.themes.filter((t) => t.kind === 'prepared').length;
+  $('catThemeNote').textContent =
+    '国会の議論の詳細、台帳の件数、決まっている仕組みの説明、まだ準備中のものがあります。' +
+    'この分類では' + c.themes.length + '件中' + preparedCount + '件が準備中です。';
+  $('catThemes').innerHTML = c.themes.map((theme) => {
+    const nameSpan = '<span class="theme-name">' + themeNameHtml(theme.name) + '</span>';
+    let row;
+    if (theme.kind === 'detail') {
+      row = '<button type="button" class="theme-row" data-go="topic" data-topic-id="' + esc(theme.topicId) + '">' +
+        nameSpan + '<span class="theme-action">詳細を見る →</span></button>';
+    } else if (theme.kind === 'ledger') {
+      row = '<button type="button" class="theme-row" data-go="ledger" data-ledger-theme="' + esc(theme.id) +
+        '" data-ledger-theme-name="' + esc(theme.name) + '">' +
+        nameSpan + '<span class="theme-action">台帳に' + themeLedgerCount(theme.id) + '件 →</span></button>';
+    } else if (theme.kind === 'list') {
+      row = '<button type="button" class="theme-row" data-go="politicians">' +
+        nameSpan + '<span class="theme-action">一覧で探す →</span></button>';
+    } else if (theme.kind === 'all-ledger') {
+      row = '<button type="button" class="theme-row" data-go="ledger">' +
+        nameSpan + '<span class="theme-action">台帳を見る →</span></button>';
+    } else if (theme.kind === 'guide-page') {
+      row = '<button type="button" class="theme-row" data-go="voting">' +
+        nameSpan + '<span class="theme-action">仕組みを見る →</span></button>';
+    } else if (theme.kind === 'guide') {
+      const guide = GUIDES[theme.guideId];
+      row = '<details class="guide-note" data-guide="' + esc(theme.guideId) + '">' +
+        '<summary class="theme-row">' + nameSpan +
+        '<span class="theme-action">仕組みを見る →</span></summary>' +
+        '<div class="guide-body"><h4>' + esc(guide.title) + '</h4>' + guide.body + '</div></details>';
+    } else {
+      row = '<div class="theme-row is-prepared" aria-disabled="true">' +
+        nameSpan + '<span class="theme-action">準備中</span></div>';
+    }
+    if (theme.id === 'constitution') {
+      row += '<details class="constitution-note"><summary>憲法を変える手続き（決まっていること）</summary>' +
+        '<p>憲法を変えるには、国会の衆議院と参議院のそれぞれで、全議員の3分の2以上の賛成で発議し、国民投票で過半数の賛成が必要です。何をどう変えるかという論点は、台帳の議論で確認できます。</p>' +
+        '<p class="note">出典：日本国憲法第96条　<a href="https://laws.e-gov.go.jp/law/321CONSTITUTION?occasion_date=20250704" target="_blank" rel="noopener">e-Gov法令検索で原文を見る →</a></p></details>';
+    }
+    return '<li>' + row + '</li>';
+  }).join('');
+  const related = $('catRelated');
+  if (c.view === 'politicians') {
+    related.innerHTML = '<button type="button" class="detail-link" data-go="politicians">政治家一覧を見る →</button>';
+  } else if (c.view) {
+    related.innerHTML = '<button type="button" class="detail-link" data-go="' + c.view + '">' +
+      esc(c.name) + 'の数字・一覧を見る →</button>';
+  } else {
+    related.innerHTML = '';
+  }
+  document.querySelectorAll('#catThemes details.guide-note').forEach((guide) => {
+    guide.addEventListener('toggle', () => {
+      const action = guide.querySelector('.theme-action');
+      if (action) action.textContent = guide.open ? '閉じる ↑' : '仕組みを見る →';
+    });
+  });
+  $('catLedgerLink').dataset.ledgerCat = String(index + 1);
+  renderComments($('catComments'), 'category-' + (index + 1));
+}
 
 /* --- 税金・社会保険料シミュレーター（簡略化した試作モデル） --- */
 function calcTax(source) {
@@ -131,9 +632,6 @@ function calcTax(source) {
   $('homeIncome').value = man;
   $('incomeLabel').textContent = man + '万円';
   $('homeIncomeLabel').textContent = man + '万円';
-  const nearMedian = man >= 400 && man <= 440;
-  $('homeMedianNote').hidden = !nearMedian;
-  $('medianNote').hidden = !nearMedian;
   const health = yen * 0.04925;
   const pension = Math.min(yen, 7800000) * 0.0915;
   const employ = yen * 0.005;
@@ -159,9 +657,9 @@ function calcTax(source) {
     '月にすると約' + (Math.round(total / 12 / 1000) / 10) + '万円です。' +
     '手取りは年 約' + fmt((yen - total) / 10000) + '万円の概算です。';
   $('taxBars').innerHTML = rows.map(([label, value, cls]) =>
-    `<div class="bar-row"><div>${esc(label)}</div>` +
-    `<div class="track" aria-hidden="true"><div class="fill ${cls}" style="width:${(value / max * 100).toFixed(1)}%"></div></div>` +
-    `<div>年 約${fmt(value / 10000)}万円</div></div>`).join('');
+    '<div class="bar-row"><div>' + esc(label) + '</div>' +
+    '<div class="track" aria-hidden="true"><div class="fill ' + cls + '" style="width:' + (value / max * 100).toFixed(1) + '%"></div></div>' +
+    '<div>年 約' + fmt(value / 10000) + '万円</div></div>').join('');
 }
 for (const id of ['income', 'homeIncome']) {
   $(id).addEventListener('input', (e) => calcTax(e.target));
@@ -173,7 +671,7 @@ calcTax($('income'));
 function chipGroup(containerId, items, initialIndex, onSelect) {
   const box = $(containerId);
   box.innerHTML = items.map((item, i) =>
-    `<button type="button" class="chip" data-index="${i}" aria-pressed="${i === initialIndex}">${esc(item[0])}</button>`).join('');
+    '<button type="button" class="chip" data-index="' + i + '" aria-pressed="' + (i === initialIndex) + '">' + esc(item[0]) + '</button>').join('');
   box.addEventListener('click', (e) => {
     const btn = e.target.closest('.chip');
     if (!btn) return;
@@ -181,17 +679,18 @@ function chipGroup(containerId, items, initialIndex, onSelect) {
     btn.setAttribute('aria-pressed', 'true');
     onSelect(items[Number(btn.dataset.index)]);
   });
+  return box;
 }
 
 chipGroup('regionChips', REGIONS, 0, ([name, value]) => {
   $('rentBig').textContent = '月 約' + value + '万円';
-  $('rentNote').textContent = name + '・一人暮らし向け・サンプル値です。位置情報は許可を得た時だけ使い、保存しません。';
+  $('rentNote').textContent = name + '・一人暮らし向けを想定したサンプル値です。広さ・築年数などの条件はまだ示せていません。';
 });
 
 $('landBars').innerHTML = LAND.map(([name, value]) =>
-  `<div class="bar-row"><div>${esc(name)}</div>` +
-  `<div class="track" aria-hidden="true"><div class="fill" style="width:${(value / 4.2 * 100).toFixed(1)}%"></div></div>` +
-  `<div>前年比 +${value}%</div></div>`).join('') +
+  '<div class="bar-row"><div>' + esc(name) + '</div>' +
+  '<div class="track" aria-hidden="true"><div class="fill" style="width:' + (value / 4.2 * 100).toFixed(1) + '%"></div></div>' +
+  '<div>前年比 +' + value + '%</div></div>').join('') +
   '<p class="note">サンプル値。出典：未設定。</p>';
 
 chipGroup('ageChips', AGES, 1, ([, rate]) => {
@@ -201,23 +700,307 @@ chipGroup('ageChips', AGES, 1, ([, rate]) => {
     '収入の区分で変わる場合があります。サンプル表示です。';
 });
 
-/* --- 国会テーマ --- */
-$('dietList').innerHTML = TOPICS.map((t) =>
-  `<article class="diet-card" id="topic-${TOPICS.indexOf(t)}"><p class="status ${t.cls}">${esc(t.status)}</p><h3>${esc(t.title)}</h3>` +
-  '<table>' + t.rows.map(([k, v]) =>
-    `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('') + '</table>' +
-  '<p class="note">サンプル表示。出典：未設定。</p></article>'
-).join('');
+/* --- 議論の一覧（台帳）（分類・状態・委員会・年月で絞り込み、月で区切る） --- */
+const STATUS_WORDS = ['提出', '委員会で議論中', '本会議で議論中', '決まったこと', '決まらなかったこと', '継続審議'];
+const STATUS_MEANINGS = [
+  ['提出', '国会に出されたばかりで、まだ議論が始まっていないもの'],
+  ['委員会で議論中', '担当の委員会で議論されているもの'],
+  ['本会議で議論中', '本会議で議論されているもの'],
+  ['決まったこと', '採決などで決まったもの（実施の時期は別に書きます）'],
+  ['決まらなかったこと', '否決されるなど、決まらなかったもの'],
+  ['継続審議', '次の会期に議論を持ち越したもの'],
+];
+const ledgerFilter = { cat: 'all', committee: 'all', status: 'all', month: 'all', theme: 'all', themeName: '', query: '' };
+
+function ledgerMonths() {
+  return [...new Set(LEDGER.map((item) => item.date.slice(0, 7)))].sort().reverse();
+}
+function monthLabel(ym) {
+  const [y, m] = ym.split('-').map(Number);
+  return y + '年' + m + '月';
+}
+
+function renderLedgerScope() {
+  const total = LEDGER.length;
+  const other = LEDGER.filter((item) => item.cats.length === 0).length;
+  const withDetail = LEDGER.filter((item) => item.topicId).length;
+  $('ledgerRangeText').textContent = '試作のサンプル' + total + '件だけです。全部ではありません。';
+  $('ledgerScope').innerHTML =
+    '<p>その他・まだ分類していないもの：' + other + '件（' + total + '件中）／詳細ページあり：' +
+    withDetail + '件／未作成：' + (total - withDetail) + '件</p>' +
+    '<p>国会公式ページとはまだつながっていません。つながった時は、対象の会期・種別（法律案・請願など、含むものと含まないもの）と最終確認日時をここに示します。</p>';
+}
+
+function ledgerConditionParts() {
+  const parts = [];
+  if (ledgerFilter.cat !== 'all') {
+    parts.push('分類：' + (ledgerFilter.cat === 'other'
+      ? 'その他・まだ分類していないもの' : catName(Number(ledgerFilter.cat))));
+  }
+  if (ledgerFilter.status !== 'all') parts.push('状態：' + ledgerFilter.status);
+  if (ledgerFilter.committee !== 'all') parts.push('委員会：' + ledgerFilter.committee);
+  if (ledgerFilter.month !== 'all') parts.push('年月：' + monthLabel(ledgerFilter.month));
+  if (ledgerFilter.query) parts.push('言葉：' + ledgerFilter.query);
+  return parts;
+}
+function ledgerConditionText() {
+  const parts = [];
+  if (ledgerFilter.theme !== 'all') parts.push('テーマ：' + ledgerFilter.themeName);
+  parts.push(...ledgerConditionParts());
+  return parts.length ? parts.join('／') : '絞り込み：なし';
+}
+function ledgerHasCondition() {
+  return ledgerFilter.cat !== 'all' || ledgerFilter.committee !== 'all' ||
+    ledgerFilter.status !== 'all' || ledgerFilter.month !== 'all' ||
+    ledgerFilter.theme !== 'all' || ledgerFilter.query !== '';
+}
+function renderLedgerSummary() {
+  const parts = ledgerConditionParts();
+  let html = '';
+  if (ledgerFilter.theme !== 'all') {
+    html += '<span class="theme-condition">テーマ：' + esc(ledgerFilter.themeName) +
+      ' <button type="button" class="inline-link theme-remove" data-remove-theme="1">この条件を外す</button></span>';
+  }
+  if (parts.length) html += (html ? '／' : '') + esc(parts.join('／'));
+  if (!html) html = '絞り込み：なし';
+  $('ledgerFilterSummary').innerHTML = html;
+  $('ledgerFilterReset').hidden = !ledgerHasCondition();
+  const toggle = $('ledgerFilterToggle');
+  const open = !$('ledgerFilters').hidden;
+  toggle.textContent = open ? '絞り込みを閉じる'
+    : ledgerHasCondition() ? '絞り込みを変える' : '絞り込みを開く';
+  toggle.setAttribute('aria-expanded', String(open));
+}
+
+function renderLedgerFilters() {
+  const groups = [
+    ['cat', '分類', [['all', 'すべて'],
+      ...CATEGORIES.map((c, i) => [String(i + 1), c.name]),
+      ['other', 'その他・まだ分類していないもの']]],
+    ['status', '状態', [['all', 'すべて'], ...STATUS_WORDS.map((w) => [w, w])]],
+    ['committee', '委員会', [['all', 'すべて'],
+      ...[...new Set(LEDGER.map((item) => item.committee))].map((c) => [c, c])]],
+    ['month', '年月', [['all', 'すべて'], ...ledgerMonths().map((ym) => [ym, monthLabel(ym)])]],
+  ];
+  $('ledgerFilters').innerHTML =
+    '<p class="note search-note">議員名・政党名ではまだ探せません（準備中です）</p>' +
+    groups.map(([key, label, options]) =>
+    '<div class="filter-group"><span class="filter-label" id="filterLabel-' + key + '">' + esc(label) + '</span>' +
+    '<div class="controls filter-chips" role="group" aria-labelledby="filterLabel-' + key + '">' +
+    options.map(([value, text]) =>
+      '<button type="button" class="chip" data-filter="' + key + '" data-value="' + esc(value) +
+      '" aria-pressed="' + (ledgerFilter[key] === value) + '">' + esc(text) + '</button>').join('') +
+    '</div></div>').join('');
+  renderLedgerSummary();
+}
+function setLedgerFilter(key, value) {
+  ledgerFilter[key] = value;
+  renderLedgerFilters();
+  renderLedger();
+}
+function setLedgerTheme(themeId, themeName) {
+  ledgerFilter.theme = themeId;
+  ledgerFilter.themeName = themeName;
+  ledgerFilter.cat = 'all';
+  renderLedgerFilters();
+  renderLedger();
+}
+function resetLedgerFilters() {
+  ledgerFilter.cat = 'all';
+  ledgerFilter.committee = 'all';
+  ledgerFilter.status = 'all';
+  ledgerFilter.month = 'all';
+  ledgerFilter.theme = 'all';
+  ledgerFilter.themeName = '';
+  ledgerFilter.query = '';
+  $('ledgerSearch').value = '';
+  renderLedgerFilters();
+  renderLedger();
+}
+$('ledgerFilters').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-filter]');
+  if (btn) setLedgerFilter(btn.dataset.filter, btn.dataset.value);
+});
+$('ledgerFilterToggle').addEventListener('click', () => {
+  const panel = $('ledgerFilters');
+  panel.hidden = !panel.hidden;
+  renderLedgerSummary();
+});
+$('ledgerFilterReset').addEventListener('click', resetLedgerFilters);
+$('ledgerSearch').addEventListener('input', (e) => {
+  ledgerFilter.query = e.target.value.trim();
+  renderLedgerSummary();
+  renderLedger();
+});
+
+function ledgerMatches(item) {
+  if (ledgerFilter.theme !== 'all' && item.themeId !== ledgerFilter.theme) return false;
+  if (ledgerFilter.cat === 'other' && item.cats.length !== 0) return false;
+  if (ledgerFilter.cat !== 'all' && ledgerFilter.cat !== 'other' &&
+      !item.cats.includes(Number(ledgerFilter.cat))) return false;
+  if (ledgerFilter.committee !== 'all' && item.committee !== ledgerFilter.committee) return false;
+  if (ledgerFilter.status !== 'all' && item.status !== ledgerFilter.status) return false;
+  if (ledgerFilter.month !== 'all' && item.date.slice(0, 7) !== ledgerFilter.month) return false;
+  if (ledgerFilter.query) {
+    const haystack = [item.title, item.formal, item.committee, item.status,
+      ...item.cats.map(catName)].join(' ');
+    if (!haystack.includes(ledgerFilter.query)) return false;
+  }
+  return true;
+}
+
+function renderLedger() {
+  const items = LEDGER.filter(ledgerMatches)
+    .slice().sort((a, b) => b.date.localeCompare(a.date));
+  $('ledgerCount').textContent = 'この条件で' + items.length + '件（サンプル表示）';
+  if (!items.length) {
+    $('ledgerList').innerHTML = '<p class="note">この条件に当てはまるものはありません。現在の条件：' +
+      esc(ledgerConditionText()) +
+      '。議員名・政党名ではまだ探せません（準備中です）。' +
+      '　<button type="button" class="inline-link" data-reset-ledger="1">すべてに戻す</button></p>';
+    return;
+  }
+  let html = '';
+  let lastMonth = '';
+  for (const item of items) {
+    const ym = item.date.slice(0, 7);
+    if (ym !== lastMonth) {
+      html += '<h3 class="ledger-month">' + esc(monthLabel(ym)) + '</h3>';
+      lastMonth = ym;
+    }
+    const catText = item.cats.length ? item.cats.map(catName).join('・') : 'その他・まだ分類していないもの';
+    const detail = item.topicId
+      ? '<button type="button" class="detail-link" data-go="topic" data-topic-id="' + esc(item.topicId) + '">詳細を見る →</button>'
+      : '<span class="note">詳細ページは未作成です。原文へのリンクは実データ化で付けます（サンプル表示／出典：未設定）</span>';
+    html += '<article class="ledger-row">' +
+      '<p class="status' + (item.status === '決まったこと' ? '' : ' discuss') + '">' + esc(item.status) + '</p>' +
+      '<h4>' + titleHtml(item.title) + '</h4>' +
+      '<p class="ledger-formal">正式な名前：' + esc(item.formal) + '</p>' +
+      '<p class="impact">' + esc(item.impact) + '</p>' +
+      '<p class="meta">分類：' + esc(catText) + '／委員会：' + esc(item.committee) +
+      '／直近の動き：<span class="date-nowrap">' + esc(fmtDate(item.date)) + '</span></p>' +
+      '<p class="meta">サンプル表示／出典：未設定</p>' + detail + '</article>';
+  }
+  $('ledgerList').innerHTML = html;
+}
+renderLedgerScope();
+renderLedgerFilters();
+renderLedger();
+$('statusMeaningsBody').innerHTML = STATUS_MEANINGS.map(([word, meaning]) =>
+  '<div><dt>' + esc(word) + '</dt><dd>' + esc(meaning) + '</dd></div>').join('');
+$('ledgerScopeJump').addEventListener('click', () => {
+  const scope = $('ledgerScopeDetail');
+  const criteria = $('selectionCriteria');
+  scope.open = true;
+  criteria.open = true;
+  scope.scrollIntoView({ block: 'start' });
+  const summary = scope.querySelector('summary');
+  if (summary) { summary.setAttribute('tabindex', '-1'); summary.focus({ preventScroll: true }); }
+});
+
+/* --- トピック詳細（固定した型） --- */
+const TOPIC_SECTIONS = [
+  ['what', '何が起きているか'], ['impact', '生活への影響'], ['progress', 'どこまで進んだか'],
+  ['voices', '誰が何と言っているか'], ['next', '次に何が起きるか'], ['join', '参加の入口'],
+  ['sources', '出典'], ['comments', 'コメント'],
+];
+function renderTopic(id) {
+  const t = TOPICS[id];
+  const catText = t.cats.map(catName).join('・');
+  const steps = t.steps.map((step, i) =>
+    '<li' + (i === t.currentStep ? ' class="current" aria-current="step"' : '') + '>' +
+    esc(step) + (i === t.currentStep ? '（今ここ）' : '') + '</li>').join('');
+  const parties = SAMPLE_PARTIES.map((p) =>
+    '<article class="compare-block"><h4>' + esc(p.name) + '</h4><table>' +
+    '<tr><th scope="row">立場の一文</th><td>' + esc(p.stance) + '</td></tr>' +
+    '<tr><th scope="row">理由</th><td>' + esc(p.reason) + '</td></tr>' +
+    '<tr><th scope="row">生活への影響の見方</th><td>' + esc(p.impact) + '</td></tr>' +
+    '<tr><th scope="row">出典と日付</th><td>' + esc(p.source) + '</td></tr>' +
+    '</table></article>').join('');
+  const terms = t.terms.map(([word, definition]) =>
+    '<details class="term"><summary>言葉：' + esc(word) + '</summary><p>' + esc(definition) + '</p></details>').join('') +
+    '<p class="note">言葉の説明はサンプル表示／出典：未設定です。</p>';
+  const toc = TOPIC_SECTIONS.map(([key, label]) =>
+    '<button type="button" class="toc-link" data-toc="' + key + '">' + esc(label) + '</button>').join('');
+  $('topicDetail').innerHTML =
+    '<p class="section-label">' + esc(catText) + '</p>' +
+    '<h2 class="page-title">' + titleHtml(t.title) + '</h2>' +
+    '<p class="ledger-formal">正式な名前：' + esc(t.formal) +
+    '　<span class="status' + (t.status === '決まったこと' ? '' : ' discuss') + '">' + esc(t.status) + '</span></p>' +
+    '<p class="note">分からない言葉があっても、そのまま読んで大丈夫です。言葉はその場で開けます。</p>' +
+    '<div class="topic-summary" aria-label="要点">' +
+    '<p><b>状態：</b>' + esc(t.summary.status) + '</p>' +
+    '<p><b>影響：</b>' + esc(t.summary.impact) + '</p>' +
+    '<p><b>次：</b>' + esc(t.summary.next) + '</p></div>' +
+    '<nav class="topic-toc" aria-label="このページの目次">' + toc + '</nav>' +
+    '<p class="meta topic-meta">分類：' + esc(catText) + '／委員会：' + esc(t.committee) +
+    '／直近の動き：<span class="date-nowrap">' + esc(t.recent) + '</span>' +
+    '／このページの最終更新：<span class="date-nowrap">' + esc(t.updated) + '</span>' +
+    '／サンプル表示／出典：未設定</p>' +
+    '<p class="note">このトピックを選んだ理由：' + esc(t.reason) + '</p>' +
+
+    '<section class="topic-section" id="topic-sec-what"><h3 tabindex="-1">何が起きているか</h3>' +
+    '<p>' + esc(t.what) + '</p>' + terms + '</section>' +
+
+    '<section class="topic-section" id="topic-sec-impact"><h3 tabindex="-1">生活への影響</h3>' +
+    (t.impactNote ? '<p class="note">' + esc(t.impactNote) + '</p>' : '') + '<table>' +
+    t.impactRows.map(([k, v]) =>
+      '<tr><th scope="row">' + esc(k) + '</th><td>' + esc(v) + '</td></tr>').join('') +
+    '</table><p class="note">サンプル表示／出典：未設定</p></section>' +
+
+    '<section class="topic-section" id="topic-sec-progress"><h3 tabindex="-1">どこまで進んだか</h3>' +
+    '<ol class="progress">' + steps + '</ol>' +
+    '<h4>動きの記録</h4><ul class="history">' +
+    t.history.map(([date, text]) =>
+      '<li><span class="note date-nowrap">' + esc(date) + '</span>　' + esc(text) + '</li>').join('') +
+    '</ul></section>' +
+
+    '<section class="topic-section" id="topic-sec-voices"><h3 tabindex="-1">誰が何と言っているか</h3>' +
+    '<p class="note">同じ項目・同じ条件で並べています。表示順は、議案の提出者を先に置き、その他は政党名の五十音順です（サンプル）。議員個人の発言は政党の公式見解と分けて表示します。</p>' +
+    parties + '</section>' +
+
+    '<section class="topic-section" id="topic-sec-next"><h3 tabindex="-1">次に何が起きるか</h3><p>' + esc(t.next) + '</p></section>' +
+
+    '<section class="topic-section" id="topic-sec-join"><h3 tabindex="-1">参加の入口</h3>' +
+    '<p>意見募集、請願の仕組み、自分の選挙区の議員への連絡先を、ここに段階ごとに置きます。送るかどうかは、あなたが決めることです。（サンプル表示／出典：未設定）</p>' +
+    '<button type="button" class="detail-link" data-go="politicians">政治家一覧を見る →</button></section>' +
+
+    '<section class="topic-section" id="topic-sec-sources"><h3 tabindex="-1">出典</h3>' +
+    '<p>国会公式（議案・会議録・委員会資料）、省庁公式、政党公式発表、議員本人の公式発信、報道の順に、原文へのリンクを置きます。</p>' +
+    '<p class="note">サンプル表示／出典：未設定</p>' +
+    '<button type="button" class="detail-link" data-go="ledger">国会の議論の一覧を見る →</button></section>';
+  const commentsBox = $('topicComments');
+  commentsBox.querySelector('h2')?.removeAttribute('id');
+  renderComments(commentsBox, id);
+  const commentsHeading = commentsBox.querySelector('h2');
+  if (commentsHeading) { commentsHeading.id = 'topic-sec-comments'; commentsHeading.setAttribute('tabindex', '-1'); }
+  $('topicDetail').querySelectorAll('[data-toc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.toc;
+      const target = key === 'comments' ? $('topic-sec-comments')
+        : document.querySelector('#topic-sec-' + key + ' h3');
+      if (target) {
+        target.scrollIntoView({ block: 'start' });
+        target.focus({ preventScroll: true });
+      }
+    });
+  });
+}
 
 /* --- 政治家一覧 --- */
-/* 人物は線だけの絵で示し、名前と政党名は文字で書く。政党ごとの色分けはしない。 */
+/* 人物は線だけの絵で示し、名前と政党名は文字で書く。政党ごとの色分けはしない。
+   議員個人ページにはコメント欄を付けない（ページ全体へのコメントのみ）。 */
 const PERSON_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="6"/><path d="M10 42c2-8 7-12 14-12s12 4 14 12"/></svg>';
 function renderPeople(list) {
+  if (!list.length) {
+    $('personList').innerHTML = '<p class="note">この条件に当てはまる議員はいません（サンプル表示）。</p>';
+    return;
+  }
   $('personList').innerHTML = list.map((p) =>
-    `<button type="button" class="person" data-person="${esc(p.name)}">` +
-    `<span class="person-icon" aria-hidden="true">${PERSON_ICON}</span>` +
-    `<span class="who"><b>${esc(p.name)}</b><br><span class="party">${esc(p.seat)}</span></span>` +
-    `<span>${esc(p.party)} →</span></button>`
+    '<button type="button" class="person" data-person="' + esc(p.name) + '">' +
+    '<span class="person-icon" aria-hidden="true">' + PERSON_ICON + '</span>' +
+    '<span class="who"><b>' + esc(p.name) + '</b><br><span class="party">' + esc(p.seat) + '</span></span>' +
+    '<span>' + esc(p.party) + ' →</span></button>'
   ).join('');
 }
 $('personList').addEventListener('click', (e) => {
@@ -226,13 +1009,43 @@ $('personList').addEventListener('click', (e) => {
   const p = PEOPLE.find((x) => x.name === btn.dataset.person);
   if (!p) return;
   $('personDetail').innerHTML =
-    `<h3>${esc(p.name)}（${esc(p.party)}）</h3><p>${esc(p.seat)}</p><p>${esc(p.pledge)}</p>` +
+    '<h3>' + esc(p.name) + '（' + esc(p.party) + '）</h3><p>' + esc(p.seat) + '</p><p>' + esc(p.pledge) + '</p>' +
     '<p class="note">サンプル表示。出典：未設定。</p>';
   if (window.innerWidth < 820) $('personDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
+const peopleFilter = { party: 'すべて', region: 'すべて' };
+function applyPeopleFilter() {
+  renderPeople(PEOPLE.filter((p) =>
+    (peopleFilter.party === 'すべて' || p.party === peopleFilter.party) &&
+    (peopleFilter.region === 'すべて' || p.region === peopleFilter.region)));
+}
 chipGroup('partyChips', [['すべて'], ...[...new Set(PEOPLE.map((p) => p.party))].map((p) => [p])], 0,
-  ([party]) => renderPeople(party === 'すべて' ? PEOPLE : PEOPLE.filter((p) => p.party === party)));
+  ([party]) => { peopleFilter.party = party; applyPeopleFilter(); });
+let propChipsBox = null;
+const regionChipsBox = chipGroup('regionFilterChips',
+  [['すべて'], ...[...new Set(PEOPLE.map((p) => p.region))]
+    .filter((r) => r !== '比例代表（全国）').map((r) => [r])], 0,
+  ([region]) => {
+    peopleFilter.region = region;
+    if (propChipsBox) propChipsBox.querySelectorAll('.chip').forEach((c, i) =>
+      c.setAttribute('aria-pressed', String(i === 0)));
+    applyPeopleFilter();
+  });
+propChipsBox = chipGroup('propFilterChips',
+  [['すべて'], ['比例代表（全国）']], 0,
+  ([region]) => {
+    peopleFilter.region = region;
+    regionChipsBox.querySelectorAll('.chip').forEach((c, i) =>
+      c.setAttribute('aria-pressed', String(i === 0)));
+    applyPeopleFilter();
+  });
 renderPeople(PEOPLE);
 
+/* 静的ページのコメント欄を置く（動的ページは描画時に置く） */
+mountComments();
+
 /* 初期表示（ハッシュがあればその画面） */
-go(location.hash.replace('#', '') || 'home', { focus: false });
+{
+  const { name, param } = parseHash();
+  go(name, { focus: false, param, push: false });
+}
