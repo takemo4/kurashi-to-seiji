@@ -880,3 +880,28 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 .route-list li{margin:4px 0}
 .budget-details{margin:10px 0}
 .budget-details summary{cursor:pointer;font-weight:700;color:var(--accent-deep);padding:8px 0}
+
+/* 裁判と公式記録で確かめる: 説明面なので薄い面・影・囲いは使わず線だけで区切る。
+   状態（有罪確定/無罪確定/不起訴/公判中）は色や大きさで差を付けない。 */
+.records-criteria{border-top:2px solid var(--line);margin-top:22px;padding-top:16px}
+.records-criteria summary{cursor:pointer;font-weight:800;color:var(--accent-deep);padding:8px 0;min-height:44px}
+.records-theme{margin-top:38px}
+.records-theme>h3{font-family:var(--head-font);font-size:23px;margin:0 0 4px}
+.record-case{border-top:1px solid var(--line)}
+.record-case summary{cursor:pointer;list-style:none;padding:14px 2px;min-height:44px}
+.record-case summary::-webkit-details-marker{display:none}
+.record-case summary:hover .record-title{color:var(--accent-deep);text-decoration:underline;text-underline-offset:4px}
+.record-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.record-title{font-weight:800;font-size:17px;min-width:0;overflow-wrap:anywhere}
+.record-open{flex:none;color:var(--accent-deep);font-weight:800;white-space:nowrap}
+.record-status{display:block;margin-top:3px;color:#453b34;font-size:14.5px;overflow-wrap:anywhere}
+.record-body{padding:2px 2px 20px;max-width:820px}
+.record-body dl{margin:0}
+.record-body dl div{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:8px 0;border-top:1px solid var(--line)}
+.record-body dt{font-weight:800}
+.record-body dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.record-body dd p{margin:0 0 8px}
+.record-body dd p:last-child{margin-bottom:0}
+@media(max-width:640px){
+  .record-body dl div{grid-template-columns:1fr;gap:2px}
+}

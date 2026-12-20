@@ -70,7 +70,7 @@ const CATEGORIES = [
       { id: 'petition', name: '意見を伝える（請願の仕組みを含む）', kind: 'guide', guideId: 'petition' },
       { id: 'ledger-all', name: '国会で今起きていること（議論の一覧）', kind: 'all-ledger' },
       { id: 'seats', name: '議員の人数と選挙区', kind: 'detail', topicId: 'topic-seats' },
-      { id: 'political-money', name: '政治のお金とルール', kind: 'prepared' }] },
+      { id: 'political-money', name: '政治のお金とルール（裁判と公式記録で確かめる）', kind: 'records' }] },
   { name: '外交と戦争・平和', sub: '外国との関係・条約・国際協力・防衛費・自衛隊',
     themes: [
       { id: 'peace', name: '戦争と平和（何が決められているか）', kind: 'detail', topicId: 'topic-peace' },
@@ -82,6 +82,7 @@ const CATEGORIES = [
       { id: 'constitution', name: '憲法はどう変えられるのか', kind: 'ledger' },
       { id: 'diet-cabinet-court', name: '国会・内閣・裁判所', kind: 'prepared' },
       { id: 'court-rights', name: '裁判と権利', kind: 'prepared' },
+      { id: 'records', name: '裁判と公式記録で確かめる', kind: 'records' },
       { id: 'foreign-residents', name: '日本で暮らす外国人のルール', kind: 'ledger' },
       { id: 'imperial', name: '天皇と皇室', kind: 'ledger' },
       { id: 'municipality', name: '住む自治体の仕組み', kind: 'prepared' }] },
@@ -133,11 +134,11 @@ const SAMPLE_PARTIES = [
   { name: '政党1（提出者・サンプル）', stance: 'A案を提案する立場（要約・サンプル）',
     reason: '公式発表に基づく理由を、ここに同じ分量の目安で書きます（サンプル）。',
     impact: 'この立場が実現した場合の生活への影響を、前提つきで書きます（サンプル）。',
-    source: '政党公式発表（サンプル表示／出典：未設定）' },
+    source: '形を示すサンプルです。実際の政党の主張ではありません。国会の公式情報とまだつながっていないため、出典は付けられていません' },
   { name: '政党2（サンプル）', stance: 'B案を提案する立場（要約・サンプル）',
     reason: '公式発表に基づく理由を、ここに同じ分量の目安で書きます（サンプル）。',
     impact: 'この立場が実現した場合の生活への影響を、前提つきで書きます（サンプル）。',
-    source: '政党公式発表（サンプル表示／出典：未設定）' },
+    source: '形を示すサンプルです。実際の政党の主張ではありません。国会の公式情報とまだつながっていないため、出典は付けられていません' },
   { name: '政党3（サンプル）', stance: '未表明', reason: '公式見解は未確認です（サンプル表示）。',
     impact: '見解が確認できていないため、影響の見方は書いていません。',
     source: '公式見解は未確認（2026年12月20日時点・サンプル）' },
@@ -285,13 +286,13 @@ let PEOPLE = [
   { name: '議員D', prefectureCode: 1, region: '北海道', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
 ];
 
-const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'topic', 'categories', 'category', 'politicians', 'voting'];
+const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'topic', 'categories', 'category', 'politicians', 'voting', 'records'];
 const TITLES = {
   home: 'くらしと政治 — 試作', tax: '税金と社会保険料 | くらしと政治',
   housing: '家賃と土地の値段 | くらしと政治', health: '医療費の負担割合 | くらしと政治',
   ledger: '国会の議論の一覧（台帳・試作） | くらしと政治', voting: '投票の仕組み | くらしと政治', topic: 'トピック | くらしと政治',
   categories: '生活テーマ12分類 | くらしと政治', category: '生活テーマ | くらしと政治',
-  politicians: '政治家一覧 | くらしと政治',
+  politicians: '政治家一覧 | くらしと政治', records: '裁判と公式記録で確かめる | くらしと政治',
 };
 
 const $ = (id) => document.getElementById(id);
@@ -333,7 +334,7 @@ function renderComments(box, pageId) {
   box.innerHTML =
     '<h2>このページへのコメント</h2>' +
     '<p class="comment-invite">質問や、分からないことでも大丈夫です。例：「負担割合ってどういう意味ですか」だけでも書けます。</p>' +
-    '<p class="note">試作のため、この端末にだけ保存され、他の人には見えません。本番で他の人のコメントが見えるようになっても、意見は書いた人の声で、世論調査ではありません。</p>' +
+    '<p class="note">共有のコメントは、荒らしや個人情報への対応、削除や通報の仕組み、運用する人が要ります。それらがまだ用意できていないため、この端末にだけ保存され、他の人には見えません。意見は書いた人の声で、世論調査ではありません。</p>' +
     (list.length
       ? '<p class="note">この端末に保存されたコメント' + list.length + '件</p>' : '') +
     '<div class="comment-list">' + items + '</div>' +
@@ -345,7 +346,7 @@ function renderComments(box, pageId) {
     '<p class="note">個人情報（住所・電話番号・学校名など）は書かないでください。</p>' +
     '<p class="note comment-error" role="alert" hidden></p>' +
     '<button type="submit" class="comment-submit">この端末に保存する</button>' +
-    '<p class="note">本番のルール（削除の基準・通報の仕組み）は、公開を始める前にここに示します。</p></form>';
+    '<p class="note">共有を始める場合のルール（削除の基準・通報の仕組み）は、運用できる体制が用意できてから、始める前にここに示します。</p></form>';
   const bodyInput = box.querySelector('textarea[name="body"]');
   const remaining = box.querySelector('.comment-remaining');
   bodyInput.addEventListener('input', () => {
@@ -594,7 +595,7 @@ renderCats('catGrid2');
 const GUIDES = {
   school: {
     title: '保育園と学校の仕組み（決まっていること）',
-    body: '<p>保育園の申込み・保育料・入れるかどうかの決め方は、住んでいる市区町村ごとに違います。国の制度では、市区町村から「保育が必要」と認められる認定を受けて、住民票のある市区町村に申し込み、市区町村が希望と保育の必要性の程度を踏まえて利用調整をします。保育料は、認定の区分と保護者の所得に応じて、国が定める上限の範囲内で市区町村が定めます。申込みの時期も市区町村で異なります。時期と保育料は、住んでいる市区町村の案内で確認してください。</p>',
+    body: '<p class="note">出典はまだ付けられていません。理由は、公式資料でまだ確認できていないからです。</p><p>保育園の申込み・保育料・入れるかどうかの決め方は、住んでいる市区町村ごとに違います。国の制度では、市区町村から「保育が必要」と認められる認定を受けて、住民票のある市区町村に申し込み、市区町村が希望と保育の必要性の程度を踏まえて利用調整をします。保育料は、認定の区分と保護者の所得に応じて、国が定める上限の範囲内で市区町村が定めます。申込みの時期も市区町村で異なります。時期と保育料は、住んでいる市区町村の案内で確認してください。</p>',
   },
   petition: {
     title: '意見を伝える仕組み（請願）',
@@ -623,7 +624,7 @@ function renderCategory(index) {
   const preparedCount = c.themes.filter((t) => t.kind === 'prepared').length;
   $('catThemeNote').textContent =
     '国会の議論の詳細、台帳の件数、決まっている仕組みの説明、まだ準備中のものがあります。' +
-    'この分類では' + c.themes.length + '件中' + preparedCount + '件が準備中です。';
+    'この分類では' + c.themes.length + '件中' + preparedCount + '件が準備中です。理由は、公式情報を確認して説明を作る作業が終わっていないからです。';
   $('catThemes').innerHTML = c.themes.map((theme) => {
     const nameSpan = '<span class="theme-name">' + themeNameHtml(theme.name) + '</span>';
     let row;
@@ -640,6 +641,9 @@ function renderCategory(index) {
     } else if (theme.kind === 'all-ledger') {
       row = '<button type="button" class="theme-row" data-go="ledger">' +
         nameSpan + '<span class="theme-action">台帳を見る →</span></button>';
+    } else if (theme.kind === 'records') {
+      row = '<button type="button" class="theme-row" data-go="records">' +
+        nameSpan + '<span class="theme-action">記録を見る →</span></button>';
     } else if (theme.kind === 'guide-page') {
       row = '<button type="button" class="theme-row" data-go="voting">' +
         nameSpan + '<span class="theme-action">仕組みを見る →</span></button>';
@@ -651,7 +655,7 @@ function renderCategory(index) {
         '<div class="guide-body"><h4>' + esc(guide.title) + '</h4>' + guide.body + '</div></details>';
     } else {
       row = '<div class="theme-row is-prepared" aria-disabled="true">' +
-        nameSpan + '<span class="theme-action">準備中</span></div>';
+        nameSpan + '<span class="theme-action">準備中</span><span class="theme-unknown">公式情報を確認して説明を作る作業が終わっていません</span></div>';
     }
     if (theme.id === 'constitution') {
       row += '<details class="constitution-note"><summary>憲法を変える手続き（決まっていること）</summary>' +
@@ -718,6 +722,7 @@ let NUMBERS = {
     { up_to: 39999000, rate: 0.40, deduction: 2796000 },
     { up_to: null, rate: 0.45, deduction: 4796000 },
   ],
+  national_budget_2026: {"label": "令和8年度（2026年度）一般会計・補正予算（第1号）成立後の予算", "status": "2026年6月5日に補正予算（第1号）が成立した後の計画額。決算ではない", "total_oku_yen": 1254228, "expenditure": [{"id": "social_security", "label": "社会保障関係費", "amount_oku_yen": 390559, "color": "#211a16", "note": "年金・医療・介護・少子化対策などへの国の負担。社会保障給付全体ではない"}, {"id": "debt_service", "label": "国債費", "amount_oku_yen": 312758, "color": "#8a7f76", "note": "過去に発行した国債の返済と利払い"}, {"id": "local_allocation", "label": "地方交付税交付金等", "amount_oku_yen": 208778, "color": "#b8aa9d", "note": "地方自治体へ配る財源。配られた先の最終的な使い道はこの割合では分からない"}, {"id": "defense", "label": "防衛関係費", "amount_oku_yen": 89843, "color": "#3f3a36"}, {"id": "public_works", "label": "公共事業関係費", "amount_oku_yen": 61078, "color": "#7a6a53"}, {"id": "education_science", "label": "文教及び科学振興費", "amount_oku_yen": 60406, "color": "#c9b458"}, {"id": "other", "label": "その他", "amount_oku_yen": 130806, "color": "#cbbfae", "components": [{"label": "その他の事項経費（重点支援地方交付金の追加1,000億円を含む）", "amount_oku_yen": 62640}, {"label": "中東情勢等対応予備費", "amount_oku_yen": 25000}, {"label": "予備費", "amount_oku_yen": 15135}, {"label": "食料安定供給関係費", "amount_oku_yen": 12729}, {"label": "エネルギー対策費", "amount_oku_yen": 8001}, {"label": "経済協力費", "amount_oku_yen": 5108}, {"label": "中小企業対策費", "amount_oku_yen": 1700}, {"label": "恩給関係費", "amount_oku_yen": 493}]}], "revenue": [{"id": "tax_stamp", "label": "租税及び印紙収入", "amount_oku_yen": 837350, "color": "#211a16"}, {"id": "other_income", "label": "その他収入", "amount_oku_yen": 89902, "color": "#b8aa9d", "note": "この画面では中身の内訳まで示していない。理由は、内訳の公式表をまだ台帳に取り込んでいないため"}, {"id": "public_bonds", "label": "公債金（国債の発行）", "amount_oku_yen": 326975, "color": "#8a7f76"}], "rounding_note": "歳入の3項目を足すと125兆4,227億円で、公式総額125兆4,228億円と1億円違う。億円未満の四捨五入による差で、割合も合計が100.0%にならないことがある", "unknowns": ["第2次補正予算は2026年11月27日に財務省が編成中と説明しており、成立後の数字を確認できていないため含めていない", "2026年度はまだ終わっておらず決算が出ていないため、実際にいくら使われたかはまだ分からない", "予備費は使い道をあらかじめ決めずに置くお金なので、予算の時点では最終的な使い道が分からない"]}
 };
 function salaryDeduction(yen) {
   for (const b of NUMBERS.salary_deduction_brackets_2026) {
@@ -788,7 +793,7 @@ function calcTax(source) {
   const legendHtml = rows.map((r) =>
     '<span class="legend-item"><span class="legend-swatch" style="background:' +
     BREAKDOWN_COLORS[r.key] + '" aria-hidden="true"></span>' + esc(r.shortLabel || r.label) + ' ' +
-    pct(r.value, yen) + '%</span>').join('');
+    pct(r.value, total) + '%（引かれる合計の割合・年収の' + pct(r.value, yen) + '%）</span>').join('');
   $('homeStackLegend').innerHTML = legendHtml;
   const tsl = $('taxStackLegend'); if (tsl) tsl.innerHTML = legendHtml;
   const max = total || 1;
@@ -801,6 +806,38 @@ function calcTax(source) {
     '<div>年 約' + fmt(r.value / 10000) + '万円<br><span class="bar-pct">年収の' +
     pct(r.value, yen) + '%／合計の' + pct(r.value, total) + '%</span></div></div>').join('');
 }
+
+/* 国の使い道。個人の負担額には割合を掛けない。理由は、住民税と
+   社会保険料が国の一般会計とは範囲が違い、一般財源は1対1で追えないため。 */
+function budgetStackHtml(items,total){
+  return items.map((x)=>{
+    const pct=x.amount_oku_yen/total*100;
+    return '<span class="stack-seg" style="width:'+pct+'%;background:'+x.color+'" title="'+esc(x.label)+' '+pct.toFixed(1)+'%"></span>';
+  }).join('');
+}
+function budgetLegendHtml(items,total){
+  return items.map((x)=>{
+    const pct=x.amount_oku_yen/total*100;
+    const cho=(x.amount_oku_yen/10000).toFixed(1);
+    const gloss={social_security:'（年金・医療・介護などへの国の負担）',debt_service:'（過去の借金の返済と利子）',local_allocation:'（自治体へ配るお金）',education_science:'（教育と科学）',other:'（予備費など）',tax_stamp:'（税金など）',public_bonds:'（国の借金）'}[x.id]||'';
+    return '<span class="legend-item"><span class="legend-swatch" style="background:'+x.color+'"></span>'+pct.toFixed(1)+'% '+esc(x.label)+gloss+'・'+cho+'兆円</span>';
+  }).join('');
+}
+function renderBudgetUse(){
+  const b=NUMBERS.national_budget_2026;
+  if(!b) return;
+  const total=b.total_oku_yen;
+  const expBar=budgetStackHtml(b.expenditure,total);
+  const expLegend=budgetLegendHtml(b.expenditure,total);
+  if($('homeBudgetBar')) $('homeBudgetBar').innerHTML=expBar;
+  if($('homeBudgetLegend')) $('homeBudgetLegend').innerHTML=expLegend;
+  if($('taxBudgetBar')) $('taxBudgetBar').innerHTML=expBar;
+  if($('taxBudgetLegend')) $('taxBudgetLegend').innerHTML=expLegend;
+  if($('taxRevenueBar')) $('taxRevenueBar').innerHTML=budgetStackHtml(b.revenue,total);
+  if($('taxRevenueLegend')) $('taxRevenueLegend').innerHTML=budgetLegendHtml(b.revenue,total);
+}
+renderBudgetUse();
+
 for (const id of ['income', 'homeIncome']) {
   $(id).addEventListener('input', (e) => calcTax(e.target));
   $(id).addEventListener('change', (e) => calcTax(e.target));
@@ -879,7 +916,7 @@ function selectRentPref(code) {
   $('rentPrefSelect').value = String(rentPrefCode);
   $('rentBig').textContent = '月 約' + p.rentSample.toFixed(1) + '万円';
   $('rentSelectedName').textContent = p.name + '（サンプル値）';
-  $('rentNote').textContent = p.name + '・一人暮らし向けを想定したサンプル値です。広さ・築年数などの条件はまだ示せていません。';
+  $('rentNote').textContent = p.name + '・一人暮らし向けを想定したサンプル値です。広さ・築年数などの条件をそろえた統計をまだ確認できていないため、実際の家賃ではありません。';
 }
 renderTileMap('rentMap', selectRentPref, (p) => {
   const bin = rentBin(p.rentSample);
@@ -893,20 +930,20 @@ $('rentLegend').innerHTML = RENT_BINS.map((b) =>
 $('rentTable').innerHTML = '<table><tr><th scope="col">都道府県</th><th scope="col">家賃（サンプル）</th></tr>' +
   PREFECTURES.slice().sort((x, y) => y.rentSample - x.rentSample)
     .map((p) => '<tr><td>' + esc(p.name) + '</td><td>月 約' + p.rentSample.toFixed(1) + '万円</td></tr>').join('') +
-  '</table><p class="note">高い順。すべてサンプル値で、実際の家賃ではありません。出典：未設定。</p>';
+  '</table><p class="note">高い順。条件をそろえた統計をまだ確認できていないため、すべてサンプル値で実際の家賃ではありません。</p>';
 selectRentPref(13);
 
 $('landBars').innerHTML = LAND.map(([name, value]) =>
   '<div class="bar-row"><div>' + esc(name) + '</div>' +
   '<div class="track" aria-hidden="true"><div class="fill" style="width:' + (value / 4.2 * 100).toFixed(1) + '%"></div></div>' +
   '<div>前年比 +' + value + '%</div></div>').join('') +
-  '<p class="note">サンプル値。出典：未設定。</p>';
+  '<p class="note">サンプル値です。理由は、公式の地価データの利用手続きが終わっておらず、取り込めていないからです。</p>';
 
 chipGroup('ageChips', AGES, 1, ([, rate]) => {
   $('copayBig').textContent = rate + '割';
   $('copayNote').textContent =
     '1万円の医療を受けた場合、窓口では' + fmt(rate * 1000) + '円です。' +
-    '収入の区分で変わる場合があります。サンプル表示です。';
+    '収入の区分で変わる場合があります。出典はまだ付けられていません。理由は、割合の公式資料でまだ確認できていないからです。目安として見てください。';
 });
 
 /* --- 議論の一覧（台帳）（分類・状態・委員会・年月で絞り込み、月で区切る） --- */
@@ -933,11 +970,11 @@ function renderLedgerScope() {
   const total = LEDGER.length;
   const other = LEDGER.filter((item) => item.cats.length === 0).length;
   const withDetail = LEDGER.filter((item) => item.topicId).length;
-  $('ledgerRangeText').textContent = '試作のサンプル' + total + '件だけです。全部ではありません。';
+  $('ledgerRangeText').textContent = '試作のサンプル' + total + '件だけです。全部ではありません。国会の公式ページとまだつながっていないため、実際の議案はまだ載せられていません。';
   $('ledgerScope').innerHTML =
     '<p>その他・まだ分類していないもの：' + other + '件（' + total + '件中）／詳細ページあり：' +
     withDetail + '件／未作成：' + (total - withDetail) + '件</p>' +
-    '<p>国会公式ページとはまだつながっていません。つながった時は、対象の会期・種別（法律案・請願など、含むものと含まないもの）と最終確認日時をここに示します。</p>';
+    '<p>国会の運営に関するものは、暮らしの言葉の見出しが作れていないため、分類に入れず台帳にだけ置いています。詳細ページが未作成のものは、公式情報を確認して説明を作る作業が終わっていません。</p>' + '<p>国会公式ページとはまだつながっていません。つながった時は、対象の会期・種別（法律案・請願など、含むものと含まないもの）と最終確認日時をここに示します。</p>';
 }
 
 function ledgerConditionParts() {
@@ -992,7 +1029,7 @@ function renderLedgerFilters() {
     ['month', '年月', [['all', 'すべて'], ...ledgerMonths().map((ym) => [ym, monthLabel(ym)])]],
   ];
   $('ledgerFilters').innerHTML =
-    '<p class="note search-note">議員名・政党名ではまだ探せません（準備中です）</p>' +
+    '<p class="note search-note">議員名・政党名ではまだ探せません。理由は、今のデータに名前が入っていないからです。</p>' +
     groups.map(([key, label, options]) =>
     '<div class="filter-group"><span class="filter-label" id="filterLabel-' + key + '">' + esc(label) + '</span>' +
     '<div class="controls filter-chips" role="group" aria-labelledby="filterLabel-' + key + '">' +
@@ -1065,7 +1102,7 @@ function renderLedger() {
   if (!items.length) {
     $('ledgerList').innerHTML = '<p class="note">この条件に当てはまるものはありません。現在の条件：' +
       esc(ledgerConditionText()) +
-      '。議員名・政党名ではまだ探せません（準備中です）。' +
+      '。議員名・政党名ではまだ探せません。理由は、今のデータに名前が入っていないからです。' +
       '　<button type="button" class="inline-link" data-reset-ledger="1">すべてに戻す</button></p>';
     return;
   }
@@ -1087,14 +1124,14 @@ function renderLedger() {
       '<span class="impact">' + esc(item.impact) + '</span>' +
       '<span class="meta">分類：' + esc(catText) + '／委員会：' + esc(item.committee) +
       '／直近の動き：<span class="date-nowrap">' + esc(fmtDate(item.date)) + '</span></span>' +
-      '<span class="meta">サンプル表示／出典：未設定</span>';
+      '<span class="meta">サンプル表示。出典はまだ付けられていません。理由は、国会の公式ページとまだつながっていないからです。</span>';
     html += item.topicId
       ? '<button type="button" class="ledger-row is-link" data-go="topic" data-topic-id="' + esc(item.topicId) + '">' +
         '<span class="ledger-body">' + body +
         '</span>' +
         '<span class="card-open" aria-hidden="true">→</span></button>'
       : '<article class="ledger-row is-uncreated">' + body +
-        '<span class="note">詳細ページは未作成です。原文へのリンクは実データ化で付けます（サンプル表示／出典：未設定）</span></article>';
+        '<span class="note">詳細ページは未作成です。原文へのリンクは、国会の公式ページとつながってから付けます。</span></article>';
   }
   $('ledgerList').innerHTML = html;
 }
@@ -1134,7 +1171,7 @@ function renderTopic(id) {
     '</table></article>').join('');
   const terms = t.terms.map(([word, definition]) =>
     '<details class="term"><summary>言葉：' + esc(word) + '</summary><p>' + esc(definition) + '</p></details>').join('') +
-    '<p class="note">言葉の説明はサンプル表示／出典：未設定です。</p>';
+    '<p class="note">言葉の説明は形を示すサンプルです。公式の説明を確認して出典を付ける作業が終わっていないため、出典は付けられていません。</p>';
   const toc = TOPIC_SECTIONS.map(([key, label]) =>
     '<button type="button" class="toc-link" data-toc="' + key + '">' + esc(label) + ' ↓</button>').join('');
   $('topicDetail').innerHTML =
@@ -1151,7 +1188,7 @@ function renderTopic(id) {
     '<p class="meta topic-meta">分類：' + esc(catText) + '／委員会：' + esc(t.committee) +
     '／直近の動き：<span class="date-nowrap">' + esc(t.recent) + '</span>' +
     '／このページの最終更新：<span class="date-nowrap">' + esc(t.updated) + '</span>' +
-    '／サンプル表示／出典：未設定</p>' +
+    '／形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</p>' +
     '<p class="note">このトピックを選んだ理由：' + esc(t.reason) + '</p>' +
 
     '<section class="topic-section" id="topic-sec-what"><h3 tabindex="-1">何が起きているか</h3>' +
@@ -1161,7 +1198,7 @@ function renderTopic(id) {
     (t.impactNote ? '<p class="note">' + esc(t.impactNote) + '</p>' : '') + '<table>' +
     t.impactRows.map(([k, v]) =>
       '<tr><th scope="row">' + esc(k) + '</th><td>' + esc(v) + '</td></tr>').join('') +
-    '</table><p class="note">サンプル表示／出典：未設定</p></section>' +
+    '</table><p class="note">金額や時期が分からないものは、公式の案内で確認できていないため示していません。</p></section>' +
 
     '<section class="topic-section" id="topic-sec-progress"><h3 tabindex="-1">どこまで進んだか</h3>' +
     '<ol class="progress">' + steps + '</ol>' +
@@ -1177,12 +1214,12 @@ function renderTopic(id) {
     '<section class="topic-section" id="topic-sec-next"><h3 tabindex="-1">次に何が起きるか</h3><p>' + esc(t.next) + '</p></section>' +
 
     '<section class="topic-section" id="topic-sec-join"><h3 tabindex="-1">参加の入口</h3>' +
-    '<p>意見募集、請願の仕組み、自分の選挙区の議員への連絡先を、ここに段階ごとに置きます。送るかどうかは、あなたが決めることです。（サンプル表示／出典：未設定）</p>' +
+    '<p>意見募集や自分の選挙区の議員への連絡先は、まだ置けていません。理由は、国会の公式情報とまだつながっていないからです。請願の仕組みは分類ページで読めます。送るかどうかは、あなたが決めることです。</p>' +
     '<button type="button" class="detail-link" data-go="politicians">政治家一覧を見る →</button></section>' +
 
     '<section class="topic-section" id="topic-sec-sources"><h3 tabindex="-1">出典</h3>' +
-    '<p>国会公式（議案・会議録・委員会資料）、省庁公式、政党公式発表、議員本人の公式発信、報道の順に、原文へのリンクを置きます。</p>' +
-    '<p class="note">サンプル表示／出典：未設定</p>' +
+    '<p>原文へのリンクはまだ置けていません。理由は、国会の公式情報とまだつながっていないからです。つながったら、国会公式（議案・会議録・委員会資料）、省庁公式、政党公式発表、議員本人の公式発信、報道の順に置きます。</p>' +
+    '' +
     '<button type="button" class="detail-link" data-go="ledger">国会の議論の一覧を見る →</button></section>';
   const commentsBox = $('topicComments');
   commentsBox.querySelector('h2')?.removeAttribute('id');
@@ -1225,7 +1262,7 @@ $('personList').addEventListener('click', (e) => {
   if (!p) return;
   $('personDetail').innerHTML =
     '<h3>' + esc(p.name) + '（' + esc(p.party) + '）</h3><p>' + esc(p.seat) + '</p><p>' + esc(p.pledge) + '</p>' +
-    '<p class="note">サンプル表示。出典：未設定。</p>';
+    '<p class="note">形を示すサンプルです。衆議院・参議院の公式の議員一覧とまだつながっていないため、出典は付けられていません。</p>';
   if (window.innerWidth < 820) $('personDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 /* 都道府県で絞る: 地図と一覧のどちらからでも選べる。比例代表は都道府県とは
@@ -1304,7 +1341,7 @@ async function loadExternalData() {
         const pref = prefByCode(v.prefecture_code);
         if (pref) pref.rentSample = v.value_man_yen;
       }
-      if (numbers && numbers.parameters) { NUMBERS = numbers; calcTax($('income')); }
+      if (numbers && numbers.parameters) { NUMBERS = numbers; calcTax($('income')); renderBudgetUse(); }
       renderLedgerScope(); renderLedgerFilters(); renderLedger();
       applyPeopleFilter();
       renderTileMap('rentMap', selectRentPref, (p) => {
