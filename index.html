@@ -6,7 +6,7 @@
 <title>くらしと政治 — 試作</title>
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261220-13">
+<link rel="stylesheet" href="assets/styles.css?v=20261220-14">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -62,7 +62,7 @@
       <h2 id="homeSimTitle">年収を動かすと、払う金額が変わる</h2>
     </div>
     <div class="home-sim-control">
-      <label for="homeIncome"><b>年収</b>　<span id="homeIncomeLabel">420万円</span> <span class="note">（中央値くらい）</span></label>
+      <label for="homeIncome"><b>年収</b>　<span id="homeIncomeLabel">420万円</span> <span class="note" id="homeMedianNote">（中央値くらい）</span></label>
       <input id="homeIncome" type="range" min="150" max="1200" step="10" value="420">
       <div class="home-sim-result" aria-live="polite">
         <span>税金と社会保険料</span>
@@ -135,7 +135,7 @@
   <h2 class="page-title">今、自分が払っている税金と社会保険料</h2>
   <p class="lead">給料から引かれるものは、全部が税金ではありません。所得税・住民税は税金、健康保険料・厚生年金保険料・雇用保険料は社会保険料です。</p>
   <div class="panel">
-    <label for="income"><b>年収</b>　<span id="incomeLabel">420万円</span>（中央値の推計くらい）</label><br>
+    <label for="income"><b>年収</b>　<span id="incomeLabel">420万円</span><span id="medianNote">（中央値の推計くらい）</span></label><br>
     <input id="income" type="range" min="150" max="1200" step="10" value="420">
     <span class="note">会社員・独身・扶養なし・40歳未満の概算です。入力は保存しません。試作のため計算は簡略化しています。</span>
   </div>
@@ -240,6 +240,6 @@
   特定の政党・政治家を推したり批判したりしません。出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。表示中の数字と人物は試作サンプルです。
 </div></footer>
 
-<script src="assets/app.js?v=20261220-13" defer></script>
+<script src="assets/app.js?v=20261220-14" defer></script>
 </body>
 </html>
