@@ -953,7 +953,7 @@ chipGroup('ageChips', AGES, 1, ([, rate]) => {
   $('copayBig').textContent = rate + '割';
   $('copayNote').textContent =
     '1万円の医療を受けた場合、窓口では' + fmt(rate * 1000) + '円です。' +
-    '収入の区分で変わる場合があります。出典はまだ付けられていません。理由は、割合の公式資料でまだ確認できていないからです。目安として見てください。';
+    '原則の割合で、所得の区分で変わる場合があります。';
 });
 
 /* --- 議論の一覧（台帳）（分類・状態・委員会・年月で絞り込み、月で区切る） --- */
@@ -1326,8 +1326,9 @@ async function loadExternalData() {
   if (!/^https?:$/.test(location.protocol)) return;
   const meta = document.querySelector('meta[name="kurashi-api-base"]');
   const apiBase = meta ? meta.getAttribute('content').replace(/\/$/, '') : '';
+  const useApi = apiBase !== '' || ['localhost', '127.0.0.1'].includes(location.hostname);
   const sources = [
-    { ledger: apiBase + '/api/v1/ledger', politicians: apiBase + '/api/v1/politicians', rent: apiBase + '/api/v1/rent', numbers: apiBase + '/api/v1/numbers' },
+    ...(useApi ? [{ ledger: apiBase + '/api/v1/ledger', politicians: apiBase + '/api/v1/politicians', rent: apiBase + '/api/v1/rent', numbers: apiBase + '/api/v1/numbers' }] : []),
     { ledger: 'data/ledger.json', politicians: 'data/politicians.json', rent: 'data/rent-sample.json', numbers: 'data/numbers.json' },
   ];
   for (const src of sources) {

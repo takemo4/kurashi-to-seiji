@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261220-25">
+<link rel="stylesheet" href="assets/styles.css?v=20261222-1">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -173,7 +173,7 @@
         <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20v36l-3.3-2.6L27.4 42l-3.4-2.6L20.6 42l-3.3-2.6L14 42z"/><path d="M20 16h8M20 23h8" stroke="#c93a12"/><path d="M20 30h5"/></svg></span>
         <span class="body"><span class="q">病院の窓口で払う割合</span>
         <span class="num">3割</span>
-        <span class="note">年齢や収入で割合が変わるため、これは一般的な会社員の場合の目安です。出典はまだ付けられていません。理由は、割合の公式資料でまだ確認できていないからです。子どもの医療費は、自治体によって助成があり、実際の負担は下がることがあります。自分の割合へ</span></span>
+        <span class="note">原則として、義務教育就学後から69歳までは3割です。70歳以上は所得で変わります（2026年12月22日、厚生労働省の資料で確認）。子どもの医療費は、自治体によって助成があり、実際の負担は下がることがあります。自分の割合へ</span></span>
       <span class="card-open" aria-hidden="true">→</span></button>
       <button type="button" class="shortcut-link" data-go="category" data-cat="3">子育てのお金・<wbr>保育園と学校は<wbr>「子育てと教育」へ →</button>
     </div>
@@ -348,9 +348,10 @@
   <p class="filter-label">年齢を選ぶ</p>
   <div class="controls" id="ageChips" role="group" aria-label="年齢区分を選ぶ"></div>
   <div class="big" id="copayBig">3割</div>
-  <p class="sub" id="copayNote">1万円の医療を受けた場合、窓口では3,000円です。出典はまだ付けられていません。理由は、割合の公式資料でまだ確認できていないからです。目安として見てください。</p>
+  <p class="sub" id="copayNote">1万円の医療を受けた場合、窓口では3,000円です。原則の割合で、所得の区分で変わる場合があります。</p>
+  <p class="note">原則として、義務教育就学前は2割、就学後から69歳までは3割、70〜74歳は2割（現役並み所得の人は3割）、75歳以上は1割（所得により2割・3割）です。出典：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html" target="_blank" rel="noopener">厚生労働省「高額療養費制度を利用される皆さまへ」↗</a>（2026年12月22日確認。割合の表は同ページの「令和8年8月診療分から」の資料）</p>
   <p class="note">子どもの医療費は、自治体によって助成があり、実際の負担は下がることがあります。</p>
-  <div class="panel"><h3>高額になった時</h3><p>医療費が高額な月には、支払いに上限が設けられる仕組みがあります。上限の金額はまだ示していません。理由は、収入の区分ごとの正確な表を公式出典で確認できていないからです。</p></div>
+  <div class="panel"><h3>高額になった時</h3><p>医療費が高額な月には、自己負担に上限が設けられる仕組み（高額療養費制度）があります。例えば70歳未満・年収約370万円〜約510万円の人なら、医療費100万円の治療でも自己負担は約9.3万円までです（厚生労働省の例示）。上限は年齢と所得で変わり、長くかかる人には月ごとの上限が下がる仕組みと、年単位の上限もあります。</p><p class="note">区分ごとの表は長いため、ここでは例示だけを示し、表全体は公式ページに案内します。理由は、自分の区分を取り違えると金額を誤解するからです。表は2027年8月から変わる予定です。出典：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html" target="_blank" rel="noopener">厚生労働省「高額療養費制度を利用される皆さまへ」↗</a>（2026年12月22日確認）</p></div>
   <div class="panel"><h3>政治とのつながり</h3><p>負担割合や上限は制度で決まります。見直しが議論されている時は、誰の支払いがどう変わるかを、決まる前と決まった後で分けて書きます。</p></div>
   <section class="comments" data-comments="health" aria-label="医療費ページへのコメント"></section>
 </section>
@@ -1178,6 +1179,6 @@
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字と人物は試作サンプルです。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261220-25" defer></script>
+<script src="assets/app.js?v=20261222-1" defer></script>
 </body>
 </html>

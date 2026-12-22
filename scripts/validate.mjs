@@ -138,3 +138,35 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
   }
   console.log(`数字と計算式の台帳の検証OK（${ledger.entries?.length ?? 0}件）`);
 }
+
+/* --- index.html の構造検査 ---
+   IDの重複と、押しても行き先のない導線（data-go / ページ内リンク）を
+   公開前に止める。実機で本人が見つける前に機械で潰すため。 */
+{
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const htmlErrors = [];
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  const seen = new Set();
+  for (const id of ids) {
+    if (seen.has(id)) htmlErrors.push(`id="${id}" が重複しています`);
+    seen.add(id);
+  }
+  for (const m of html.matchAll(/\bdata-go="([a-z-]+)"/g)) {
+    if (!seen.has('view-' + m[1])) {
+      htmlErrors.push(`data-go="${m[1]}" の行き先 id="view-${m[1]}" がありません`);
+    }
+  }
+  for (const m of html.matchAll(/\bhref="#([a-z-]+)"/g)) {
+    if (!seen.has(m[1]) && !seen.has('view-' + m[1])) {
+      htmlErrors.push(`href="#${m[1]}" の行き先がありません`);
+    }
+  }
+  if (/box-shadow\s*:/.test(html)) htmlErrors.push('index.html に box-shadow があります（影ゼロの方針）');
+  const css = await readFile(new URL('../assets/styles.css', import.meta.url), 'utf8');
+  if (/box-shadow\s*:/.test(css)) htmlErrors.push('styles.css に box-shadow があります（影ゼロの方針）');
+  if (htmlErrors.length) {
+    console.error('index.html の構造検査で止めました:\n- ' + htmlErrors.join('\n- '));
+    process.exit(1);
+  }
+  console.log(`index.html の構造検査OK（id ${ids.length}件、行き先の欠落なし、影なし）`);
+}
