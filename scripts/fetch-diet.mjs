@@ -5,7 +5,7 @@
 //   会議名・開催日・原文URLなどのメタデータだけを保存する。
 // - 会議録は収録に遅れがある。「今日の国会」をそのまま映す用途には向かない。
 // - 取得や検証に失敗したら既存ファイルを上書きしない（古いデータを残し、失敗を通知する）。
-import { writeFile, rename } from 'node:fs/promises';
+import { writeFile, rename, readFile } from 'node:fs/promises';
 
 const DAYS = 21;
 const until = new Date();
@@ -52,6 +52,21 @@ const out = {
 
 const dest = new URL('../data/diet-meetings.json', import.meta.url);
 const tmp = new URL('../data/.diet-meetings.json.tmp', import.meta.url);
+
+// 会議一覧の中身が前回と同じなら書き換えない。
+// fetched_at と range は毎日変わるため、そのまま書くと中身が同じでも
+// 毎日差分が出てPRが作られてしまう。この場合 fetched_at は
+// 「最後に中身が変わった日時」として残る。
+try {
+  const prev = JSON.parse(await readFile(dest, 'utf8'));
+  if (JSON.stringify(prev.meetings) === JSON.stringify(meetings)) {
+    console.log('会議一覧に変更なし。既存ファイルをそのまま残します。');
+    process.exit(0);
+  }
+} catch {
+  // 既存ファイルがない・壊れている場合は通常どおり書く
+}
+
 await writeFile(tmp, JSON.stringify(out, null, 2) + '\n');
 await rename(tmp, dest);
 console.log(`data/diet-meetings.json を更新しました（${meetings.length}件、${out.range.from}〜${out.range.until}）`);
