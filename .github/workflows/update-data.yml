@@ -6,9 +6,17 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
 
+# main はブランチ保護（PR必須・承認なし・bypass不可）のため直接 push できない。
+# 変更がある日だけ chore/data-update ブランチからPRを出し、検証通過済みの
+# 会議一覧だけを自動マージする。保護は緩めない。
 permissions:
   contents: write
+  pull-requests: write
   issues: write
+  # マージ後に pages.yml を workflow_dispatch で起動するため。
+  # GITHUB_TOKEN によるマージ（push）は他のワークフローを起動しない仕様で、
+  # 例外は workflow_dispatch / repository_dispatch のみ（GitHub公式仕様）。
+  actions: write
 
 concurrency:
   group: update-data
@@ -27,13 +35,59 @@ jobs:
         run: node scripts/fetch-diet.mjs
       - name: 公開前ゲート（出典・日付・前提の検証）
         run: node scripts/validate.mjs
-      - name: 変更があればコミット
+      - name: 変更があればPRを作り、会議一覧だけなら自動マージ
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || git commit -m "データを更新"
-          git push
+          if git diff --cached --quiet; then
+            echo "変更なし。PRは作りません。"
+            exit 0
+          fi
+          changed=$(git diff --cached --name-only)
+          echo "変更ファイル:"
+          echo "$changed"
+          branch="chore/data-update"
+          git checkout -b "$branch"
+          git commit -m "データを更新（国会会議一覧）"
+          # 未マージPRが残っている場合は同じブランチを更新し、PRを重複させない。
+          # ブランチはこのワークフロー専用。force-with-lease で想定外の上書きを防ぐ。
+          remote_sha=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+          if [ -n "$remote_sha" ]; then
+            git push --force-with-lease="refs/heads/$branch:$remote_sha" origin "$branch"
+          else
+            git push origin "$branch"
+          fi
+          pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            gh pr create --base main --head "$branch" \
+              --title "データ更新: 国会会議一覧" \
+              --body "国会会議録検索システム（国立国会図書館）の公式APIから自動取得しました。validate通過済み。差分は data/ のみです。会議一覧（data/diet-meetings.json）だけの変更は自動マージされ、それ以外（数値変更等）は人の確認待ちになります。"
+            pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')
+          else
+            echo "既存のPR #$pr を更新しました（重複は作りません）。"
+          fi
+          # 自動マージは機械的な会議メタデータの更新だけ。
+          # 数値（numbers.json等）を含む変更は方針どおり人が確認する。
+          if [ "$changed" = "data/diet-meetings.json" ]; then
+            gh pr merge "$pr" --squash --delete-branch
+            # GITHUB_TOKEN のマージでは pages.yml の push トリガーが起動しないため明示起動する
+            gh workflow run pages.yml --ref main
+            echo "PR #$pr をマージし、pages.yml を起動しました。"
+          else
+            echo "::warning::会議一覧以外の変更を含むため自動マージしません。PR #$pr を人が確認してください。"
+            gh pr comment "$pr" --body "会議一覧（data/diet-meetings.json）以外の変更を含むため、自動マージしていません。数値変更は人の確認が必要です（structure-ops.md の方針）。"
+          fi
+      - name: 成功したら失敗Issueを閉じる
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="データ更新に失敗しました"
+          for n in $(gh issue list --state open --search "$title in:title" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "データ更新が成功したため閉じます: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          done
       - name: 失敗したらIssueで知らせる（古いデータはそのまま残る）
         if: failure()
         env:
