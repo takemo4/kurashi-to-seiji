@@ -170,3 +170,38 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
   }
   console.log(`index.html の構造検査OK（id ${ids.length}件、行き先の欠落なし、影なし）`);
 }
+
+/* --- 国会の1日: 要約と会議一覧の検証 ---
+   要約は発言内容を含むため、出典URL・作成日・確認済みかどうかが
+   揃わないものは公開しない（data/schema/diet-summaries.schema.json）。
+   会議一覧は自動取得メタデータ。形が壊れていたら止める。 */
+{
+  const errs = [];
+  try {
+    const s = JSON.parse(await readFile(new URL('../data/diet-summaries.json', import.meta.url), 'utf8'));
+    for (const [url, sum] of Object.entries(s.summaries ?? {})) {
+      if (!/^https:\/\/kokkai\.ndl\.go\.jp\//.test(url)) errs.push(`diet-summaries キーが会議録URLではありません: ${url}`);
+      if (!Array.isArray(sum.points) || !sum.points.length || sum.points.length > 5) errs.push(`diet-summaries ${url} points は1〜5件です`);
+      if (!sum.created) errs.push(`diet-summaries ${url} created（作成日）がありません`);
+      if (typeof sum.checked !== 'boolean') errs.push(`diet-summaries ${url} checked（人の確認済みか）がありません`);
+      if (!sum.source_url || !/^https:\/\//.test(sum.source_url)) errs.push(`diet-summaries ${url} source_url がありません`);
+    }
+    console.log(`国会要約の検証OK（${Object.keys(s.summaries ?? {}).length}件）`);
+  } catch (e) {
+    if (e.code !== 'ENOENT') errs.push(`data/diet-summaries.json が読めません: ${e.message}`);
+  }
+  try {
+    const d = JSON.parse(await readFile(new URL('../data/diet-meetings.json', import.meta.url), 'utf8'));
+    if (!Array.isArray(d.meetings)) errs.push('diet-meetings meetings が配列ではありません');
+    else for (const m of d.meetings) {
+      if (!m.date || !m.house || !m.meeting) errs.push(`diet-meetings 日付・院・会議名の欠落: ${JSON.stringify(m)}`);
+    }
+    console.log(`会議一覧の検証OK（${d.meetings?.length ?? 0}件、取得 ${d.fetched_at ?? '不明'}）`);
+  } catch (e) {
+    if (e.code !== 'ENOENT') errs.push(`data/diet-meetings.json が読めません: ${e.message}`);
+  }
+  if (errs.length) {
+    console.error('国会データの検証で止めました:\n- ' + errs.join('\n- '));
+    process.exit(1);
+  }
+}
