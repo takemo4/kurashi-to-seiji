@@ -1025,3 +1025,32 @@ input[type=range]{margin:0}
 .diet-meeting{border-top:1px solid var(--line);padding:12px 0;min-width:0;overflow-wrap:anywhere}
 .diet-meeting-name{font-weight:800;margin:0 0 4px}
 .diet-meeting .plain-list{margin:6px 0}
+
+/* 見やすさ総点検（2026-12-23）: 1画面1主題・要約→詳細・行長・朱色は押せるものだけ */
+.view>p,.view article p,.view section>p{max-width:46em}
+.view table{max-width:58em}
+th{color:var(--ink);width:11em}
+td{line-height:1.65}
+.section-label{color:var(--ink)}
+.metric .num{color:var(--ink)}
+.col-head .no{color:var(--ink)}
+.page-toc{display:flex;flex-wrap:wrap;gap:4px 20px;border-top:2px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:14px 0 6px}
+.page-toc button{border:0;background:none;padding:8px 2px;min-height:44px;font-weight:700;color:var(--accent-deep);text-align:left}
+.home-sim-result strong{white-space:nowrap;font-size:clamp(32px,9vw,44px)}
+.permission-note{font-size:14.5px;line-height:1.55;color:var(--muted)}
+.status-meanings{min-width:0}
+.status-meanings dl div{flex-wrap:wrap}
+.status-meanings dd{min-width:0;flex:1 1 12em;overflow-wrap:anywhere}
+.ledger-count-row{flex-wrap:wrap}
+.topic-section h4{font-size:17px;margin:22px 0 6px}
+@media(max-width:640px){
+  main{padding:0 18px 64px}
+  th{width:7.5em}
+  th,td{padding:9px 8px}
+  .topic-section>h3{font-size:21px;line-height:1.45}
+  .page-title{font-size:29px}
+}
+@media(max-width:820px){
+  .ledger-count-row .status-meanings{flex:1 1 100%;margin-left:0}
+  .status-meanings dt{min-width:0;flex:0 1 auto}
+}
