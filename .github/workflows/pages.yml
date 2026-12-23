@@ -28,11 +28,8 @@ jobs:
           node-version: 22
       - name: 公開前ゲート（出典・日付・前提の検証）
         run: node scripts/validate.mjs
-      - name: 公開するファイルだけを集める
-        run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp -r assets data _site/
+      - name: 公開ファイルを組み立てる（assetsは内容ハッシュ名）
+        run: node scripts/build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

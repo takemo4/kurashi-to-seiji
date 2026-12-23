@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: テスト（検証＋API）
+        run: npm test
+      - name: ビルド（ハッシュ版番号）
+        run: node scripts/build.mjs
+      - name: 重さ予算（段階B実施までは警告）
+        run: node scripts/check-weight.mjs --warn
+      - name: 変更ファイル一覧をPRにコメント
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          body=$(printf '<!-- changed-files -->\n変更ファイル:\n\n```\n%s\n```\n' "$files")
+          existing=$(gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" \
+            --jq '[.[] | select(.body | startswith("<!-- changed-files -->"))][0].id // empty')
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$existing" -f body="$body" >/dev/null
+          else
+            gh pr comment "${{ github.event.pull_request.number }}" --body "$body"
+          fi
