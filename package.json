@@ -5,6 +5,8 @@
   "scripts": {
     "start": "node server/server.mjs",
     "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "check-weight": "node scripts/check-weight.mjs",
     "test": "node scripts/validate.mjs && node scripts/test-api.mjs"
   }
 }
