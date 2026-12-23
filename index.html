@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261223-1">
+<link rel="stylesheet" href="assets/styles.css?v=20261223-2">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -21,6 +21,7 @@
     <button type="button" data-view="home" aria-current="page">トップ</button>
     <button type="button" data-view="ledger">国会の議論の一覧</button>
     <button type="button" data-view="dietday">国会の1日</button>
+    <button type="button" data-view="publictopics">国民の話題</button>
     <button type="button" data-view="categories">生活テーマ</button>
     <button type="button" data-view="records">裁判と公式記録</button>
     <button type="button" data-view="participate">政治への関わり方</button>
@@ -158,6 +159,10 @@
       <button type="button" class="topic ledger-entry" data-go="ledger">
         <span class="body"><h3>国会の議論の一覧を見る</h3>
         <span class="impact">分類や状態で絞れます。今はサンプル12件だけです。</span><span class="meta">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</span></span>
+      <span class="card-open" aria-hidden="true">→</span></button>
+      <button type="button" class="topic ledger-entry" data-go="publictopics">
+        <span class="body"><h3>国民の話題を見る</h3>
+        <span class="impact">今、決まりかけている法案を、生活への影響と賛成・反対の理由でまとめています。</span><span class="meta">選定基準と選んだ理由を公開しています。人気順ではありません</span></span>
       <span class="card-open" aria-hidden="true">→</span></button>
       <div class="diet-live-home">
         <h3>国会を、そのまま見る</h3>
@@ -422,6 +427,110 @@
     <p>速報ではありません。理由は、会議録が公開まで時間がかかるためです。その日の様子をすぐ見たい時は、上の公式中継を使ってください。要約は「後から1日分をまとめて読む」ためのものです。</p>
     <p>出典：<a href="https://kokkai.ndl.go.jp/" target="_blank" rel="noopener">国会会議録検索システム（国立国会図書館）↗</a>。会議の一覧は毎日自動で取得しています（会議名・日付・原文リンクだけ。発言本文は保存しません）。</p>
   </details>
+</section>
+
+
+<!-- PUBLIC TOPICS -->
+<section id="view-publictopics" class="view">
+  <button type="button" class="back" data-go="home">← トップへ</button>
+  <p class="section-label">今、決まりかけていること</p>
+  <h2 class="page-title">国民の話題</h2>
+  <p>話題になっている法案を、生活の言葉でまとめます。報道の量やSNSの盛り上がりでは選びません。下の基準に当てはまるものを、週に1回見直して最大5件まで置きます。並び順は人気順でも重要さの順位でもなく、決まる時期が近いものからです。</p>
+  <details class="criteria">
+    <summary>選び方の基準（選定基準）↓</summary>
+    <p>次の4つのうち、原則として2つ以上に当てはまるものを候補にします。①生活への影響の範囲が広い、または一部の人の生活が大きく変わる　②決まる時期が近い、または決まったばかりで実施の準備が始まる　③賛成と反対で意見が分かれていることが、公式の採決や討論で確認できる　④分類の偏りを避ける（お金だけでなく、選挙の仕組みや安全なども候補に入れる）。</p>
+    <p>会議で扱われた回数と、トピック箱への提案数は、候補を見つける手がかりとしてだけ使います。それだけで選ぶことはしません。理由は、声の大きい話題だけが残り、静かに決まる大事な変更を見落とすからです。各話題には「選んだ理由」と確認日を書きます。</p>
+    <p class="note">役割の分け方：トップの3件は入口、一覧（台帳）は探すための全体、このページは「今の話題を深く読む」場所です。同じ法案が複数に出る時は、詳しい説明はこのページに置き、他からはここへ案内します。</p>
+  </details>
+
+  <article class="topic-section" aria-labelledby="ptFood">
+    <p class="section-label">お金と仕事／決まったこと</p>
+    <h3 id="ptFood">食品の消費税が、2年間だけ8%から1%になる</h3>
+    <p class="ledger-formal">正式な名前：租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律（閣法第1号、2026年12月18日公布・法律第102号）</p>
+    <p class="note">選んだ理由：食品を買う全員に関わり（①）、2027年4月から実施の準備が始まり（②）、参議院では委員会で否決・本会議で可決と意見が分かれたため（③）。2026年12月23日確認。</p>
+    <span class="stage-line" aria-label="進み具合：5段階のうち5段階目、成立・実施"><span class="done">提出された</span><span class="done">委員会で話し合い中</span><span class="done">本会議で決める</span><span class="done">もう一方の院</span><span class="now">成立・実施</span></span>
+    <h4>何が起きているか</h4>
+    <p>軽減税率（8%）の対象になっている飲食料品の消費税率を、2027年4月1日から2029年3月31日までの2年間、地方消費税と合わせて1%に下げる法律が成立しました。あわせて、働く人の所得や扶養する子どもの数に応じた「就業者負担軽減支援金」の制度も作られます。衆議院は2026年11月6日に可決、参議院は特別委員会で12月11日に否決した後、本会議で12月14日に可決しました。</p>
+    <h4>自分の生活にどう関係するか</h4>
+    <table>
+      <tr><th scope="row">誰に</th><td>食品を買う人全員。支援金は、勤労所得などの要件を満たす人</td></tr>
+      <tr><th scope="row">いつから</th><td>2027年4月1日から2029年3月31日まで（税率の引下げ）。支援金は年度ごとに支給</td></tr>
+      <tr><th scope="row">どう変わる</th><td>対象の飲食料品の税率が8%から1%に。外食と酒類はもともと軽減税率の対象外で、変わりません</td></tr>
+      <tr><th scope="row">金額</th><td>支援金の額は、所得と扶養する子どもの数に応じて政令で定めると法律にあり、具体的な金額はまだ示されていません</td></tr>
+    </table>
+    <h4>賛成・反対の理由（同じ項目で）</h4>
+    <table>
+      <tr><th scope="row">進める側の説明</th><td>中低所得の働く人の負担を軽くし、手取りを増やすことと、「年収の壁」による働き控えを緩めることが目的だと、政府の法律案概要に書かれています。税率引下げは、支援金の本格導入（2029年度）までの「つなぎ」と位置づけられています。</td></tr>
+      <tr><th scope="row">反対した側の説明</th><td>立憲民主・無所属の本会議討論では、2年限定の引下げは費用に見合う効果が期待しにくいこと、2年後に税率を戻す時の家計への影響、支援金が届く範囲、財源の示し方が理由として挙げられました。</td></tr>
+      <tr><th scope="row">採決の記録</th><td>衆議院本会議は多数で可決（賛成：自由民主党・無所属の会、日本維新の会）。参議院は特別委員会で否決、本会議で可決。委員会と本会議で結論が分かれた経過も、公式の経過情報に残っています。</td></tr>
+    </table>
+    <h4>分かっていないことと理由</h4>
+    <p>支援金の具体的な金額と要件の詳細は分かっていません。理由は、法律が政令に委ねており、政令がまだ示されていないためです。店頭価格に引下げ分がどう反映されるかも、法律だけでは決まりません。理由は、価格はお店ごとに決めるためです。</p>
+    <h4>次に何が起きるか</h4>
+    <p>2027年4月1日の施行に向け、支援金の政令と、自治体やお店の準備が進みます。2年後に税率を8%に戻すかどうかは、その時の国会で改めて議論になります。</p>
+    <p class="note">出典：<a href="https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE342E.htm" target="_blank" rel="noopener">衆議院「議案審議経過情報」閣法第1号 ↗</a>／<a href="https://www.shugiin.go.jp/internet/itdb_rchome.nsf/html/rchome/Horitsu/zaimu63B322221EAAB32B49258E970010F6F1.htm" target="_blank" rel="noopener">衆議院「法律案等概要」 ↗</a>／<a href="https://elections2022.cdp-japan.jp/news/10862" target="_blank" rel="noopener">立憲民主党 本会議討論（2026年12月14日） ↗</a>（2026年12月23日確認）</p>
+  </article>
+
+  <article class="topic-section" aria-labelledby="ptElection">
+    <p class="section-label">選挙と参加／決まりかけている</p>
+    <h3 id="ptElection">衆議院議員の人数が、465人から434人になるか</h3>
+    <p class="ledger-formal">正式な名前：現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案（衆法第3号）</p>
+    <p class="note">選んだ理由：投票する全員に関わり（①）、会期末の2026年12月23日に参議院本会議で採決されたと報じられ（②）、賛成と反対の会派が公式記録で分かれているため（③）。2026年12月23日確認。</p>
+    <span class="stage-line" aria-label="進み具合：5段階のうち4段階目、もう一方の院"><span class="done">提出された</span><span class="done">委員会で話し合い中</span><span class="done">本会議で決める</span><span class="now">もう一方の院</span><span>成立・実施</span></span>
+    <h4>何が起きているか</h4>
+    <p>衆議院の比例代表の定数を31人減らして176人から145人にし、全体を465人から434人にする法案です。小選挙区の289人は変えません。比例代表の議席の配り方の変更、中国ブロックと四国ブロックの統合、比例復活の基準の引上げも含まれます。衆議院は2026年12月1日に可決し、参議院本会議でも12月23日に可決・成立したと報じられています。</p>
+    <h4>自分の生活にどう関係するか</h4>
+    <table>
+      <tr><th scope="row">誰に</th><td>投票する人全員と、候補者。金額では表せません</td></tr>
+      <tr><th scope="row">いつから</th><td>施行の時期は、公式の経過情報ではまだ確認できていません。次の衆議院選挙から適用されるかどうかも、施行日が決まってから分かります</td></tr>
+      <tr><th scope="row">どう変わる</th><td>比例代表で選ばれる議員が31人減ります。自分の地域の声がどう届くか、という代表のされ方が変わりえます</td></tr>
+    </table>
+    <h4>賛成・反対の理由（同じ項目で）</h4>
+    <table>
+      <tr><th scope="row">進める側の説明</th><td>提出した自由民主党・無所属の会、日本維新の会、国民民主党・無所属クラブが衆議院で賛成しました。報道では、議員の人数を減らす改革として説明され、議席配分の方式変更なども盛り込まれています。</td></tr>
+      <tr><th scope="row">反対した側の説明</th><td>衆議院では中道、参政党、チームみらい、日本共産党、志士の会が反対しました。立憲民主・無所属の参議院本会議討論では、比例代表だけを減らすと多様な意見が国会に届きにくくなることが理由として挙げられました。</td></tr>
+      <tr><th scope="row">採決の記録</th><td>衆議院本会議は2026年12月1日に多数で可決。参議院本会議の可決は2026年12月23日に報じられましたが、衆議院の公式経過情報には確認時点でまだ反映されていません。</td></tr>
+    </table>
+    <h4>分かっていないことと理由</h4>
+    <p>成立の公式記録と施行日は、確認時点で分かっていません。理由は、採決が会期末の当日に行われ、公式ページへの反映が追いついていないためです。複数の政党で共通の名簿を作る「統一名簿」の具体的な仕組みも、法律案では今後の法制上の措置に委ねられています。</p>
+    <h4>次に何が起きるか</h4>
+    <p>公式記録に成立と公布が載り、施行日が決まります。その後、小選挙区の区割り見直しと合わせて、次の衆議院選挙のルールが決まっていきます。</p>
+    <p class="note">出典：<a href="https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE378A.htm" target="_blank" rel="noopener">衆議院「議案審議経過情報」衆法第3号 ↗</a>／<a href="https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/housei/html/h-shuhou222.html" target="_blank" rel="noopener">衆議院法制局 第222回国会衆法情報 ↗</a>／<a href="https://cdp-japan.jp/news/20261223_0910" target="_blank" rel="noopener">立憲民主党 本会議討論（2026年12月23日） ↗</a>／参議院本会議の可決は報道（TBS NEWS DIG、2026年12月23日）による（2026年12月23日確認）</p>
+  </article>
+
+  <article class="topic-section" aria-labelledby="ptSports">
+    <p class="section-label">健康と安心／話し合い中</p>
+    <h3 id="ptSports">スポーツの試合を、賭けのために操作することを禁じるか</h3>
+    <p class="ledger-formal">正式な名前：スポーツ競技不正対策の推進に関する法律案（衆法第7号）</p>
+    <p class="note">選んだ理由：選手や試合を見る人に関わり（①）、2026年12月22日に参議院の委員会へ付託されたばかりで（②）、お金や選挙以外の分類として偏りを避けるため（④）。2026年12月23日確認。</p>
+    <span class="stage-line" aria-label="進み具合：5段階のうち4段階目、もう一方の院の委員会で話し合い中"><span class="done">提出された</span><span class="done">委員会で話し合い中</span><span class="done">本会議で決める</span><span class="now">もう一方の院</span><span>成立・実施</span></span>
+    <h4>何が起きているか</h4>
+    <p>選手など試合に関わる人が競技を不正に操作することと、他人にそれを要求・依頼・唆すことを禁じ、国が通報・相談の体制や基本方針を作る法案です。衆議院では2026年12月1日に全会一致で可決され、参議院では12月22日に文教科学委員会へ付託されました。</p>
+    <h4>自分の生活にどう関係するか</h4>
+    <table>
+      <tr><th scope="row">誰に</th><td>選手・関係者と、試合を見る人。金額では表せません</td></tr>
+      <tr><th scope="row">いつから</th><td>法案では2027年4月1日から施行するとされています。ただし、まだ成立していません</td></tr>
+      <tr><th scope="row">どう変わる</th><td>不正操作の禁止が法律に書かれ、通報・相談の窓口や、関係省庁の推進会議が作られることになります</td></tr>
+    </table>
+    <h4>賛成・反対の理由（同じ項目で）</h4>
+    <table>
+      <tr><th scope="row">進める側の説明</th><td>衆議院文部科学委員会の説明では、スポーツの公正な環境と、スポーツを行う人の権利・利益を守ることが目的とされています。衆議院本会議は全会一致でした。</td></tr>
+      <tr><th scope="row">反対・慎重な側の説明</th><td>衆議院では反対会派がありませんでした。慎重な意見は、確認した公式記録の中では見つけられていません。理由は、委員会で起草され全会一致で進んだため、反対討論の記録がないためです。</td></tr>
+      <tr><th scope="row">採決の記録</th><td>衆議院本会議は2026年12月1日に全会一致で可決。参議院は文教科学委員会で話し合いが始まる段階です。</td></tr>
+    </table>
+    <h4>分かっていないことと理由</h4>
+    <p>禁止に違反した場合の罰則があるかどうかは、このページではまだ示していません。理由は、条文の該当箇所を確認する作業が終わっていないためです。通報・相談窓口がいつ動き出すかも、成立後の基本方針で決まるため、まだ分かりません。</p>
+    <h4>次に何が起きるか</h4>
+    <p>参議院文教科学委員会で話し合い、採決されれば本会議へ進みます。会期が終わったため、続きは次の国会になります。</p>
+    <p class="note">出典：<a href="https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE390A.htm" target="_blank" rel="noopener">衆議院「議案審議経過情報」衆法第7号 ↗</a>／<a href="https://www.shugiin.go.jp/Internet/itdb_kaigiroku.nsf/html/kaigiroku/009622220261201005.htm" target="_blank" rel="noopener">衆議院文部科学委員会 会議録（2026年12月1日） ↗</a>（2026年12月23日確認）</p>
+  </article>
+
+  <details class="criteria">
+    <summary>このページの更新の仕方</summary>
+    <p>週に1回、基準に当てはまる話題を見直します。選定と要約は、発言内容や数字を含むため、人が数字・固有名詞・出典リンクを確認してから公開します。会議の一覧のような機械的な情報の自動取得とは分け、自動では取り込みません。決まった話題は実施の段階まで置き、その後は議論の一覧（台帳）へ移します。</p>
+    <p>意見を伝えたい時は、<button type="button" class="inline-link" data-go="topicbox">トピック箱</button>や<button type="button" class="inline-link" data-go="participate">政治への関わり方</button>からどうぞ。送るかどうかは、あなたが決めることです。</p>
+  </details>
+  <section class="comments" data-comments="publictopics" aria-label="国民の話題へのコメント"></section>
 </section>
 
 <!-- TOPIC -->
@@ -1212,6 +1321,6 @@
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字と人物は試作サンプルです。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261223-1" defer></script>
+<script src="assets/app.js?v=20261223-2" defer></script>
 </body>
 </html>

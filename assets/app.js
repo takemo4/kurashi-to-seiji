@@ -286,13 +286,13 @@ let PEOPLE = [
   { name: '議員D', prefectureCode: 1, region: '北海道', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
 ];
 
-const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'dietday', 'topic', 'categories', 'category', 'politicians', 'voting', 'records', 'participate', 'topicbox'];
+const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'dietday', 'publictopics', 'topic', 'categories', 'category', 'politicians', 'voting', 'records', 'participate', 'topicbox'];
 const TITLES = {
   home: 'くらしと政治 — 試作', tax: '税金と社会保険料 | くらしと政治',
   housing: '家賃と土地の値段 | くらしと政治', health: '医療費の負担割合 | くらしと政治',
   ledger: '国会の議論の一覧（台帳・試作） | くらしと政治', voting: '投票の仕組み | くらしと政治', topic: 'トピック | くらしと政治',
   categories: '生活テーマ12分類 | くらしと政治', category: '生活テーマ | くらしと政治',
-  politicians: '政治家一覧 | くらしと政治', records: '裁判と公式記録で確かめる | くらしと政治', participate: '政治への関わり方 | くらしと政治', dietday: '国会の1日（中継と要約） | くらしと政治', topicbox: 'トピック箱 | くらしと政治',
+  politicians: '政治家一覧 | くらしと政治', records: '裁判と公式記録で確かめる | くらしと政治', participate: '政治への関わり方 | くらしと政治', dietday: '国会の1日（中継と要約） | くらしと政治', publictopics: '国民の話題 | くらしと政治', topicbox: 'トピック箱 | くらしと政治',
 };
 
 const $ = (id) => document.getElementById(id);
