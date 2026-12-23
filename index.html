@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261222-1">
+<link rel="stylesheet" href="assets/styles.css?v=20261223-1">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -20,6 +20,7 @@
   <nav id="siteNav" aria-label="主な画面">
     <button type="button" data-view="home" aria-current="page">トップ</button>
     <button type="button" data-view="ledger">国会の議論の一覧</button>
+    <button type="button" data-view="dietday">国会の1日</button>
     <button type="button" data-view="categories">生活テーマ</button>
     <button type="button" data-view="records">裁判と公式記録</button>
     <button type="button" data-view="participate">政治への関わり方</button>
@@ -158,6 +159,15 @@
         <span class="body"><h3>国会の議論の一覧を見る</h3>
         <span class="impact">分類や状態で絞れます。今はサンプル12件だけです。</span><span class="meta">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</span></span>
       <span class="card-open" aria-hidden="true">→</span></button>
+      <div class="diet-live-home">
+        <h3>国会を、そのまま見る</h3>
+        <p class="note">会議が開かれている間は、衆議院・参議院の公式中継で生で見られます。終わった会議の映像も同じ入口にあります。</p>
+        <div class="guide-links">
+          <a class="detail-link" href="https://www.shugiintv.go.jp/" target="_blank" rel="noopener">衆議院インターネット審議中継（公式）↗</a>
+          <a class="detail-link" href="https://www.webtv.sangiin.go.jp/webtv/" target="_blank" rel="noopener">参議院インターネット審議中継（公式）↗</a>
+          <button type="button" class="detail-link" data-go="dietday">国会の1日：会議ごとの要約と記録 →</button>
+        </div>
+      </div>
       <button type="button" class="shortcut-link" data-scroll-home="homeCategories">生活テーマ12分類へ ↓</button>
     </div>
 
@@ -389,6 +399,29 @@
     <p class="note">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</p>
   </details>
   <section class="comments" data-comments="ledger" aria-label="議論の一覧へのコメント"></section>
+</section>
+
+<!-- DIET DAY -->
+<section id="view-dietday" class="view">
+  <button type="button" class="back" data-go="home">← トップへ</button>
+  <p class="section-label">国会を見る</p>
+  <h2 class="page-title">国会の1日：<wbr>中継と、会議ごとの要約</h2>
+  <p>その日に開かれた会議（本会議＝議員全員が集まる会議、委員会＝分野ごとの小さい会議）を、1日分ずつ並べます。今開いている会議は公式中継でそのまま見られます。要約は、会議録が公開されてから付けます。</p>
+  <div class="section-head"><h3>今開いている会議を見る（公式中継）</h3><span class="rule" aria-hidden="true"></span></div>
+  <div class="guide-links">
+    <a class="detail-link" href="https://www.shugiintv.go.jp/" target="_blank" rel="noopener">衆議院インターネット審議中継（公式）↗</a>
+    <a class="detail-link" href="https://www.webtv.sangiin.go.jp/webtv/" target="_blank" rel="noopener">参議院インターネット審議中継（公式）↗</a>
+  </div>
+  <p class="note">会議が開かれていない日や時間は、生中継はありません。終わった会議の映像も、同じ公式入口から見られます（2026年12月23日確認）。</p>
+  <div class="section-head"><h3>会議ごとの要約（1日分）</h3><span class="rule" aria-hidden="true"></span></div>
+  <p class="note" id="dietDayFreshness">会議録の収録状況を確認しています。</p>
+  <div id="dietDayList"></div>
+  <details class="criteria">
+    <summary>要約の付け方と、分かっていないこと</summary>
+    <p>要約はAIが公式の会議録だけを材料に作り、「AI作成」と作成日を付けます。発言の内容や数字が変わるものなので、公開前に人が数字・固有名詞・出典リンクを確認します。確認が終わっていない会議は「要約はまだありません」と理由を書きます。推測で埋めることはしません。</p>
+    <p>速報ではありません。理由は、会議録が公開まで時間がかかるためです。その日の様子をすぐ見たい時は、上の公式中継を使ってください。要約は「後から1日分をまとめて読む」ためのものです。</p>
+    <p>出典：<a href="https://kokkai.ndl.go.jp/" target="_blank" rel="noopener">国会会議録検索システム（国立国会図書館）↗</a>。会議の一覧は毎日自動で取得しています（会議名・日付・原文リンクだけ。発言本文は保存しません）。</p>
+  </details>
 </section>
 
 <!-- TOPIC -->
@@ -1179,6 +1212,6 @@
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字と人物は試作サンプルです。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261222-1" defer></script>
+<script src="assets/app.js?v=20261223-1" defer></script>
 </body>
 </html>
