@@ -1016,3 +1016,12 @@ input[type=range]{margin:0}
 .stage-line span+span::before{content:"→";margin:0 5px;color:var(--muted);font-weight:400}
 .stage-line .done{color:var(--ink)}
 .stage-line .now{color:var(--accent-deep);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* 国会の1日・中継入口（線だけ、影・枠なし） */
+.diet-live-home{border-top:2px solid var(--line);margin-top:18px;padding-top:14px;min-width:0}
+.diet-live-home h3{margin:0 0 6px;font-size:19px}
+.diet-day{border-top:2px solid var(--line);margin-top:20px;padding-top:12px;min-width:0}
+.diet-day h4{margin:0 0 8px;font-size:20px}
+.diet-meeting{border-top:1px solid var(--line);padding:12px 0;min-width:0;overflow-wrap:anywhere}
+.diet-meeting-name{font-weight:800;margin:0 0 4px}
+.diet-meeting .plain-list{margin:6px 0}

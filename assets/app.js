@@ -286,13 +286,13 @@ let PEOPLE = [
   { name: '議員D', prefectureCode: 1, region: '北海道', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
 ];
 
-const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'topic', 'categories', 'category', 'politicians', 'voting', 'records', 'participate', 'topicbox'];
+const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'dietday', 'topic', 'categories', 'category', 'politicians', 'voting', 'records', 'participate', 'topicbox'];
 const TITLES = {
   home: 'くらしと政治 — 試作', tax: '税金と社会保険料 | くらしと政治',
   housing: '家賃と土地の値段 | くらしと政治', health: '医療費の負担割合 | くらしと政治',
   ledger: '国会の議論の一覧（台帳・試作） | くらしと政治', voting: '投票の仕組み | くらしと政治', topic: 'トピック | くらしと政治',
   categories: '生活テーマ12分類 | くらしと政治', category: '生活テーマ | くらしと政治',
-  politicians: '政治家一覧 | くらしと政治', records: '裁判と公式記録で確かめる | くらしと政治', participate: '政治への関わり方 | くらしと政治', topicbox: 'トピック箱 | くらしと政治',
+  politicians: '政治家一覧 | くらしと政治', records: '裁判と公式記録で確かめる | くらしと政治', participate: '政治への関わり方 | くらしと政治', dietday: '国会の1日（中継と要約） | くらしと政治', topicbox: 'トピック箱 | くらしと政治',
 };
 
 const $ = (id) => document.getElementById(id);
@@ -388,6 +388,93 @@ function mountComments() {
   });
 }
 
+
+/* --- 国会の1日（中継リンクと会議ごとの要約） ---
+   会議一覧は Update data が毎日取得する data/diet-meetings.json（メタデータのみ）。
+   要約は発言内容を含むため自動マージ対象にせず、人の確認を通したものだけを
+   data/diet-summaries.json（meeting_url をキー）に置く設計。確認前は理由つきで
+   「要約はまだありません」と表示する。取得できない時は、2026-12-23に公式APIで
+   確認した実データの抜粋を表示し、その旨を明記する。 */
+const DIET_LIVE_URL = {
+  '衆議院': 'https://www.shugiintv.go.jp/',
+  '参議院': 'https://www.webtv.sangiin.go.jp/webtv/',
+};
+const DIET_DAY_FALLBACK = {
+  fetched_at: '2026-12-23T00:00:00+09:00',
+  meetings: [
+    { session: 222, house: '衆議院', meeting: '本会議', issue: '第12号', date: '2026-12-11', meeting_url: 'https://kokkai.ndl.go.jp/txt/122205254X01220261211' },
+    { session: 222, house: '衆議院', meeting: '議院運営委員会', issue: '第12号', date: '2026-12-11', meeting_url: 'https://kokkai.ndl.go.jp/txt/122204024X01220261211' },
+    { session: 222, house: '参議院', meeting: '決算委員会', issue: '第1号', date: '2026-12-11', meeting_url: 'https://kokkai.ndl.go.jp/txt/122214103X00120261211' },
+  ],
+};
+/* 要約の例。AIが公式会議録から作成し、人の確認はまだ（試作の形を示す）。
+   本番では data/diet-summaries.json の確認済み要約だけを表示する。 */
+const DIET_SUMMARY_EXAMPLES = {
+  'https://kokkai.ndl.go.jp/txt/122205254X01220261211': {
+    created: '2026年12月23日', checked: false,
+    points: [
+      '案件は1件だけ：国会の会期を12月13日から23日まで11日間延ばすかどうか。',
+      '賛成と反対の討論のあと採決し、起立多数で11日間の延長が決まりました。',
+      '午後10時32分に開き、午後10時53分に終わりました。',
+    ],
+    unknown: '起立採決のため、賛成・反対の正確な人数は会議録からは分かりません。',
+  },
+};
+let dietDayLoaded = false;
+async function renderDietDay() {
+  const list = $('dietDayList');
+  const fresh = $('dietDayFreshness');
+  if (!list || dietDayLoaded) return;
+  dietDayLoaded = true;
+  let data = null;
+  let summaries = {};
+  try {
+    const res = await fetch('data/diet-meetings.json', { signal: AbortSignal.timeout(4000) });
+    if (res.ok) data = await res.json();
+  } catch (e) { /* 取得できない時は確認済み抜粋を表示する */ }
+  try {
+    const res = await fetch('data/diet-summaries.json', { signal: AbortSignal.timeout(4000) });
+    if (res.ok) summaries = (await res.json()).summaries || {};
+  } catch (e) { /* 要約ファイルがなければ全件「まだありません」 */ }
+  const isFallback = !data || !Array.isArray(data.meetings) || !data.meetings.length;
+  if (isFallback) data = DIET_DAY_FALLBACK;
+  const meetings = [...data.meetings].sort((a, b) =>
+    (a.date < b.date ? 1 : a.date > b.date ? -1 : 0) ||
+    ((a.meeting === '本会議' ? 0 : 1) - (b.meeting === '本会議' ? 0 : 1)));
+  const latest = meetings[0].date;
+  const today = new Date();
+  const lagDays = Math.max(0, Math.round(
+    (new Date(today.getFullYear(), today.getMonth(), today.getDate()) - new Date(latest + 'T00:00:00')) / 86400000));
+  fresh.textContent = '会議録に収録済みの最新は' + fmtDate(latest) + 'の会議です（今日から' + lagDays + '日前）。' +
+    '理由は、会議録が公開まで時間がかかるためです。その日の様子は上の公式中継で見てください。' +
+    (isFallback ? '自動取得した一覧をまだ読み込めていないため、2026年12月23日に公式APIで確認した抜粋を表示しています。' : '');
+  const byDate = new Map();
+  for (const m of meetings) {
+    if (!byDate.has(m.date)) byDate.set(m.date, []);
+    byDate.get(m.date).push(m);
+  }
+  const days = [...byDate.entries()].slice(0, 3);
+  list.innerHTML = days.map(([date, items]) =>
+    '<div class="diet-day"><h4>' + fmtDate(date) + 'の会議（' + items.length + '件）</h4>' +
+    items.map((m) => {
+      const sum = summaries[m.meeting_url] || DIET_SUMMARY_EXAMPLES[m.meeting_url];
+      const live = DIET_LIVE_URL[m.house];
+      return '<article class="diet-meeting">' +
+        '<p class="diet-meeting-name">' + esc(m.house || '') + '　' + esc(m.meeting || '') +
+        (m.issue ? '（' + esc(m.issue) + '）' : '') + '</p>' +
+        (sum
+          ? '<p class="note">要約（AI作成・' + esc(sum.created || '') + (sum.checked ? '・確認済み' : '・人の確認はまだ') + '）</p>' +
+            '<ul class="plain-list">' + sum.points.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
+            (sum.unknown ? '<p class="note">分からないこと：' + esc(sum.unknown) + '</p>' : '')
+          : '<p class="note">要約はまだありません。理由は、要約は会議録の公開後に作り、公開前に人が数字・固有名詞・出典を確認するためです。</p>') +
+        '<div class="guide-links">' +
+        (m.meeting_url ? '<a class="detail-link" href="' + esc(m.meeting_url) + '" target="_blank" rel="noopener">会議録の原文 ↗</a>' : '') +
+        (live ? '<a class="detail-link" href="' + live + '" target="_blank" rel="noopener">' + esc(m.house) + 'の中継・過去の映像（公式）↗</a>' : '') +
+        '</div></article>';
+    }).join('') + '</div>').join('') +
+    '<p class="note">出典：国会会議録検索システム（国立国会図書館）の公式API。表示は直近3日分です。それより前は公式サイトで探せます。</p>';
+}
+
 /* --- 画面遷移（ハッシュで深いリンクと戻るボタンに対応） ---
    #topic/topic-seats 、#category/11 のように対象IDも持てる。旧 #diet は台帳を表示する。 */
 let currentTopicId = null;
@@ -415,6 +502,7 @@ function go(name, { focus = true, param = null, push = true } = {}) {
     param = String(currentCategoryIndex + 1);
     renderCategory(currentCategoryIndex);
   }
+  if (name === 'dietday') renderDietDay();
   document.querySelectorAll('.view').forEach((v) =>
     v.classList.toggle('active', v.id === 'view-' + name));
   document.querySelectorAll('#siteNav button[data-view]').forEach((b) => {
@@ -1320,8 +1408,10 @@ applyPeopleFilter();
 /* --- データ層: API → JSON → 内蔵サンプルの順に読む ---
    バックエンド（server/server.mjs）があればAPIから、静的配信では
    data/*.json から読み、どちらも読めなければ内蔵サンプルで表示する。
-   APIの場所は index.html の meta[name=kurashi-api-base] で指定する
-   （空なら同一オリジンの /api/v1 を試す）。個人の入力は送らない。 */
+   APIの場所は index.html の meta[name=kurashi-api-base] で指定する。
+   metaが空の公開サイト（静的配信）ではAPIを試さない。試すと404を
+   4回往復し、回線の遅い人ほど表示が遅れるため。手元の開発サーバー
+   （localhost）だけは同一オリジンの /api/v1 を試す。個人の入力は送らない。 */
 async function loadExternalData() {
   if (!/^https?:$/.test(location.protocol)) return;
   const meta = document.querySelector('meta[name="kurashi-api-base"]');
