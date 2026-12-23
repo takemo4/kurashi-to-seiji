@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20",
+  "version": "2026-12-23",
   "note": "数字と計算式の台帳。フロントの計算はこの値を読む（読めない時は app.js 内の同じ値を使う）。値の変更は、公式出典を確認した人がこのファイルと変更履歴を更新する。自動取得で計算式を書き換えない理由は docs/numbers-ledger.md に書く。",
   "parameters": {
     "health_insurance_employee_rate": 0.04925,
@@ -158,20 +158,24 @@
       "item": "雇用保険料率（一般の事業）労働者負担",
       "value": "0.5%（5/1,000）",
       "unit": "%",
-      "assumptions": "一般の事業。農林水産・清酒製造と建設は率が違う",
-      "source_name": "厚生労働省 令和8年度の雇用保険料率について",
-      "source_url": "https://jsite.mhlw.go.jp/yamagata-roudoukyoku/koyouhoken-20260316.html",
+      "assumptions": "一般の事業、2026年4月1日〜2027年3月31日適用。農林水産・清酒製造と建設は労働者負担6/1,000",
+      "source_name": "厚生労働省「令和8（2026）年度 雇用保険料率のご案内」",
+      "source_url": "https://www.mhlw.go.jp/content/12600000/001672913.pdf",
       "source_update_frequency": "年1回（4月1日適用）",
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-23",
       "next_check": "2027-03",
       "formula_location": "data/numbers.json parameters.employment_insurance_employee_rate → assets/app.js calcTax",
       "history": [
         {
           "date": "2026-12-20",
           "change": "令和8年度・一般の事業5/1,000を確認して台帳化"
+        },
+        {
+          "date": "2026-12-23",
+          "change": "出典を山形労働局ページから厚生労働省本省のリーフレットPDFへ置き換え。本文で一般の事業5/1,000・適用期間を確認"
         }
       ],
-      "source_hash": "700b3507c8098717"
+      "source_hash": "74f5ba9a8865ea2c"
     },
     {
       "id": "income_tax_brackets",
@@ -352,6 +356,86 @@
         }
       ],
       "source_hash": "7ebb5bb0114a965b"
+    },
+    {
+      "id": "childcare_system",
+      "item": "保育園・幼稚園・認定こども園の仕組み（認定・利用調整・保育料）",
+      "value": "1号・2号・3号認定、保育標準時間は最長11時間・短時間は最長8時間、2号・3号は市町村が利用調整、保育料は国の上限の範囲内で市町村が定める",
+      "unit": "制度説明",
+      "assumptions": "実際に使える施設・申込時期・保育料・選考基準は市町村ごとに違うため全国一律の値として書かない",
+      "source_name": "こども家庭庁「よくわかる『子ども・子育て支援新制度』」",
+      "source_url": "https://www.cfa.go.jp/policies/kokoseido/sukusuku",
+      "source_update_frequency": "年1回（年度替わり前）＋資料更新時",
+      "last_checked": "2026-12-23",
+      "next_check": "2027-03",
+      "formula_location": "assets/app.js 保育園と学校ガイド（出典リンク追加は画面担当）",
+      "history": [
+        {
+          "date": "2026-12-23",
+          "change": "一次確認して台帳化。画面の「出典はまだ付けられていません」は差し替え対象"
+        }
+      ],
+      "source_hash": "ee99619b15df3e9f"
+    },
+    {
+      "id": "childcare_free",
+      "item": "幼児教育・保育の無償化の上限額",
+      "value": "3〜5歳児クラス無料（制度対象外の幼稚園は月額2.8万円まで）、0〜2歳児クラスは住民税非課税世帯無料、預かり保育は最大月額1.23万円、認可外は3〜5歳月額4.03万円まで・0〜2歳（住民税非課税世帯）月額4.57万円まで",
+      "unit": "円/月",
+      "assumptions": "令和8年10月27日掲載資料を更新したページによる。保育の必要性の認定等の条件付き。通園送迎費・食材料費・行事費は原則保護者負担。旧「概要」ページの金額（2.57万円等）と混ぜない",
+      "source_name": "こども家庭庁「幼児教育・保育の無償化について」",
+      "source_url": "https://www.cfa.go.jp/policies/kokoseido/mushouka/about",
+      "source_update_frequency": "年1回＋資料更新時",
+      "last_checked": "2026-12-23",
+      "next_check": "2027-03",
+      "formula_location": "未表示（載せる場合は条件と時点を金額のそばに置く）",
+      "history": [
+        {
+          "date": "2026-12-23",
+          "change": "一次確認して台帳化"
+        }
+      ],
+      "source_hash": "1da10a7594fa721c"
+    },
+    {
+      "id": "student_income_wall",
+      "item": "学生・パートの社会保険の扶養・加入の境目（年収の壁）",
+      "value": "19歳以上23歳未満（配偶者を除く）の被扶養者の年間収入要件は150万円未満。月額8.8万円（年収約106万円）の賃金要件は2026年10月に撤廃、企業規模要件は段階的に縮小・撤廃",
+      "unit": "円",
+      "assumptions": "社会保険（扶養・加入）の壁のみ。所得税・住民税の壁は別の制度で、この出典では確認できていない",
+      "source_name": "厚生労働省「『年収の壁』への対応」",
+      "source_url": "https://www.mhlw.go.jp/stf/taiou_001_00002.html",
+      "source_update_frequency": "年1回＋制度改正時",
+      "last_checked": "2026-12-23",
+      "next_check": "2027-04",
+      "formula_location": "index.html 学生・パートパネル（リンク追加は画面担当）",
+      "history": [
+        {
+          "date": "2026-12-23",
+          "change": "一次確認して台帳化。画面の「リンクはまだ付けていません」は差し替え対象"
+        }
+      ],
+      "source_hash": "3d32e21d68b1c56d"
+    },
+    {
+      "id": "childcare_care_leave",
+      "item": "育児・介護で休む制度の公式案内",
+      "value": "育児休業・産後パパ育休・介護休業・子の看護等休暇・介護休暇等の制度解説（令和7年12月作成）",
+      "unit": "制度説明",
+      "assumptions": "育児休業給付・介護休業給付の支給額をまとめた本省の単一ページは特定できていないため、給付額は固定表示しない。手続きは勤務先・ハローワークへ",
+      "source_name": "厚生労働省「育児・介護休業法のあらまし」",
+      "source_url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/000103504.html",
+      "source_update_frequency": "年1回＋法改正時",
+      "last_checked": "2026-12-23",
+      "next_check": "2027-04",
+      "formula_location": "介護パネル（リンク追加は画面担当）",
+      "history": [
+        {
+          "date": "2026-12-23",
+          "change": "一次確認して台帳化"
+        }
+      ],
+      "source_hash": "743ebea380ac5eef"
     }
   ],
   "national_budget_2026": {
