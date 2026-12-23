@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-12-22T05:09:23.946Z",
+  "fetched_at": "2026-12-23T04:08:20.585Z",
   "range": {
-    "from": "2026-12-01",
-    "until": "2026-12-22"
+    "from": "2026-12-02",
+    "until": "2026-12-23"
   },
   "source": "国会会議録検索システム（国立国会図書館）",
   "source_url": "https://kokkai.ndl.go.jp/",
-  "count": 17,
+  "count": 16,
   "meetings": [
     {
       "session": 222,
@@ -15,14 +15,6 @@
       "issue": "第12号",
       "date": "2026-12-11",
       "meeting_url": "https://kokkai.ndl.go.jp/txt/122205254X01220261211"
-    },
-    {
-      "session": 222,
-      "house": "衆議院",
-      "meeting": "本会議",
-      "issue": "第11号",
-      "date": "2026-12-01",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205254X01120261201"
     },
     {
       "session": 222,
@@ -42,11 +34,11 @@
     },
     {
       "session": 222,
-      "house": "参議院",
-      "meeting": "外交防衛委員会",
-      "issue": "第7号",
-      "date": "2026-12-01",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122213950X00720261201"
+      "house": "衆議院",
+      "meeting": "外務委員会",
+      "issue": "第4号",
+      "date": "2026-12-02",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122203968X00420261202"
     },
     {
       "session": 222,
@@ -63,14 +55,6 @@
       "issue": "第9号",
       "date": "2026-12-02",
       "meeting_url": "https://kokkai.ndl.go.jp/txt/122214024X00920261202"
-    },
-    {
-      "session": 222,
-      "house": "衆議院",
-      "meeting": "議院運営委員会",
-      "issue": "第11号",
-      "date": "2026-12-01",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122204024X01120261201"
     },
     {
       "session": 222,
@@ -100,17 +84,17 @@
       "session": 222,
       "house": "参議院",
       "meeting": "経済産業委員会",
-      "issue": "第8号",
-      "date": "2026-12-03",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214080X00820261203"
+      "issue": "第9号",
+      "date": "2026-12-08",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214080X00920261208"
     },
     {
       "session": 222,
       "house": "参議院",
       "meeting": "経済産業委員会",
-      "issue": "第7号",
-      "date": "2026-12-01",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214080X00720261201"
+      "issue": "第8号",
+      "date": "2026-12-03",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214080X00820261203"
     },
     {
       "session": 222,
@@ -130,19 +114,27 @@
     },
     {
       "session": 222,
+      "house": "参議院",
+      "meeting": "総務委員会",
+      "issue": "第5号",
+      "date": "2026-12-08",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214601X00520261208"
+    },
+    {
+      "session": 222,
       "house": "衆議院",
-      "meeting": "文部科学委員会",
+      "meeting": "法務委員会",
       "issue": "第6号",
       "date": "2026-12-04",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205124X00620261204"
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205206X00620261204"
     },
     {
       "session": 222,
       "house": "衆議院",
       "meeting": "文部科学委員会",
-      "issue": "第5号",
-      "date": "2026-12-01",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205124X00520261201"
+      "issue": "第6号",
+      "date": "2026-12-04",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205124X00620261204"
     }
   ]
 }
