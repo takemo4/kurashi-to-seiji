@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261223-3">
+<link rel="stylesheet" href="assets/styles.css?v=20261223-4">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -36,7 +36,7 @@
   <div class="hero">
     <div>
       <p class="section-label">試作・数字はサンプル</p>
-      <p class="note sample-reason">国会や省庁の公式情報とまだつながっていない部分があるため、つながっていない数字と人物は形を示すサンプルです。理由は各ページに書きます。</p>
+      <p class="note sample-reason">公式情報とつながっていない数字と人物は、形を示すサンプルです。理由は各ページに書きます。</p>
       <h1>政治は、あなたの<br class="br-small"><span class="hl">生活</span>の<br class="br-mid">どこに<br class="br-small"><span class="hl-coral">触れている？</span></h1>
     </div>
     <figure class="hero-art">
@@ -63,7 +63,7 @@
       <label for="homeIncome"><b>年収</b>　<span id="homeIncomeLabel">420万円</span></label>
       <input id="homeIncome" type="range" min="150" max="1200" step="10" value="420">
       <div class="range-ends" aria-hidden="true"><span>150万円</span><span>1,200万円</span></div>
-      <p class="permission-note">自分の年収でなくても大丈夫です。家族のうち1人分の年収で動かしてみてください。父母の合計ではありません。扶養家族がいる人の税金は、この独身・扶養なしの概算より下がることがあるため、家の実額ではありません。</p>
+      <p class="permission-note">自分の年収でなくても大丈夫です。家族のうち1人分で動かしてみてください。扶養家族がいる家では、この概算より下がることがあります。</p>
       <div class="home-sim-result" aria-live="polite">
         <span>税金と社会保険料（概算）</span>
         <strong id="homeTotalPay">年 約87万円</strong>
@@ -435,7 +435,12 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">今、決まりかけていること</p>
   <h2 class="page-title">国民の話題</h2>
-  <p>話題になっている法案を、生活の言葉でまとめます。報道の量やSNSの盛り上がりでは選びません。下の基準に当てはまるものを、週に1回見直して最大5件まで置きます。並び順は人気順でも重要さの順位でもなく、決まる時期が近いものからです。</p>
+  <p>話題になっている法案を、生活の言葉でまとめます。報道の量やSNSの盛り上がりでは選びません。並び順は、決まる時期が近いものからです。</p>
+  <nav class="page-toc" aria-label="このページの話題">
+    <button type="button" data-scroll-home="ptFood">食品の消費税が2年間だけ1%に ↓</button>
+    <button type="button" data-scroll-home="ptElection">衆議院議員の人数が465人から434人に ↓</button>
+    <button type="button" data-scroll-home="ptSports">スポーツの試合操作を禁じる ↓</button>
+  </nav>
   <details class="criteria">
     <summary>選び方の基準（選定基準）↓</summary>
     <p>次の4つのうち、原則として2つ以上に当てはまるものを候補にします。①生活への影響の範囲が広い、または一部の人の生活が大きく変わる　②決まる時期が近い、または決まったばかりで実施の準備が始まる　③賛成と反対で意見が分かれていることが、公式の採決や討論で確認できる　④分類の偏りを避ける（お金だけでなく、選挙の仕組みや安全なども候補に入れる）。</p>
@@ -632,6 +637,16 @@
     <div><dt>執行猶予</dt><dd>有罪でも、決められた期間を問題なく過ごせば刑務所に入らなくてよい仕組み。</dd></div>
   </dl></details>
   <p class="note">どの政党の人でも同じ基準で選びます。そのため、長く政権を担ってきた政党の事例が多くなります。対象は原則として最近15年の代表的な事例で、古い事例は「昔の事例」と書きます。全部は載せていません。理由は、基準に合う事例が多く、全部を確認する作業が終わっていないからです。最終確認日：2026年12月20日。</p>
+  <nav class="page-toc" aria-label="このページのテーマ">
+    <button type="button" data-scroll-home="recordsTheme1">政治のお金 ↓</button>
+    <button type="button" data-scroll-home="recordsTheme2">選挙とお金 ↓</button>
+    <button type="button" data-scroll-home="recordsTheme3">立場と得 ↓</button>
+    <button type="button" data-scroll-home="recordsTheme4">国の記録 ↓</button>
+    <button type="button" data-scroll-home="recordsTheme5">税金の使い道 ↓</button>
+    <button type="button" data-scroll-home="recordsTheme6">宗教団体と政治 ↓</button>
+    <button type="button" data-scroll-home="recordsTheme7">議員の子ども ↓</button>
+    <button type="button" data-scroll-home="recordsTheme8">説明と責任 ↓</button>
+  </nav>
 
   <section class="records-theme" aria-labelledby="recordsTheme1">
     <h3 id="recordsTheme1">1. 政治のお金に、不正は本当にあるのか</h3>
@@ -1330,6 +1345,6 @@
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字と人物は試作サンプルです。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261223-3" defer></script>
+<script src="assets/app.js?v=20261223-4" defer></script>
 </body>
 </html>
