@@ -205,3 +205,35 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
     process.exit(1);
   }
 }
+
+/* --- e-Gov法令API: 直近に公布された法律の検証 ---
+   メタデータのみ。出典・公布日・施行日の確定/未確定の区別が
+   揃わないものは公開しない（data/schema/laws-recent.schema.json）。 */
+{
+  const errs = [];
+  try {
+    const d = JSON.parse(await readFile(new URL('../data/laws-recent.json', import.meta.url), 'utf8'));
+    if (!d.source_url || !/^https:\/\//.test(d.source_url)) errs.push('laws-recent source_url がありません');
+    if (!d.fetched_at) errs.push('laws-recent fetched_at がありません');
+    if (!Array.isArray(d.laws)) errs.push('laws-recent laws が配列ではありません');
+    else {
+      if (d.count !== d.laws.length) errs.push(`laws-recent count ${d.count} と件数 ${d.laws.length} が合いません`);
+      for (const law of d.laws) {
+        const where = `laws-recent ${law.law_id ?? '(idなし)'}`;
+        if (!law.law_id || !law.title || !law.law_num) errs.push(`${where} 法令ID・題名・法律番号の欠落`);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(law.promulgation_date ?? '')) errs.push(`${where} promulgation_date が日付ではありません`);
+        if (law.enforcement_date !== null && !/^\d{4}-\d{2}-\d{2}$/.test(law.enforcement_date ?? '')) errs.push(`${where} enforcement_date が日付ではありません`);
+        if (typeof law.enforcement_date_confirmed !== 'boolean') errs.push(`${where} enforcement_date_confirmed がありません`);
+        if (law.enforcement_comment && law.enforcement_date_confirmed) errs.push(`${where} 施行日に注記があるのに確定扱いになっています`);
+        if (!/^https:\/\/laws\.e-gov\.go\.jp\/law\//.test(law.source_url ?? '')) errs.push(`${where} source_url がe-Gov原文ではありません`);
+      }
+    }
+    console.log(`公布された法律の検証OK（${d.laws?.length ?? 0}件、取得 ${d.fetched_at ?? '不明'}）`);
+  } catch (e) {
+    if (e.code !== 'ENOENT') errs.push(`data/laws-recent.json が読めません: ${e.message}`);
+  }
+  if (errs.length) {
+    console.error('法令データの検証で止めました:\n- ' + errs.join('\n- '));
+    process.exit(1);
+  }
+}

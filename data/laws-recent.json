@@ -1,0 +1,73 @@
+{
+  "fetched_at": "2026-12-23T14:59:25.071Z",
+  "range": {
+    "from": "2026-10-24",
+    "until": "2026-12-23"
+  },
+  "source": "e-Gov法令検索（デジタル庁）法令API",
+  "source_url": "https://laws.e-gov.go.jp/",
+  "note": "直近に公布された新しい法律のメタデータのみ。本文は保存せず原文へ案内する。施行日はe-Govの版の施行日で、一部施行・段階施行の全体の実施時期とは限らない。施行日に注記があるものは確定日ではない。既存法令の改正はこの一覧には入らない（改正の追跡は法令ごとの改正履歴で別途行う）。",
+  "count": 5,
+  "laws": [
+    {
+      "law_id": "508AC0000000097",
+      "title": "法人等の実質的支配者に係る情報の把握等に関する法律",
+      "law_num": "令和八年法律第九十七号",
+      "category": "刑事",
+      "promulgation_date": "2026-12-18",
+      "enforcement_date": "2026-12-18",
+      "enforcement_date_confirmed": true,
+      "enforcement_comment": null,
+      "revision_status": "CurrentEnforced",
+      "source_url": "https://laws.e-gov.go.jp/law/508AC0000000097"
+    },
+    {
+      "law_id": "508AC0000000102",
+      "title": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律",
+      "law_num": "令和八年法律第百二号",
+      "category": "国税",
+      "promulgation_date": "2026-12-18",
+      "enforcement_date": "2026-12-18",
+      "enforcement_date_confirmed": true,
+      "enforcement_comment": null,
+      "revision_status": "CurrentEnforced",
+      "source_url": "https://laws.e-gov.go.jp/law/508AC0000000102"
+    },
+    {
+      "law_id": "508AC0000000092",
+      "title": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律",
+      "law_num": "令和八年法律第九十二号",
+      "category": "鉱業",
+      "promulgation_date": "2026-12-09",
+      "enforcement_date": "2026-12-09",
+      "enforcement_date_confirmed": true,
+      "enforcement_comment": null,
+      "revision_status": "CurrentEnforced",
+      "source_url": "https://laws.e-gov.go.jp/law/508AC0000000092"
+    },
+    {
+      "law_id": "508AC0000000093",
+      "title": "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法",
+      "law_num": "令和八年法律第九十三号",
+      "category": "海運",
+      "promulgation_date": "2026-12-09",
+      "enforcement_date": "2027-03-08",
+      "enforcement_date_confirmed": false,
+      "enforcement_comment": "公布の日から起算して三月を超えない範囲内において政令で定める日",
+      "revision_status": "UnEnforced",
+      "source_url": "https://laws.e-gov.go.jp/law/508AC0000000093"
+    },
+    {
+      "law_id": "508AC0000000083",
+      "title": "地方公共団体の議会の議員及び長の選挙期日等の臨時特例に関する法律",
+      "law_num": "令和八年法律第八十三号",
+      "category": "地方自治",
+      "promulgation_date": "2026-11-18",
+      "enforcement_date": "2026-11-18",
+      "enforcement_date_confirmed": true,
+      "enforcement_comment": null,
+      "revision_status": "CurrentEnforced",
+      "source_url": "https://laws.e-gov.go.jp/law/508AC0000000083"
+    }
+  ]
+}
