@@ -108,13 +108,16 @@ async function handleApi(req, res, url) {
   if (req.method === 'GET' && p === '/api/v1/politicians') {
     const data = await readJson('data/politicians.json');
     const pref = url.searchParams.get('prefecture_code');
-    const party = url.searchParams.get('party');
+    const group = url.searchParams.get('group') || url.searchParams.get('party');
+    const house = url.searchParams.get('house');
     const includeProp = url.searchParams.get('include_proportional') === '1';
     let people = data.people;
-    if (party) people = people.filter((x) => x.party === party);
+    if (house) people = people.filter((x) => x.house === house);
+    if (group) people = people.filter((x) => x.group === group);
     if (pref) {
       people = people.filter((x) =>
-        x.prefecture_code === Number(pref) || (includeProp && x.prefecture_code === null));
+        (x.prefecture_codes || []).includes(Number(pref)) ||
+        (includeProp && x.seat_type !== 'district'));
     }
     return sendJson(res, 200, { ...data, people });
   }

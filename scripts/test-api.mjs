@@ -28,11 +28,16 @@ try {
   check('ledger 12件', ledger.items.length === 12);
   const rent = await (await fetch(base + '/api/v1/rent')).json();
   check('rent 47都道府県・サンプル明記', rent.values.length === 47 && rent.is_sample === true);
+  const politicians = await (await fetch(base + '/api/v1/politicians')).json();
+  check('議員は実データで人数が合う',
+    politicians.is_sample === false && politicians.count === politicians.people.length &&
+    politicians.houses.representatives.count + politicians.houses.councillors.count === politicians.count);
   const tokyo = await (await fetch(base + '/api/v1/politicians?prefecture_code=13')).json();
-  check('議員を都道府県で絞れる', tokyo.people.length === 1 && tokyo.people[0].prefecture_code === 13);
+  check('議員を都道府県で絞れる',
+    tokyo.people.length > 0 && tokyo.people.every((x) => x.prefecture_codes.includes(13)));
   const withProp = await (await fetch(
     base + '/api/v1/politicians?prefecture_code=13&include_proportional=1')).json();
-  check('比例代表を含める切替', withProp.people.length === 2);
+  check('比例代表を含める切替', withProp.people.length > tokyo.people.length);
 
   const post = await fetch(base + '/api/v1/comments', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },

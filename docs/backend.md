@@ -20,7 +20,7 @@
   `data/rent-sample.json` / `data/numbers.json` / `data/current.json` と、
   `data/schema/` のJSONスキーマ。`scripts/validate.mjs` が出典・日付・前提を検査する。
 - 最小バックエンド: `server/server.mjs`（依存なし・Node標準のみ）。
-  - `GET /api/v1/health` / `ledger` / `politicians?prefecture_code=&party=&include_proportional=1`
+  - `GET /api/v1/health` / `ledger` / `politicians?prefecture_code=&group=&house=&include_proportional=1`
     / `rent` / `numbers`
   - `GET /api/v1/comments?page_id=`（承認済みだけ公開）
   - `POST /api/v1/comments`（承認待ちで受付。集計・順位・いいねなし、レート制限つき）

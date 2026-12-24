@@ -14,17 +14,18 @@
 
 ## 現在の状態
 
-試作段階です。表示中の数字と人物はサンプルです。本番データに置き換える際は、一次情報と前提条件と更新日を付けます。
+試作段階です。政治家一覧は衆議院・参議院の公式議員一覧の実データ（事実項目のみ、写真・公約なし）です。サンプルの数字や関係図には、その場所に「サンプル」と書きます。
 
 ## 構成
 
 - `index.html` — サイト本体（PCを意識し、スマートフォンにも対応）
-- `assets/styles.css` / `assets/app.js` — 見た目と動き
+- `assets/styles.css` / `assets/app.js` — 見た目と動き（`assets/politicians.js` は政治家ページを開いた時だけ読む）
 - `data/current.json` — 現在扱うテーマと生活の数字（試作データ）
 - `scripts/fetch-diet.mjs` — 国会会議録検索システムの公式APIから会議一覧を取得する
 - `scripts/validate.mjs` — 公開前ゲート。出典・日付・前提が揃わない実データの公開を止める
 - `docs/architecture.md` — 自動化とデータベースの設計メモ（情報源ごとの取得方法、MCPの使い分け、人の判断が残る所）
-- `data/ledger.json` / `data/politicians.json` / `data/rent-sample.json` — 台帳・議員・家賃のデータ（試作。スキーマは `data/schema/`）
+- `data/ledger.json` / `data/rent-sample.json` — 台帳・家賃のデータ（試作。スキーマは `data/schema/`）
+- `data/politicians.json` — 議員の実データ（公式一覧の事実項目、出典・基準日・取得日つき）。更新は `node scripts/fetch-politicians.mjs`（週1回以下、差分はPRで確認）
 - `data/numbers.json` — 数字と計算式の台帳（料率・計算式・公式出典・確認日を1か所で管理。説明は `docs/numbers-ledger.md`）
 - `server/server.mjs` — 最小バックエンド（依存なし）。`npm start` でサイトとAPI（`/api/v1/...`）が動く。設計と段階移行は `docs/backend.md`
 - `scripts/check-sources.mjs` — 公式出典の到達確認と変更検知（月1回、GitHub Actions）。計算式は自動で書き換えず、人が確認する

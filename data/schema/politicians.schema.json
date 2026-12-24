@@ -1,26 +1,187 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "議員データ",
+  "title": "議員データ（実データ・段階1）",
   "type": "object",
-  "required": ["is_sample", "people"],
+  "required": [
+    "is_sample",
+    "fetched_at",
+    "houses",
+    "count",
+    "people"
+  ],
   "properties": {
-    "is_sample": { "type": "boolean" },
-    "note": { "type": "string" },
+    "is_sample": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    },
+    "fetched_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "houses": {
+      "type": "object",
+      "required": [
+        "representatives",
+        "councillors"
+      ],
+      "properties": {
+        "representatives": {
+          "type": "object",
+          "required": [
+            "house",
+            "count",
+            "seats_total",
+            "source_url",
+            "source_as_of"
+          ],
+          "properties": {
+            "house": {
+              "type": "string"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "seats_total": {
+              "type": "integer"
+            },
+            "source_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "source_as_of": {
+              "type": "string",
+              "format": "date"
+            },
+            "term_end": {
+              "type": "string",
+              "format": "date"
+            },
+            "term_end_source_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "term_end_note": {
+              "type": "string"
+            }
+          }
+        },
+        "councillors": {
+          "type": "object",
+          "required": [
+            "house",
+            "count",
+            "seats_total",
+            "source_url",
+            "source_as_of"
+          ],
+          "properties": {
+            "house": {
+              "type": "string"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "seats_total": {
+              "type": "integer"
+            },
+            "source_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "source_as_of": {
+              "type": "string",
+              "format": "date"
+            },
+            "term_end": {
+              "type": "string",
+              "format": "date"
+            },
+            "term_end_source_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "term_end_note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
     "people": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "prefecture_code", "party", "seat", "seat_type"],
+        "required": [
+          "id",
+          "name",
+          "name_kana",
+          "house",
+          "group",
+          "seat_type",
+          "seat_name",
+          "prefecture_codes",
+          "block",
+          "term_end",
+          "profile_url"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "prefecture_code": { "type": ["integer", "null"], "minimum": 1, "maximum": 47 },
-          "party": { "type": "string" },
-          "seat": { "type": "string" },
-          "seat_type": { "enum": ["district", "proportional_block", "proportional_national"] },
-          "pledge_summary": { "type": ["string", "null"] },
-          "source_url": { "type": ["string", "null"], "format": "uri" },
-          "source_date": { "type": ["string", "null"], "format": "date" }
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_kana": {
+            "type": "string"
+          },
+          "house": {
+            "enum": [
+              "衆議院",
+              "参議院"
+            ]
+          },
+          "group": {
+            "type": "string",
+            "description": "会派（公式一覧の略称）。政党名とは一致しない場合がある"
+          },
+          "seat_type": {
+            "enum": [
+              "district",
+              "proportional_block",
+              "proportional_national"
+            ]
+          },
+          "seat_name": {
+            "type": "string"
+          },
+          "prefecture_codes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 47
+            }
+          },
+          "block": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "term_end": {
+            "type": "string",
+            "format": "date"
+          },
+          "profile_url": {
+            "type": "string",
+            "format": "uri"
+          }
         }
       }
     }

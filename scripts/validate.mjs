@@ -61,7 +61,7 @@ async function checkDataFile(rel, check) {
     errors.push(`${rel} is_sample（true/false）がありません`);
     return;
   }
-  if (!parsed.is_sample) {
+  if (!parsed.is_sample && !parsed.houses) {
     const items = parsed.items ?? parsed.people ?? [parsed];
     for (const item of items) {
       const url = item.source_url ?? parsed.source_url;
@@ -82,14 +82,50 @@ await checkDataFile('data/ledger.json', (d) => {
   }
 });
 await checkDataFile('data/politicians.json', (d) => {
-  for (const p of d.people ?? []) {
-    if (p.prefecture_code !== null && (p.prefecture_code < 1 || p.prefecture_code > 47)) {
-      errors.push(`data/politicians.json ${p.id} prefecture_code が範囲外です`);
-    }
-    if (!['district', 'proportional_block', 'proportional_national'].includes(p.seat_type)) {
-      errors.push(`data/politicians.json ${p.id} seat_type が不正です`);
+  // 実データ（段階1）: 人数・出典・基準日・取得日が揃わないものは公開しない。
+  if (d.is_sample) errors.push('data/politicians.json 実データ化済みのため is_sample は false です');
+  if (!d.fetched_at) errors.push('data/politicians.json fetched_at（取得日）がありません');
+  const people = d.people ?? [];
+  if (d.count !== people.length) {
+    errors.push(`data/politicians.json count ${d.count} と人数 ${people.length} が合いません`);
+  }
+  for (const [key, house] of [['representatives', '衆議院'], ['councillors', '参議院']]) {
+    const meta = d.houses?.[key];
+    if (!meta) { errors.push(`data/politicians.json houses.${key} がありません`); continue; }
+    const n = people.filter((x) => x.house === house).length;
+    if (meta.count !== n) errors.push(`data/politicians.json ${house} count ${meta.count} と実数 ${n} が合いません`);
+    if (meta.count > meta.seats_total) errors.push(`data/politicians.json ${house} 人数が定数を超えています`);
+    if (!/^https:\/\//.test(meta.source_url ?? '')) errors.push(`data/politicians.json ${house} source_url がありません`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.source_as_of ?? '')) {
+      errors.push(`data/politicians.json ${house} source_as_of（基準日）がありません`);
     }
   }
+  const ids = new Set();
+  for (const person of people) {
+    const where = `data/politicians.json ${person.id ?? person.name ?? '(不明)'}`;
+    if (!person.id || ids.has(person.id)) errors.push(`${where} id が無いか重複しています`);
+    ids.add(person.id);
+    if (!person.name || !person.name_kana || !person.group || !person.seat_name) {
+      errors.push(`${where} 氏名・読み・会派・選挙区の欠落`);
+    }
+    if (!['衆議院', '参議院'].includes(person.house)) errors.push(`${where} house が不正です`);
+    if (!['district', 'proportional_block', 'proportional_national'].includes(person.seat_type)) {
+      errors.push(`${where} seat_type が不正です`);
+    }
+    const codes = person.prefecture_codes ?? [];
+    if (codes.some((c) => c < 1 || c > 47)) errors.push(`${where} prefecture_codes が範囲外です`);
+    if (person.seat_type === 'district' && !codes.length) errors.push(`${where} 選挙区選出なのに都道府県がありません`);
+    if (person.seat_type !== 'district' && codes.length) errors.push(`${where} 比例代表なのに都道府県が付いています`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(person.term_end ?? '')) errors.push(`${where} term_end（任期満了）がありません`);
+    const host = person.house === '衆議院' ? 'https://www.shugiin.go.jp/' : 'https://www.sangiin.go.jp/';
+    if (!String(person.profile_url ?? '').startsWith(host)) {
+      errors.push(`${where} profile_url が公式サイトではありません`);
+    }
+    if ('photo' in person || 'pledge' in person || 'pledge_summary' in person) {
+      errors.push(`${where} 段階1では写真・公約を持ちません`);
+    }
+  }
+  console.log(`議員データの検証OK（${people.length}人）`);
 });
 await checkDataFile('data/rent-sample.json', (d) => {
   const codes = new Set((d.values ?? []).map((v) => v.prefecture_code));
@@ -183,7 +219,11 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
       if (!/^https:\/\/kokkai\.ndl\.go\.jp\//.test(url)) errs.push(`diet-summaries キーが会議録URLではありません: ${url}`);
       if (!Array.isArray(sum.points) || !sum.points.length || sum.points.length > 5) errs.push(`diet-summaries ${url} points は1〜5件です`);
       if (!sum.created) errs.push(`diet-summaries ${url} created（作成日）がありません`);
-      if (typeof sum.checked !== 'boolean') errs.push(`diet-summaries ${url} checked（人の確認済みか）がありません`);
+      if (typeof sum.checked !== 'boolean') errs.push(`diet-summaries ${url} checked（照合済みか）がありません`);
+      // checked の定義: 書いた担当とは別の担当が原典と照合済み（数字・固有名詞・
+      // 出典・討論者の立場）。照合日と作成者表示が揃わない checked:true は公開しない。
+      if (sum.checked && !sum.checked_at) errs.push(`diet-summaries ${url} checked:true なのに checked_at（照合日）がありません`);
+      if (sum.checked && !sum.created_by) errs.push(`diet-summaries ${url} checked:true なのに created_by がありません`);
       if (!sum.source_url || !/^https:\/\//.test(sum.source_url)) errs.push(`diet-summaries ${url} source_url がありません`);
     }
     console.log(`国会要約の検証OK（${Object.keys(s.summaries ?? {}).length}件）`);
@@ -236,4 +276,19 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
     console.error('法令データの検証で止めました:\n- ' + errs.join('\n- '));
     process.exit(1);
   }
+}
+
+/* --- JSの構文検査 ---
+   遅延読み込みの politicians.js も含め、構文エラーで公開しない。 */
+{
+  const { Script } = await import('node:vm');
+  for (const rel of ['assets/app.js', 'assets/politicians.js']) {
+    try {
+      new Script(await readFile(new URL('../' + rel, import.meta.url), 'utf8'), { filename: rel });
+    } catch (e) {
+      console.error(`検証で止めました: ${rel} の構文エラー: ${e.message}`);
+      process.exit(1);
+    }
+  }
+  console.log('JS構文の検証OK（app.js・politicians.js）');
 }
