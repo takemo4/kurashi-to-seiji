@@ -12,8 +12,22 @@ await cp('assets', '_site/assets', { recursive: true });
 await cp('data', '_site/data', { recursive: true });
 
 let html = await readFile('index.html', 'utf8');
+// 政治家ページの遅延読み込みコードもハッシュ化し、app.js 内の参照を書き換える。
+{
+  const buf = await readFile('assets/politicians.js');
+  const hashed = `politicians.${hash(buf)}.js`;
+  await writeFile(`_site/assets/${hashed}`, buf);
+  await rm('_site/assets/politicians.js', { force: true });
+  const app = await readFile('assets/app.js', 'utf8');
+  const replaced = app.replace(/assets\/politicians\.js(\?v=[^"']*)?/g, `assets/${hashed}`);
+  if (replaced === app) throw new Error('app.js に assets/politicians.js の参照がありません');
+  await writeFile('_site/assets/app.js', replaced);
+  console.log(`assets/politicians.js -> assets/${hashed}`);
+}
 for (const name of ['app.js', 'styles.css']) {
-  const buf = await readFile(`assets/${name}`);
+  const buf = name === 'app.js'
+    ? await readFile('_site/assets/app.js')
+    : await readFile(`assets/${name}`);
   const hashed = name.replace(/(\.\w+)$/, `.${hash(buf)}$1`);
   await writeFile(`_site/assets/${hashed}`, buf);
   await rm(`_site/assets/${name}`, { force: true });
