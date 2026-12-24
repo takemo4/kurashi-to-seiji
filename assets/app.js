@@ -6,7 +6,7 @@
 
 /* 生活テーマ12分類（設計書§1.2）。themes は§1.3の移行表＋新規テーマ。 */
 const CATEGORIES = [
-  { name: 'お金と仕事', sub: 'お給料・税金・年金・会社とお店', view: 'tax',
+  { name: 'お金と仕事', sub: '給料・税金・年金', view: 'tax',
     themes: [
       { id: 'salary', name: 'お給料', kind: 'detail', topicId: 'topic-payroll' },
       { id: 'tax', name: '税金', kind: 'detail', topicId: 'topic-payroll' },
@@ -15,13 +15,13 @@ const CATEGORIES = [
       { id: 'prices', name: '物価と家計', kind: 'prepared' },
       { id: 'national-budget', name: '借金と国のお金（国の予算はどこにいくら配られるか）', kind: 'ledger' },
       { id: 'business', name: '会社とお店を支えるルール', kind: 'prepared' }] },
-  { name: '住まいと暮らし', sub: '家賃・電気・食べもの', view: 'housing',
+  { name: '住まいと暮らし', sub: '家賃・食べもの', view: 'housing',
     themes: [
       { id: 'housing', name: '家賃と住まい', kind: 'ledger' },
       { id: 'utilities', name: '電気・ガス・水道', kind: 'prepared' },
       { id: 'waste', name: 'ゴミとリサイクル', kind: 'prepared' },
       { id: 'food', name: '食べもの（作る人の支援・食料自給を含む）', kind: 'prepared' }] },
-  { name: '健康と安心', sub: '病院・薬・介護・困った時', view: 'health',
+  { name: '健康と安心', sub: '病院・薬・介護', view: 'health',
     themes: [
       { id: 'medical', name: '病院と医療費', kind: 'detail', topicId: 'topic-medical' },
       { id: 'medicine', name: '薬', kind: 'prepared' },
@@ -29,7 +29,7 @@ const CATEGORIES = [
       { id: 'disability', name: '障がいと支援', kind: 'prepared' },
       { id: 'mental-health', name: '心の健康', kind: 'prepared' },
       { id: 'money-trouble', name: 'お金に困った時（使える制度と相談先）', kind: 'prepared' }] },
-  { name: '子育てと教育', sub: '子育てのお金・学校・奨学金・研究と文化',
+  { name: '子育てと教育', sub: '子育て・学校',
     themes: [
       { id: 'child-money', name: '子育てのお金', kind: 'detail', topicId: 'topic-child' },
       { id: 'school', name: '保育園と学校', kind: 'guide', guideId: 'school' },
@@ -52,18 +52,18 @@ const CATEGORIES = [
       { id: 'disaster', name: '地震・台風・水害', kind: 'ledger' },
       { id: 'crime', name: '犯罪と警察', kind: 'prepared' },
       { id: 'consumer', name: '消費者トラブル', kind: 'prepared' }] },
-  { name: 'デジタルと情報', sub: 'スマホ・AI・個人情報',
+  { name: 'デジタルと情報', sub: 'スマホ・個人情報',
     themes: [
       { id: 'mobile', name: 'スマホとネット料金', kind: 'prepared' },
       { id: 'privacy-ai', name: '個人情報とAI', kind: 'prepared' },
       { id: 'mynumber', name: 'マイナンバーと行政手続き', kind: 'prepared' },
       { id: 'news', name: 'ニュースの確かめ方', kind: 'prepared' }] },
-  { name: '環境とエネルギー', sub: '気候・電気を作る方法',
+  { name: '環境とエネルギー', sub: '気候・電気',
     themes: [
       { id: 'climate', name: '気候と暑さ', kind: 'prepared' },
       { id: 'electricity', name: '電気を作る方法', kind: 'prepared' },
       { id: 'pollution', name: '自然と公害', kind: 'prepared' }] },
-  { name: '選挙と参加', sub: '投票・政治への関わり方・自分の選挙区・議員の人数・政治のお金', view: 'politicians',
+  { name: '選挙と参加', sub: '投票・議員・お金', view: 'politicians',
     themes: [
       { id: 'voting', name: '投票', kind: 'guide-page' },
       { id: 'my-district', name: '自分の選挙区の議員', kind: 'list' },
@@ -71,13 +71,13 @@ const CATEGORIES = [
       { id: 'ledger-all', name: '国会で今起きていること（議論の一覧）', kind: 'all-ledger' },
       { id: 'seats', name: '議員の人数と選挙区', kind: 'detail', topicId: 'topic-seats' },
       { id: 'political-money', name: '政治のお金に不正はあるのか（裁判と公式記録で確かめる）', kind: 'records' }] },
-  { name: '外交と戦争・平和', sub: '外国との関係・条約・国際協力・防衛費・自衛隊',
+  { name: '外交と戦争・平和', sub: '外国・防衛・自衛隊',
     themes: [
       { id: 'peace', name: '戦争と平和（何が決められているか）', kind: 'detail', topicId: 'topic-peace' },
       { id: 'foreign-relations', name: '外国との関係をどう決めるか（外交・条約・国際協力）', kind: 'prepared' },
       { id: 'defense', name: '防衛費と自衛隊', kind: 'prepared' },
       { id: 'okinawa-north-abduction', name: '沖縄・北方・拉致問題', kind: 'prepared' }] },
-  { name: '憲法と国の仕組み', sub: '憲法・裁判と権利・外国人のルール・皇室',
+  { name: '憲法と国の仕組み', sub: '憲法・裁判・皇室',
     themes: [
       { id: 'constitution', name: '憲法はどう変えられるのか', kind: 'ledger' },
       { id: 'diet-cabinet-court', name: '国会・内閣・裁判所', kind: 'prepared' },
@@ -683,13 +683,28 @@ function renderCats(id) {
      ラベルや色の差で他を「ページがない」ように見せない（2026-12-20 本人指摘）。 */
   $(id).innerHTML = CATEGORIES.map((c, i) =>
     '<button type="button" class="cat" data-go="category" data-cat="' + i + '">' +
-    '<span class="cat-top"><span class="cat-no">' + String(i + 1).padStart(2, '0') + '</span>' +
+    '<span class="cat-top"><b><span class="cat-no">' + String(i + 1).padStart(2, '0') + '</span> ' +
+    catNameHtml(c.name) + '</b></span>' +
+    '<span class="cat-bottom"><span class="cat-sub">' + subHtml(c.sub) + '</span>' +
     '<span class="cat-open" aria-hidden="true">→</span></span>' +
-    '<b>' + catNameHtml(c.name) + '</b><span class="cat-sub">' + subHtml(c.sub) + '</span>' +
     '</button>').join('');
 }
 renderCats('catGrid');
 renderCats('catGrid2');
+
+/* 次の選挙まであと何日かは、固定文で書かず表示日に計算する。
+   投票日を過ぎたら出さない（古い「あと○日」を残さない）。 */
+(function renderElectionDaysLeft() {
+  const el = $('electionDaysLeft');
+  if (!el) return;
+  const votingDays = [new Date(2027, 3, 11), new Date(2027, 3, 25)];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const next = votingDays.find((d) => d >= today);
+  if (!next) { el.textContent = ''; return; }
+  const days = Math.round((next - today) / 86400000);
+  el.textContent = days === 0 ? '今日が投票日です・' : 'あと' + days + '日・';
+})();
 
 /* 決まっている仕組みの説明（ガイド）。金額・締切は自治体・学校・年度で変わるため固定表示しない。 */
 const GUIDES = {
@@ -875,8 +890,8 @@ function calcTax(source) {
   $('totalPay').textContent = '年 約' + fmt(total / 10000) + '万円';
   $('homeTotalPay').textContent = '年 約' + fmt(total / 10000) + '万円';
   $('homeMonthlyPay').textContent =
-    '月にすると約' + (Math.round(total / 12 / 1000) / 10) + '万円／手取りは年 約' +
-    fmt((yen - total) / 10000) + '万円（年収の' + pct(total, yen) + '%が引かれます）';
+    '月 約' + (Math.round(total / 12 / 1000) / 10) + '万円／手取り 年 約' +
+    fmt((yen - total) / 10000) + '万円';
   $('monthlyPay').textContent =
     '月にすると約' + (Math.round(total / 12 / 1000) / 10) + '万円です。' +
     '手取りは年 約' + fmt((yen - total) / 10000) + '万円の概算です。' +
@@ -891,8 +906,14 @@ function calcTax(source) {
   const legendHtml = rows.map((r) =>
     '<span class="legend-item"><span class="legend-swatch" style="background:' +
     BREAKDOWN_COLORS[r.key] + '" aria-hidden="true"></span>' + esc(r.shortLabel || r.label) + ' ' +
-    pct(r.value, total) + '%（引かれる合計の割合・年収の' + pct(r.value, yen) + '%）</span>').join('');
+    pct(r.value, total) + '%（年収の' + pct(r.value, yen) + '%）</span>').join('');
   $('homeStackLegend').innerHTML = legendHtml;
+  /* トップでは棒の色が開かなくても分かるよう、上位3件だけ色見本つきで出す（全件はdetails内）。 */
+  const topLabels = { pension: '厚生年金', health: '健康保険', incomeTax: '所得税', residentTax: '住民税' };
+  $('homeStackTop').innerHTML = [...rows].sort((a, b) => b.value - a.value).slice(0, 3).map((r) =>
+    '<span class="legend-item"><span class="legend-swatch" style="background:' +
+    BREAKDOWN_COLORS[r.key] + '" aria-hidden="true"></span>' +
+    esc(topLabels[r.key] || r.shortLabel || r.label) + ' ' + Math.round(r.value / total * 100) + '%</span>').join('');
   const tsl = $('taxStackLegend'); if (tsl) tsl.innerHTML = legendHtml;
   const max = total || 1;
   $('taxBars').innerHTML = rows.map((r) =>
@@ -927,8 +948,7 @@ function renderBudgetUse(){
   const total=b.total_oku_yen;
   const expBar=budgetStackHtml(b.expenditure,total);
   const expLegend=budgetLegendHtml(b.expenditure,total);
-  if($('homeBudgetBar')) $('homeBudgetBar').innerHTML=expBar;
-  if($('homeBudgetLegend')) $('homeBudgetLegend').innerHTML=expLegend;
+  /* 国の予算グラフは税金ページだけに置く。トップは1〜2行＋出典のみ（2026-12-24 トップ再設計）。 */
   if($('taxBudgetBar')) $('taxBudgetBar').innerHTML=expBar;
   if($('taxBudgetLegend')) $('taxBudgetLegend').innerHTML=expLegend;
   if($('taxRevenueBar')) $('taxRevenueBar').innerHTML=budgetStackHtml(b.revenue,total);

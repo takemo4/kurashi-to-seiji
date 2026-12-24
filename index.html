@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261223-4">
+<link rel="stylesheet" href="assets/styles.css?v=20261224-1">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -33,11 +33,10 @@
 <main id="main">
 <!-- HOME -->
 <section id="view-home" class="view active">
-  <div class="hero">
+  <div class="hero home-hero">
     <div>
-      <p class="section-label">試作・数字はサンプル</p>
-      <p class="note sample-reason">公式情報とつながっていない数字と人物は、形を示すサンプルです。理由は各ページに書きます。</p>
-      <h1>政治は、あなたの<br class="br-small"><span class="hl">生活</span>の<br class="br-mid">どこに<br class="br-small"><span class="hl-coral">触れている？</span></h1>
+      <h1>政治は、あなたの<span class="hl">生活</span>のどこに触れている？</h1>
+      <p class="note home-sample-note">試作です。サンプルの数字と人物には、その場所に「サンプル」と書きます。</p>
     </div>
     <figure class="hero-art">
       <svg viewBox="0 0 420 270" role="img" aria-label="家と給与明細から国会議事堂へ点線がつながる図">
@@ -56,156 +55,105 @@
   </div>
 
   <section class="home-sim" aria-labelledby="homeSimTitle">
-    <div>
-      <h2 id="homeSimTitle">給料から引かれるお金</h2>
-    </div>
+    <h2 id="homeSimTitle">給料から引かれるお金</h2>
     <div class="home-sim-control">
       <label for="homeIncome"><b>年収</b>　<span id="homeIncomeLabel">420万円</span></label>
       <input id="homeIncome" type="range" min="150" max="1200" step="10" value="420">
       <div class="range-ends" aria-hidden="true"><span>150万円</span><span>1,200万円</span></div>
-      <p class="permission-note">自分の年収でなくても大丈夫です。家族のうち1人分で動かしてみてください。扶養家族がいる家では、この概算より下がることがあります。</p>
+      <p class="permission-note">給料がなくても、家族1人分で動かせます。</p>
       <div class="home-sim-result" aria-live="polite">
         <span>税金と社会保険料（概算）</span>
         <strong id="homeTotalPay">年 約87万円</strong>
         <span id="homeMonthlyPay">月にすると約7.3万円</span>
       </div>
+      <p class="note premise-note">公式の料率による概算（会社員1人・独身・扶養なし・40歳未満）。入力は保存しません。</p>
       <div class="stack-wrap">
-        <p class="stack-caption">棒の長さと最初の%は「引かれる合計」の中の割合です。括弧の中は年収の何%かです</p>
+        <p class="stack-caption">棒は引かれる合計の中の割合です（括弧は年収比）。</p>
         <div class="stack-bar" id="homeStackBar" role="img" aria-label="税金と社会保険料の内訳の積み上げグラフ"></div>
-        <p class="stack-legend" id="homeStackLegend"></p>
-        <section class="budget-use budget-use-home" aria-labelledby="homeBudgetTitle">
-          <h3 id="homeBudgetTitle">国全体の予算は、何に使う計画か <span class="sample">公式の予算数字</span></h3>
-          <p><b>下の図は国全体の予算の配分です。あなたの負担額を分けた図でも、引かれた合計に下の%を掛けた金額でもありません。</b>国の一般会計という中心の予算では、計画として社会保障関係費が約3割で一番大きく、次が過去の借金の返済と利子（国債費）で約2割半、自治体へ配る地方交付税が約1割半強、その他が約1割です。社会保障関係費は国の負担分で、あなたの保険料そのものではありません。地方交付税は国の予算から自治体へ配る分で、住民税とは別です。</p>
-          <ul class="plain-list route-list">
-            <li>所得税 → 国全体のお金へ（使い道は1対1で追えません）</li>
-            <li>住民税 → 住んでいる自治体へ（下の棒には入っていません）</li>
-            <li>年金・健康保険などの保険料 → それぞれの制度へ（下の棒には入っていません）</li>
-          </ul>
-          <p class="stack-caption">国全体の計画（2026年度の予算）です。年収バーでは変わりません。棒の長さと%は国の予算全体に対する割合で、上の図とは%の意味が違います。実際に使った額は、年度が終わって決算が出るまで分かりません。</p>
-          <div class="stack-bar" id="homeBudgetBar" role="img" aria-label="国の予算の使い道の積み上げグラフ"></div>
-          <p class="stack-legend" id="homeBudgetLegend"></p>
-          <p class="note">入ってくるお金全体のうち、税金など66.8%、国の借金（国債の発行）26.1%、その他収入7.2%です。税金だけで賄う計画ではありません。借りた分は、将来の返済（国債費）になります。「その他」10.4%には、使い道を決めずに置く予備費なども含まれます。「その他」の中で一番大きい「その他の事項経費」6.3兆円の中身は、このサイトではまだ示せていません。理由は、公式資料のこの表ではそれ以上分かれていないからです。</p>
-          <details class="budget-details">
-            <summary>「その他」の中身と、分かっていないことを見る ↓</summary>
-            <p class="note">「その他」13.1兆円の中身は、その他の事項経費6.3兆円（名前からは中身が分からない項目）／中東情勢等対応予備費2.5兆円・予備費1.5兆円（使い道を決めずに置くお金）／食料安定供給1.3兆円（食料の安定供給）／エネルギー対策0.8兆円／経済協力0.5兆円（外国への協力）／中小企業対策0.2兆円／恩給0.05兆円（恩給の支払い）です。予備費は使い道を決めずに置くお金なので、予算の時点では最終的な使い道が分かりません。理由は、必要になった時に使うために置かれているからです。</p>
-            <p class="note">仕組み上分からないこと：あなたが払った分が何に使われたかは、1対1では追えません。理由は、税金が1人分ずつ分けられず、全体の財源としてまとめて使われるからです。所得税などは使い道を決めずに集めて全体に入る一般財源が中心です。</p>
-          </details>
-          <p class="note">出典：<a href="https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202610_01.pdf" target="_blank" rel="noopener">財務省「令和8年度一般会計予算（補正後予算）」↗</a>（2026年度・補正予算成立後、歳出125兆4,228億円。2026年12月20日確認）</p>
-        </section>
-        <button type="button" class="detail-link" data-go="tax" data-scroll-to="taxSources">内訳と使い道の出典と前提を見る →</button>
+        <p class="stack-legend home-stack-top" id="homeStackTop"></p>
+        <details class="home-legend-details">
+          <summary>内訳の数字を見る</summary>
+          <p class="stack-legend" id="homeStackLegend"></p>
+        </details>
       </div>
       <button type="button" class="connect-link" data-go="topic" data-topic-id="topic-payroll">この金額は、国会で決まります →</button>
-            <p class="note premise-note">料率は公式の値ですが、会社員1人・独身・扶養なし・40歳未満で、扶養や賞与などを入れていない概算です。理由は、給与明細の金額が勤務先や自治体で細かく変わるからです。入力は保存しません</p>
       <div class="sim-links">
-        <button type="button" class="detail-link" data-go="tax" data-scroll-to="outsideRange">150万円未満の人はこちら →</button>
-        <button type="button" class="detail-link" data-go="tax" data-scroll-to="outsideRange">1,200万円を超える人はこちら →</button>
+        <button type="button" class="detail-link" data-go="tax" data-scroll-to="budgetUse">国の予算の使い道 →</button>
+        <button type="button" class="detail-link" data-go="tax" data-scroll-to="outsideRange">150万未満・1,200万超 →</button>
         <button type="button" class="detail-link" data-go="tax" data-scroll-to="incomeMeasure">内訳と物差し →</button>
+        <button type="button" class="detail-link" data-go="tax" data-scroll-to="taxSources">出典と前提 →</button>
       </div>
     </div>
   </section>
 
-  <section class="next-election" aria-labelledby="nextElectionHomeTitle">
-    <div class="section-head"><h2 id="nextElectionHomeTitle">次の選挙は<wbr>いつか</h2><span class="rule" aria-hidden="true"></span></div>
-    <div class="next-election-grid">
-      <div class="next-election-item">
-        <p class="next-election-kind">地方の選挙（統一地方選挙）</p>
-        <p class="next-election-date">2027年4月11日・25日</p>
-        <p>4月11日は都道府県と政令指定都市、4月25日はそれ以外の市・特別区・町村の首長と議員です。横浜市・大阪市などの政令指定都市や都道府県は4月11日側、東京23区とその他の市町村は4月25日側です。ただし対象は原則として2027年3月〜5月に任期が満了する自治体だけで、すべての自治体で選挙があるわけではありません。自分の自治体が対象かどうかは、「市区町村名＋選挙管理委員会」で自治体の公式サイトを探し、選挙の日程の案内を見ると分かります。</p>
-      </div>
-      <div class="next-election-item">
-        <p class="next-election-kind">国政選挙（参議院）</p>
-        <p class="next-election-date">2028年6月下旬〜7月下旬ごろ<span class="next-election-undecided">投票日は未定</span></p>
-        <p>2022年に選ばれた議員の任期満了日は2028年7月25日で、選挙は原則としてその前30日以内に行われます。任期満了日は投票日ではありません。</p>
-      </div>
-      <div class="next-election-item">
-        <p class="next-election-kind">国政選挙（衆議院）</p>
-        <p class="next-election-date">時期は未定</p>
-        <p>遅くとも2030年2月までに行われます（前回は2026年2月8日、任期満了は2030年2月7日）。解散があれば、40日以内に急に来ることもあります。</p>
-      </div>
+  <section class="next-election home-election" aria-labelledby="nextElectionHomeTitle">
+    <div class="section-head"><h2 id="nextElectionHomeTitle">次の選挙は<wbr>いつか</h2><span class="rule" aria-hidden="true"></span><span class="home-checked">12月20日確認</span></div>
+    <div class="home-election-main">
+      <p class="next-election-kind">地方の選挙（統一地方選挙）</p>
+      <p class="next-election-date">2027年4月11日・25日</p>
+      <p class="home-election-sub"><span id="electionDaysLeft" class="election-days-left"></span>投票は満18歳以上から</p>
+      <p class="note home-election-target">対象は任期が終わる自治体だけです。自分の自治体が対象かは、選挙管理委員会の案内で分かります。</p>
     </div>
-    <p class="note">2026年12月20日確認。出典：総務省の統一地方選挙特例法案概要、参議院の議員一覧（任期満了）、衆議院会議録。詳しい出典と、地方の選挙で何が決まるかは「政治への関わり方」に書いています。</p>
+    <p class="home-election-row"><b>参議院</b> 2028年6月下旬〜7月下旬ごろ<span class="nowrap">（投票日は未定）</span></p>
+    <p class="home-election-row"><b>衆議院</b> 時期は未定（解散で急に来ることも）</p>
     <div class="guide-links">
-      <button type="button" class="detail-link" data-go="voting">投票の仕組み（期日前・不在者投票など）→</button>
-      <a class="detail-link" href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo05.html" target="_blank" rel="noopener">総務省「投票制度」公式ページ ↗</a>
-      <button type="button" class="detail-link" data-go="participate">政治への関わり方（投票以外の経路も）→</button>
+      <button type="button" class="detail-link" data-go="voting">投票の仕組み →</button>
+      <button type="button" class="detail-link" data-go="participate">出典と詳しい説明 →</button>
     </div>
   </section>
 
-  <div class="columns">
-    <div class="col politics">
-      <div class="col-head"><span class="no" aria-hidden="true">1</span><h2 id="politicsNowTitle">政治で<wbr>今起きていること</h2></div>
-      <p class="note picked-note">サンプルの一覧から選んだ3件です。国会の公式ページとまだつながっていないため、実際の議案ではなく形を示すサンプルで、出典も付けられていません。　<button type="button" class="inline-link" data-go="ledger" data-open-criteria="1">選び方の基準 →</button></p>
-      <button type="button" class="topic" data-go="topic" data-topic-id="topic-medical">
-        <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12v24M12 24h24" stroke="#c93a12" stroke-width="5"/></svg></span>
-        <span class="body"><span class="status discuss">委員会で議論中</span> <span class="meta-inline">直近の動き：<span class="date-nowrap">2026年12月16日</span></span>
-        <span class="stage-line" aria-label="進み具合：5段階のうち2段階目、委員会で話し合い中"><span class="done">提出された</span><span class="now">委員会で話し合い中</span><span>本会議で決める</span><span>もう一方の院</span><span>成立・実施</span></span>
-        <h3>医療費の<wbr>負担割合を<wbr>どうするか</h3>
-        <span class="impact">決まれば、病院の窓口で払う金額が変わります。</span><span class="reason">選んだ理由：病院にかかる人全員に関わり、直近に委員会で動きがあったため</span><span class="meta">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</span></span>
-      <span class="card-open" aria-hidden="true">→</span></button>
-      <button type="button" class="topic" data-go="topic" data-topic-id="topic-seats">
-        <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38a17 17 0 0 1 32 0"/><path d="M15 38a10 10 0 0 1 18 0" stroke="#c93a12"/><path d="M6 42h36"/><circle cx="14" cy="24" r="1.8" fill="#211a16" stroke="none"/><circle cx="24" cy="19" r="1.8" fill="#211a16" stroke="none"/><circle cx="34" cy="24" r="1.8" fill="#211a16" stroke="none"/></svg></span>
-        <span class="body"><span class="status discuss">委員会で議論中</span> <span class="meta-inline">直近の動き：<span class="date-nowrap">2026年12月18日</span></span>
-        <span class="stage-line" aria-label="進み具合：5段階のうち2段階目、委員会で話し合い中"><span class="done">提出された</span><span class="now">委員会で話し合い中</span><span>本会議で決める</span><span>もう一方の院</span><span>成立・実施</span></span>
-        <h3>議員の人数と選挙区は、<wbr>誰がどう決めるのか</h3>
-        <span class="impact">決まれば、選挙区ごとの議員の人数や投票の重みが変わります。</span><span class="reason">選んだ理由：選挙制度は投票する全員に関わり、直近に動きがあったため</span><span class="meta">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</span></span>
-      <span class="card-open" aria-hidden="true">→</span></button>
-      <button type="button" class="topic" data-go="topic" data-topic-id="topic-peace">
-        <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c4 4 6 9 6 15s-2 11-6 15c-4-4-6-9-6-15s2-11 6-15" stroke="#c93a12"/></svg></span>
-        <span class="body"><span class="status discuss">委員会で議論中</span> <span class="meta-inline">直近の動き：<span class="date-nowrap">2026年12月17日</span></span>
-        <span class="stage-line" aria-label="進み具合：5段階のうち2段階目、委員会で話し合い中"><span class="done">提出された</span><span class="now">委員会で話し合い中</span><span>本会議で決める</span><span>もう一方の院</span><span>成立・実施</span></span>
-        <h3>戦争と平和について、<wbr>国会で何が<wbr>決められているか</h3>
-        <span class="impact">防衛費や自衛隊の役割など、国の決めごとが変わりえます。</span><span class="reason">選んだ理由：分類の偏りを避ける基準で選んだため、外交と戦争・平和の議論を入れています</span><span class="meta">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</span></span>
-      <span class="card-open" aria-hidden="true">→</span></button>
-      <button type="button" class="topic ledger-entry" data-go="ledger">
-        <span class="body"><h3>国会の議論の一覧を見る</h3>
-        <span class="impact">分類や状態で絞れます。今はサンプル12件だけです。</span><span class="meta">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</span></span>
-      <span class="card-open" aria-hidden="true">→</span></button>
-      <button type="button" class="topic ledger-entry" data-go="publictopics">
-        <span class="body"><h3>国民の話題を見る</h3>
-        <span class="impact">今、決まりかけている法案を、生活への影響と賛成・反対の理由でまとめています。</span><span class="meta">選定基準と選んだ理由を公開しています。人気順ではありません</span></span>
-      <span class="card-open" aria-hidden="true">→</span></button>
-      <div class="diet-live-home">
-        <h3>国会を、そのまま見る</h3>
-        <p class="note">会議が開かれている間は、衆議院・参議院の公式中継で生で見られます。終わった会議の映像も同じ入口にあります。</p>
-        <div class="guide-links">
-          <a class="detail-link" href="https://www.shugiintv.go.jp/" target="_blank" rel="noopener">衆議院インターネット審議中継（公式）↗</a>
-          <a class="detail-link" href="https://www.webtv.sangiin.go.jp/webtv/" target="_blank" rel="noopener">参議院インターネット審議中継（公式）↗</a>
-          <button type="button" class="detail-link" data-go="dietday">国会の1日：会議ごとの要約と記録 →</button>
-        </div>
-      </div>
-      <button type="button" class="shortcut-link" data-scroll-home="homeCategories">生活テーマ12分類へ ↓</button>
+  <section class="home-topics" aria-labelledby="homeTopicsTitle">
+    <div class="section-head"><h2 id="homeTopicsTitle">今決まる・決まったこと</h2><span class="rule" aria-hidden="true"></span><span class="home-checked">12月23日確認</span></div>
+    <p class="note home-topics-note">国民の話題から、生活への影響で選んだ3件です。</p>
+    <button type="button" class="home-topic" data-go="publictopics" data-scroll-to="ptFood">
+      <span class="home-topic-head"><span class="home-topic-status">決まったこと・2027年4月から</span><span class="card-open" aria-hidden="true">→</span></span>
+      <h3>食品の消費税が、2年間だけ8%から1%になる</h3>
+      <span class="impact">食品を買う全員に関わります。外食と酒類は変わりません。</span>
+    </button>
+    <button type="button" class="home-topic" data-go="publictopics" data-scroll-to="ptElection">
+      <span class="home-topic-head"><span class="home-topic-status">参議院で賛成が多かったと報道（12月23日）</span><span class="card-open" aria-hidden="true">→</span></span>
+      <h3>衆議院議員の人数が、465人から434人になるか</h3>
+      <span class="impact">比例代表（政党への投票で決まる枠）が31人減り、税金はほぼ変わりません。</span>
+    </button>
+    <button type="button" class="home-topic" data-go="publictopics" data-scroll-to="ptSports">
+      <span class="home-topic-head"><span class="home-topic-status">話し合い中（12月22日から委員会で）</span><span class="card-open" aria-hidden="true">→</span></span>
+      <h3>スポーツの試合を、賭けのために操作することを禁じるか</h3>
+      <span class="impact">不正操作の禁止と、通報・相談の窓口が作られることになります。</span>
+    </button>
+    <div class="home-topic-links">
+      <button type="button" class="detail-link" data-go="publictopics">国民の話題を全部読む →</button>
+      <button type="button" class="detail-link" data-go="ledger">議論の一覧 →</button>
     </div>
+  </section>
 
-    <div class="col">
-      <div class="col-head"><span class="no" aria-hidden="true">2</span><h2>あなたの生活</h2></div>
-      <button type="button" class="metric" data-go="housing">
-        <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24 24 10l16 14"/><path d="M15 21v19h18V21"/><path d="M21 40V30h6v10" stroke="#c93a12"/></svg></span>
-        <span class="body"><span class="q">東京都で一人暮らしの家賃</span>
-        <span class="num">月 約8.5万円</span>
-        <span class="note">広さや築年数などの条件をそろえた家賃の統計をまだ確認できていないため、この金額は形を示すサンプルです。</span><span class="note card-next">家賃の地図と土地の値段へ</span></span>
-      <span class="card-open" aria-hidden="true">→</span></button>
-      <button type="button" class="metric" data-go="health">
-        <span class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20v36l-3.3-2.6L27.4 42l-3.4-2.6L20.6 42l-3.3-2.6L14 42z"/><path d="M20 16h8M20 23h8" stroke="#c93a12"/><path d="M20 30h5"/></svg></span>
-        <span class="body"><span class="q">病院の窓口で払う割合</span>
-        <span class="num">3割</span>
-        <span class="note">原則として、義務教育就学後から69歳までは3割です。70歳以上は所得で変わります（2026年12月22日、厚生労働省の資料で確認）。子どもの医療費は、自治体によって助成があり、実際の負担は下がることがあります。自分の割合へ</span></span>
-      <span class="card-open" aria-hidden="true">→</span></button>
-      <button type="button" class="shortcut-link" data-go="category" data-cat="3">子育てのお金・<wbr>保育園と学校は<wbr>「子育てと教育」へ →</button>
+  <section class="home-entries" aria-label="その他の入口">
+    <button type="button" class="home-entry" data-go="dietday">
+      <span><b>国会を、そのまま見る</b><span class="home-entry-sub">公式中継（衆議院・参議院）と1日の記録</span></span>
+      <span class="card-open" aria-hidden="true">→</span>
+    </button>
+    <button type="button" class="home-entry" data-go="records">
+      <span><b>裁判と公式記録で確かめる</b><span class="home-entry-sub">確定したこと、していないこと。噂では載せません</span></span>
+      <span class="card-open" aria-hidden="true">→</span>
+    </button>
+    <button type="button" class="home-entry" data-go="participate">
+      <span><b>政治への関わり方</b><span class="home-entry-sub">投票以外に意見を伝える経路</span></span>
+      <span class="card-open" aria-hidden="true">→</span>
+    </button>
+    <button type="button" class="home-entry" data-go="topicbox">
+      <span><b>みんなで話したいことを、トピック箱へ</b><span class="home-entry-sub">自分の疑問から提案できます</span></span>
+      <span class="card-open" aria-hidden="true">→</span>
+    </button>
+    <div class="home-life-links">
+      <button type="button" class="detail-link" data-go="housing">家賃と土地の値段 →</button>
+      <button type="button" class="detail-link" data-go="health">病院で払う割合（多くは3割）→</button>
     </div>
-  </div>
+  </section>
 
-  <div class="section" id="homeCategories">
-    <div class="section-head"><h2>確定したこと、<wbr>していないこと</h2><span class="rule" aria-hidden="true"></span></div>
-    <p>パーティー券のお金は記録に残っていたか、選挙でお金が配られた事件はどうなったか。税金やあなたの1票に関わる話を、裁判と公式記録で分かったことと、分からない理由に分けて並べています。噂では載せません。</p>
-    <button type="button" class="topic-link" data-go="records">裁判と公式記録で確かめる →</button>
-    <button type="button" class="topic-link" data-go="participate">政治への関わり方（立候補・請願・パブリックコメント・直接請求など）→</button>
-    <button type="button" class="topic-link" data-go="topicbox">みんなで話したいことを、トピック箱へ →</button>
+  <div class="section home-categories" id="homeCategories">
     <div class="section-head"><h2>生活テーマ<wbr>12分類</h2><span class="rule" aria-hidden="true"></span></div>
-    <p class="note">身近なものから並べています。重要さの順位ではありません。分類はどれも開けますが、中のテーマにはまだ作れていないものがあります。理由は、公式情報を確認して説明を作る作業が終わっていないからです。</p>
-    
+    <p class="note">身近なものから並べています。重要さの順位ではありません。準備中もあります。</p>
     <div class="grid10" id="catGrid"></div>
   </div>
-  <section class="comments" data-comments="home" aria-label="トップページへのコメント"></section>
 </section>
 
 <!-- TAX -->
@@ -397,8 +345,8 @@
     <div id="ledgerScope"></div>
   </details>
   <details class="criteria" id="selectionCriteria">
-    <summary>トップ3件の選び方（選定基準）</summary>
-    <p>試作では、サンプル12件の中から次の基準で3件を選んでいます。本番では、国会公式ページから取得した範囲（対象の会期・種別を明記します）の中から、同じ基準で選びます。分類できないものは「その他・まだ分類していないもの」として表示します。</p>
+    <summary>サンプル12件の選び方（選定基準）</summary>
+    <p>試作では、サンプル12件を次の基準で選んでいます。本番では、国会公式ページから取得した範囲（対象の会期・種別を明記します）の中から、同じ基準で選びます。分類できないものは「その他・まだ分類していないもの」として表示します。</p>
     <p>①生活への影響の範囲が広い、または影響を受ける人の生活が大きく変わる　②直近に動きがあった（提出・審議・決定など日付のある動き）　③決まる時期が近い、または決まったばかりで手続きが始まる　④分類の偏りを避けるため、生活テーマだけでなく外交・憲法・選挙制度なども候補に入れる。</p>
     <p>特定の政党・政治家を推したり批判したりする目的で選ぶことはしません。選んだ理由は各トピックに一文で書きます。生活の言葉で見出しを付けられない国会運営の事項は、台帳にのみ載せます。誤りがあれば訂正し、訂正履歴を残します。</p>
     <p class="note">形を示すサンプルです。国会の公式情報とまだつながっていないため、出典は付けられていません</p>
@@ -914,7 +862,7 @@
     </ul>
     <p>これから18歳になる人の場合：2027年4月11日までに18歳になり、住んでいる自治体が統一地方選挙の対象であれば、それが最初の投票になる場合があります。それより後に18歳になる場合は、自治体の次の選挙と2028年夏の参議院選挙のうち、先に来る方が最初になります。地方の選挙では、その地域に引き続き3か月以上住んでいることも必要です。</p>
     <div class="guide-links">
-      <button type="button" class="detail-link" data-go="voting">投票の仕組み（期日前・不在者投票など）→</button>
+      <button type="button" class="detail-link" data-go="voting">投票の仕組み →</button>
       <a class="detail-link" href="https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo05.html" target="_blank" rel="noopener">総務省「投票制度」公式ページ ↗</a>
     </div>
   </section>
@@ -1345,6 +1293,6 @@
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字と人物は試作サンプルです。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261223-4" defer></script>
+<script src="assets/app.js?v=20261224-1" defer></script>
 </body>
 </html>
