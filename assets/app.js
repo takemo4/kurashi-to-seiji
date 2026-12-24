@@ -278,13 +278,10 @@ const prefByCode = (code) => PREFECTURES.find((p) => p.code === Number(code));
 const LAND = [['東京圏', 4.2], ['大阪圏', 2.8], ['名古屋圏', 2.1], ['地方圏', 0.6]];
 const AGES = [['小学校入学前', 2], ['一般', 3], ['70〜74歳', 2], ['75歳以上', 1]];
 
-/* 人物はサンプル。実在の議員を載せる際は公式情報と出典・取得日を付ける。 */
-let PEOPLE = [
-  { name: '議員A', prefectureCode: 13, region: '東京都', party: '政党1', seat: '東京都・衆議院', pledge: '公約の要約（サンプル）: 生活費に関わる税と社会保険料の見直しを掲げています。' },
-  { name: '議員B', prefectureCode: 27, region: '大阪府', party: '政党1', seat: '大阪府・衆議院', pledge: '公約の要約（サンプル）: 子育て支援の拡充を掲げています。' },
-  { name: '議員C', prefectureCode: null, region: '比例代表（全国）', party: '政党2', seat: '比例代表（全国）・参議院', pledge: '公約の要約（サンプル）: 医療費負担の見直しを掲げています。' },
-  { name: '議員D', prefectureCode: 1, region: '北海道', party: '政党3', seat: '北海道・参議院', pledge: '公約の要約（サンプル）: 地域の交通維持を掲げています。' },
-];
+/* 議員は公式一覧の実データ（data/politicians.json）。トップでは読まず、
+   政治家ページを開いた時だけ読み込む（scripts/fetch-politicians.mjs）。 */
+let PEOPLE = [];
+let PEOPLE_META = null;
 
 const VIEWS = ['home', 'tax', 'housing', 'health', 'ledger', 'dietday', 'publictopics', 'topic', 'categories', 'category', 'politicians', 'voting', 'records', 'participate', 'topicbox'];
 const TITLES = {
@@ -391,8 +388,9 @@ function mountComments() {
 
 /* --- 国会の1日（中継リンクと会議ごとの要約） ---
    会議一覧は Update data が毎日取得する data/diet-meetings.json（メタデータのみ）。
-   要約は発言内容を含むため自動マージ対象にせず、人の確認を通したものだけを
-   data/diet-summaries.json（meeting_url をキー）に置く設計。確認前は理由つきで
+   要約は発言内容を含むため自動マージ対象にせず、書いた担当とは別の担当が
+   原典と照合したものだけを data/diet-summaries.json（meeting_url をキー）に
+   置く設計。照合前は理由つきで
    「要約はまだありません」と表示する。取得できない時は、2026-12-23に公式APIで
    確認した実データの抜粋を表示し、その旨を明記する。 */
 const DIET_LIVE_URL = {
@@ -407,19 +405,8 @@ const DIET_DAY_FALLBACK = {
     { session: 222, house: '参議院', meeting: '決算委員会', issue: '第1号', date: '2026-12-11', meeting_url: 'https://kokkai.ndl.go.jp/txt/122214103X00120261211' },
   ],
 };
-/* 要約の例。AIが公式会議録から作成し、人の確認はまだ（試作の形を示す）。
-   本番では data/diet-summaries.json の確認済み要約だけを表示する。 */
-const DIET_SUMMARY_EXAMPLES = {
-  'https://kokkai.ndl.go.jp/txt/122205254X01220261211': {
-    created: '2026年12月23日', checked: false,
-    points: [
-      '案件は1件だけ：国会の会期を12月13日から23日まで11日間延ばすかどうか。',
-      '賛成と反対の討論のあと採決し、起立多数で11日間の延長が決まりました。',
-      '午後10時32分に開き、午後10時53分に終わりました。',
-    ],
-    unknown: '起立採決のため、賛成・反対の正確な人数は会議録からは分かりません。',
-  },
-};
+/* 要約は data/diet-summaries.json だけを正とする。取得できない時に
+   古い例を出すと誤りが戻るため、予備の例は置かない（二重管理の解消）。 */
 let dietDayLoaded = false;
 async function renderDietDay() {
   const list = $('dietDayList');
@@ -457,16 +444,19 @@ async function renderDietDay() {
   list.innerHTML = days.map(([date, items]) =>
     '<div class="diet-day"><h4>' + fmtDate(date) + 'の会議（' + items.length + '件）</h4>' +
     items.map((m) => {
-      const sum = summaries[m.meeting_url] || DIET_SUMMARY_EXAMPLES[m.meeting_url];
+      const sum = summaries[m.meeting_url];
       const live = DIET_LIVE_URL[m.house];
       return '<article class="diet-meeting">' +
         '<p class="diet-meeting-name">' + esc(m.house || '') + '　' + esc(m.meeting || '') +
         (m.issue ? '（' + esc(m.issue) + '）' : '') + '</p>' +
         (sum
-          ? '<p class="note">要約（AI作成・' + esc(sum.created || '') + (sum.checked ? '・確認済み' : '・人の確認はまだ') + '）</p>' +
+          ? '<p class="note">要約（AI作成・' + esc(sum.created || '') + '作成・' +
+            (sum.checked
+              ? '別の担当が原典と照合済み' + (sum.checked_at ? '・照合日' + esc(sum.checked_at) : '')
+              : '照合はまだ') + '）</p>' +
             '<ul class="plain-list">' + sum.points.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
             (sum.unknown ? '<p class="note">分からないこと：' + esc(sum.unknown) + '</p>' : '')
-          : '<p class="note">要約はまだありません。理由は、要約は会議録の公開後に作り、公開前に人が数字・固有名詞・出典を確認するためです。</p>') +
+          : '<p class="note">要約はまだありません。理由は、要約は会議録の公開後に作り、公開前に書いた担当とは別の担当が原典と照合するためです（数字・固有名詞・出典・討論者の立場）。</p>') +
         '<div class="guide-links">' +
         (m.meeting_url ? '<a class="detail-link" href="' + esc(m.meeting_url) + '" target="_blank" rel="noopener">会議録の原文 ↗</a>' : '') +
         (live ? '<a class="detail-link" href="' + live + '" target="_blank" rel="noopener">' + esc(m.house) + 'の中継・過去の映像（公式）↗</a>' : '') +
@@ -503,6 +493,7 @@ function go(name, { focus = true, param = null, push = true } = {}) {
     renderCategory(currentCategoryIndex);
   }
   if (name === 'dietday') renderDietDay();
+  if (name === 'politicians') loadPoliticians();
   document.querySelectorAll('.view').forEach((v) =>
     v.classList.toggle('active', v.id === 'view-' + name));
   document.querySelectorAll('#siteNav button[data-view]').forEach((b) => {
@@ -1362,71 +1353,23 @@ function renderTopic(id) {
   });
 }
 
-/* --- 政治家一覧 --- */
-/* 人物は線だけの絵で示し、名前と政党名は文字で書く。政党ごとの色分けはしない。
-   議員個人ページにはコメント欄を付けない（ページ全体へのコメントのみ）。 */
-const PERSON_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="6"/><path d="M10 42c2-8 7-12 14-12s12 4 14 12"/></svg>';
-function renderPeople(list) {
-  if (!list.length) {
-    $('personList').innerHTML = '<p class="note">この条件の議員は、試作のサンプルデータにはまだ入っていません。実際の議員がいないという意味ではありません。</p>';
-    return;
-  }
-  $('personList').innerHTML = list.map((p) =>
-    '<button type="button" class="person" data-person="' + esc(p.name) + '">' +
-    '<span class="person-icon" aria-hidden="true">' + PERSON_ICON + '</span>' +
-    '<span class="who"><b>' + esc(p.name) + '</b><br><span class="party">' + esc(p.seat) + '</span></span>' +
-    '<span>' + esc(p.party) + '<br><span class="person-open">詳しく見る ↓</span></span></button>'
-  ).join('');
+/* --- 政治家一覧は遅延読み込み ---
+   データ（710人）と描画コードは、政治家ページを開いた時だけ読む。
+   トップしか見ない人に不要な重さを送らないため。 */
+let politiciansScriptLoading = false;
+function loadPoliticians() {
+  if (window.__loadPoliticiansData) { window.__loadPoliticiansData(); return; }
+  if (politiciansScriptLoading) return;
+  politiciansScriptLoading = true;
+  const script = document.createElement('script');
+  script.src = 'assets/politicians.js?v=20261224-3';
+  script.onload = () => { if (window.__loadPoliticiansData) window.__loadPoliticiansData(); };
+  script.onerror = () => {
+    politiciansScriptLoading = false;
+    $('peopleMeta').textContent = '政治家一覧を読み込めませんでした。通信を確認して開き直してください。';
+  };
+  document.head.appendChild(script);
 }
-$('personList').addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-person]');
-  if (!btn) return;
-  const p = PEOPLE.find((x) => x.name === btn.dataset.person);
-  if (!p) return;
-  $('personDetail').innerHTML =
-    '<h3>' + esc(p.name) + '（' + esc(p.party) + '）</h3><p>' + esc(p.seat) + '</p><p>' + esc(p.pledge) + '</p>' +
-    '<p class="note">形を示すサンプルです。衆議院・参議院の公式の議員一覧とまだつながっていないため、出典は付けられていません。</p>';
-  if (window.innerWidth < 820) $('personDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-});
-/* 都道府県で絞る: 地図と一覧のどちらからでも選べる。比例代表は都道府県とは
-   別の区分なので、表示するかどうかを別に選ぶ（実データでは衆議院の比例は
-   ブロック単位、参議院の比例は全国単位で、扱いを分けて記録する）。 */
-const peopleFilter = { party: 'すべて', prefectureCode: 'all', includeProportional: false };
-function applyPeopleFilter() {
-  const shown = PEOPLE.filter((p) =>
-    (peopleFilter.party === 'すべて' || p.party === peopleFilter.party) &&
-    (peopleFilter.prefectureCode === 'all'
-      ? true
-      : p.prefectureCode === Number(peopleFilter.prefectureCode) ||
-        (peopleFilter.includeProportional && p.prefectureCode === null)));
-  renderPeople(shown);
-  const note = $('prefSelectedNote');
-  if (peopleFilter.prefectureCode === 'all') {
-    note.textContent = 'すべての都道府県の議員 ' + shown.length + '人（サンプル）を表示しています。';
-  } else {
-    const p = prefByCode(peopleFilter.prefectureCode);
-    note.textContent = p.name + 'の議員 ' + shown.length + '人を表示しています' +
-      (peopleFilter.includeProportional ? '（比例代表も含む）' : '') + '（サンプル）。';
-  }
-}
-function selectPrefecture(code) {
-  peopleFilter.prefectureCode = code === 'all' ? 'all' : Number(code);
-  markTileSelected('prefMap', peopleFilter.prefectureCode === 'all' ? -1 : peopleFilter.prefectureCode);
-  $('prefSelect').value = String(peopleFilter.prefectureCode);
-  applyPeopleFilter();
-}
-renderTileMap('prefMap', selectPrefecture, null);
-fillPrefSelect('prefSelect', true);
-$('prefSelect').addEventListener('change', (e) => selectPrefecture(e.target.value));
-$('prefClear').addEventListener('click', () => selectPrefecture('all'));
-$('propToggle').addEventListener('click', (e) => {
-  peopleFilter.includeProportional = !peopleFilter.includeProportional;
-  e.currentTarget.setAttribute('aria-pressed', String(peopleFilter.includeProportional));
-  applyPeopleFilter();
-});
-chipGroup('partyChips', [['すべて'], ...[...new Set(PEOPLE.map((p) => p.party))].map((p) => [p])], 0,
-  ([party]) => { peopleFilter.party = party; applyPeopleFilter(); });
-applyPeopleFilter();
 
 /* --- データ層: API → JSON → 内蔵サンプルの順に読む ---
    バックエンド（server/server.mjs）があればAPIから、静的配信では
@@ -1441,8 +1384,8 @@ async function loadExternalData() {
   const apiBase = meta ? meta.getAttribute('content').replace(/\/$/, '') : '';
   const useApi = apiBase !== '' || ['localhost', '127.0.0.1'].includes(location.hostname);
   const sources = [
-    ...(useApi ? [{ ledger: apiBase + '/api/v1/ledger', politicians: apiBase + '/api/v1/politicians', rent: apiBase + '/api/v1/rent', numbers: apiBase + '/api/v1/numbers' }] : []),
-    { ledger: 'data/ledger.json', politicians: 'data/politicians.json', rent: 'data/rent-sample.json', numbers: 'data/numbers.json' },
+    ...(useApi ? [{ ledger: apiBase + '/api/v1/ledger', rent: apiBase + '/api/v1/rent', numbers: apiBase + '/api/v1/numbers' }] : []),
+    { ledger: 'data/ledger.json', rent: 'data/rent-sample.json', numbers: 'data/numbers.json' },
   ];
   for (const src of sources) {
     try {
@@ -1451,25 +1394,18 @@ async function loadExternalData() {
         if (!res.ok) throw new Error(String(res.status));
         return res.json();
       };
-      const [ledger, politicians, rent, numbers] = await Promise.all([
-        fetchJson(src.ledger), fetchJson(src.politicians), fetchJson(src.rent),
+      const [ledger, rent, numbers] = await Promise.all([
+        fetchJson(src.ledger), fetchJson(src.rent),
         fetchJson(src.numbers).catch(() => null),
       ]);
-      if (!Array.isArray(ledger.items) || !Array.isArray(politicians.people) ||
-          !Array.isArray(rent.values)) throw new Error('shape');
+      if (!Array.isArray(ledger.items) || !Array.isArray(rent.values)) throw new Error('shape');
       LEDGER = ledger.items;
-      PEOPLE = politicians.people.map((p) => ({
-        name: p.name, prefectureCode: p.prefecture_code,
-        region: p.prefecture_code ? prefByCode(p.prefecture_code).name : '比例代表（全国）',
-        party: p.party, seat: p.seat, pledge: p.pledge_summary || '',
-      }));
       for (const v of rent.values) {
         const pref = prefByCode(v.prefecture_code);
         if (pref) pref.rentSample = v.value_man_yen;
       }
       if (numbers && numbers.parameters) { NUMBERS = numbers; calcTax($('income')); renderBudgetUse(); }
       renderLedgerScope(); renderLedgerFilters(); renderLedger();
-      applyPeopleFilter();
       renderTileMap('rentMap', selectRentPref, (p) => {
         const bin = rentBin(p.rentSample);
         return { bg: bin.bg, fg: bin.fg, label: '月 約' + p.rentSample.toFixed(1) + '万円（サンプル）' };

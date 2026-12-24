@@ -1328,3 +1328,20 @@ td{line-height:1.65}
 }
 .logo{padding:5px 0}
 @media(max-width:820px){.logo{padding:9px 0}}
+
+/* 政治家一覧の実データ化（?v=20261224-3）: 検索・院・会派の絞り込み。
+   線だけ・影なし・枠線なしの既存方針に合わせる。 */
+.people-tools{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr);gap:18px;align-items:start;margin:14px 0 4px}
+.people-tools .controls{margin:2px 0 0}
+.people-search{
+  font:inherit;width:100%;padding:12px;min-height:48px;margin:6px 0 12px;
+  border:0;border-bottom:2px solid #a89c92;background:#faf7f4;color:var(--ink);
+  border-radius:8px 8px 0 0;box-sizing:border-box;
+}
+.people-more{min-height:44px;padding:8px 2px}
+.person .who b{overflow-wrap:anywhere}
+@media(max-width:820px){
+  .people-tools{grid-template-columns:1fr;gap:6px}
+  .people-tools .pref-select,.people-search{max-width:none}
+}
+.person{gap:10px}.person-icon{width:30px;height:30px}.person-icon svg{width:26px;height:26px}
