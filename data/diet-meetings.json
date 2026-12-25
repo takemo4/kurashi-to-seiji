@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-24T04:15:03.903Z",
+  "fetched_at": "2026-12-25T01:45:48.440Z",
   "range": {
-    "from": "2026-12-03",
-    "until": "2026-12-24"
+    "from": "2026-12-04",
+    "until": "2026-12-25"
   },
   "source": "国会会議録検索システム（国立国会図書館）",
   "source_url": "https://kokkai.ndl.go.jp/",
@@ -99,14 +99,6 @@
     {
       "session": 222,
       "house": "参議院",
-      "meeting": "経済産業委員会",
-      "issue": "第8号",
-      "date": "2026-12-03",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214080X00820261203"
-    },
-    {
-      "session": 222,
-      "house": "参議院",
       "meeting": "決算委員会",
       "issue": "第1号",
       "date": "2026-12-11",
@@ -127,6 +119,14 @@
       "issue": "第5号",
       "date": "2026-12-08",
       "meeting_url": "https://kokkai.ndl.go.jp/txt/122214601X00520261208"
+    },
+    {
+      "session": 222,
+      "house": "衆議院",
+      "meeting": "農林水産委員会",
+      "issue": "第3号",
+      "date": "2026-12-15",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205007X00320261215"
     },
     {
       "session": 222,

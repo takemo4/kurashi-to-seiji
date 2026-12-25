@@ -1,0 +1,228 @@
+{
+  "checked_at": "2026-12-25",
+  "groups": {
+    "自民": {
+      "party": "自由民主党",
+      "url": "https://www.jimin.jp/policy/kouyaku/",
+      "url_label": "自由民主党 公式サイトの公約ページ",
+      "source_kind": "公式サイトの公約ページ",
+      "source_period": "ページに明確な公表日は確認できず",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "公式議員一覧の会派略称「自民」に対応する政党として自由民主党を扱い、公式公約ページを確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "会派には無所属議員が含まれる場合があります。"
+    },
+    "中道": {
+      "party": "中道改革連合",
+      "url": "https://craj.jp/party/policies",
+      "url_label": "中道改革連合 公式サイトの基本政策",
+      "source_kind": "基本政策（5本柱）",
+      "source_period": "ページに公表日は確認できず",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "衆議院の会派「中道」については中道改革連合を対応する政党として扱い、その基本政策を確認した。ただし会派全体と中道改革連合が同一とは限らない",
+      "mapping_checked_at": "2026-12-25",
+      "note": "会派全体の立場としてそのまま読まないでください。"
+    },
+    "立憲": {
+      "party": "立憲民主党",
+      "url": "https://cdp-japan.jp/visions/policies2025/06",
+      "url_label": "立憲民主党 公式サイト 政策集2025「経済政策」（分野別ページ）",
+      "source_kind": "政策集2025（分野ごとのページ）",
+      "source_period": "2025年の政策集（2025年6月18日公開。他党の2026年公約と時期が揃いません）",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "公式議員一覧の会派略称「立憲」に対応する政党として立憲民主党を扱い、政策集2025を確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "リンク先は政策集2025のうち「経済政策」の分野別ページで、政策集全体ではありません。政策集2025は分野ごとにページが分かれています。会派には無所属議員が含まれる場合があります。"
+    },
+    "維新": {
+      "party": "日本維新の会",
+      "url": "https://o-ishin.jp/policy/8saku2026.html",
+      "url_label": "日本維新の会 公式サイト「維新八策2026 個別政策集」",
+      "source_kind": "個別政策集",
+      "source_period": "2026年版（公表日はページで確認できず）",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "公式議員一覧の会派略称「維新」に対応する政党として日本維新の会を扱い、2026年版の個別政策集を確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "旧来の政策提言ページではなく、2026年版の個別政策集を入口にしています。"
+    },
+    "国民": {
+      "party": "国民民主党",
+      "url": "https://election2026.new-kokumin.jp/policies/specifics/specifics1/",
+      "url_label": "国民民主党 第51回衆議院議員総選挙特設サイト 政策各論1",
+      "extra_urls": [
+        {
+          "label": "国民民主党 第51回衆議院議員総選挙特設サイト 政策各論5",
+          "url": "https://election2026.new-kokumin.jp/policies/specifics/specifics5/"
+        }
+      ],
+      "source_kind": "衆議院議員総選挙特設サイトの政策各論（分野ごとのページ）",
+      "source_period": "2026年衆議院議員総選挙向け",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "公式議員一覧の会派略称「国民」に対応する政党として国民民主党を扱い、衆議院議員総選挙特設サイトの政策各論を確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "政策は分野ごとの各論ページに分かれています。リンク選定理由：2026年12月25日の調査で公式政策ページ候補として確認できた政策各論1と政策各論5の2本を入口として置いています。全分野を代表する選定ではなく、他の各論ページもあります。"
+    },
+    "民主": {
+      "party": "国民民主党",
+      "url": "https://election2026.new-kokumin.jp/policies/specifics/specifics1/",
+      "url_label": "国民民主党 第51回衆議院議員総選挙特設サイト 政策各論1",
+      "extra_urls": [
+        {
+          "label": "国民民主党 第51回衆議院議員総選挙特設サイト 政策各論5",
+          "url": "https://election2026.new-kokumin.jp/policies/specifics/specifics5/"
+        }
+      ],
+      "source_kind": "衆議院議員総選挙特設サイトの政策各論（分野ごとのページ）",
+      "source_period": "2026年衆議院議員総選挙向け",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "参議院の会派「民主」は国民民主党・新緑風会に対応するため、国民民主党を対応する政党として扱い、政策各論を確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "参議院の会派「民主」は国民民主党・新緑風会に対応します。政策は分野ごとの各論ページに分かれています。リンク選定理由：2026年12月25日の調査で公式政策ページ候補として確認できた政策各論1と政策各論5の2本を入口として置いています。全分野を代表する選定ではなく、他の各論ページもあります。会派全体の立場としてそのまま読まないでください。"
+    },
+    "公明": {
+      "party": "公明党",
+      "url": null,
+      "url_label": null,
+      "no_url_kind": "not_identified",
+      "source_kind": null,
+      "source_period": null,
+      "checked_at": "2026-12-25",
+      "mapping_basis": "公式議員一覧の会派略称「公明」に対応する政党は公明党だが、単独の現在の公式政策ページを特定できていない",
+      "mapping_checked_at": "2026-12-25",
+      "note": "中道改革連合の基本政策を公明党単独の出典として代用しません。"
+    },
+    "参政": {
+      "party": "参政党",
+      "url": "https://sanseito.jp/political_measures_2026/",
+      "url_label": "参政党 公式サイト 政策カタログ",
+      "extra_urls": [
+        {
+          "label": "参政党 公式サイト 政策カタログ 個別政策",
+          "url": "https://sanseito.jp/political_measures_2026/specific_policies"
+        }
+      ],
+      "source_kind": "政策カタログ",
+      "source_period": "2026年1月31日更新と明記（個々の政策は今後も追加・更新すると明記）",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "公式議員一覧の会派略称「参政」に対応する政党として参政党を扱い、政策カタログを確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "リンク選定理由：政策カタログ全体のページと個別政策のページの2本を置き、全体像と個別政策の両方へ入れるようにしています。個々の政策は今後も追加・更新すると明記されています。"
+    },
+    "みらい": {
+      "party": "チームみらい",
+      "url": "https://policy.team-mir.ai/policies",
+      "url_label": "チームみらい 公式政策ページ「声が届くマニフェスト」",
+      "source_kind": "マニフェスト（公式政策ページ）",
+      "source_period": "版・公表日は確認できず",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "公式議員一覧の会派略称「みらい」に対応する政党としてチームみらいを扱い、公式政策ページを確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "会派には無所属議員が含まれる場合があります。政策集に示していない論点では原則として党議拘束せず自由投票とする旨が政策ページに明記されています。記載がないことを反対と読まないでください。"
+    },
+    "共産": {
+      "party": "日本共産党",
+      "url": "https://www.jcp.or.jp/web_policy/16323.html",
+      "url_label": "日本共産党 公式サイト「2026総選挙政策アピール 重点政策」",
+      "source_kind": "総選挙政策アピール（重点政策）",
+      "source_period": "2026年1月21日と明記",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "公式議員一覧の会派略称「共産」に対応する政党として日本共産党を扱い、総選挙政策アピールを確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "総選挙向けの重点政策であり、常設の基本政策とは出典の種類が違います。"
+    },
+    "無所属": {
+      "party": null,
+      "url": null,
+      "url_label": null,
+      "no_url_kind": "no_party",
+      "source_kind": null,
+      "source_period": null,
+      "checked_at": "2026-12-25",
+      "mapping_basis": "各派に属しない議員であり、対応する政党はない",
+      "mapping_checked_at": "2026-12-25",
+      "note": "各派に属しない議員です。個人の公約は出典の種類と時期が人ごとに揃わないため、まだ出していません。"
+    },
+    "無": {
+      "party": null,
+      "url": null,
+      "url_label": null,
+      "no_url_kind": "no_party",
+      "source_kind": null,
+      "source_period": null,
+      "checked_at": "2026-12-25",
+      "mapping_basis": "各派に属しない議員であり、対応する政党はない",
+      "mapping_checked_at": "2026-12-25",
+      "note": "各派に属しない議員です。個人の公約は出典の種類と時期が人ごとに揃わないため、まだ出していません。"
+    },
+    "い党": {
+      "party": "いのちの党",
+      "url": "https://inochinoto.jp/policy/",
+      "url_label": "いのちの党 公式サイト 基本政策",
+      "source_kind": "基本政策",
+      "source_period": "前身のれいわ新選組が2024年9月にまとめた基本政策を踏襲すると公式に記載",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "参議院の会派「い党」はいのちの党に対応するため、いのちの党を対応する政党として扱い、基本政策を確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "参議院の会派「い党」はいのちの党に対応します。"
+    },
+    "志士": {
+      "party": null,
+      "url": null,
+      "url_label": null,
+      "no_url_kind": "no_party_source",
+      "source_kind": null,
+      "source_period": null,
+      "checked_at": "2026-12-25",
+      "mapping_basis": "衆議院の会派「志士」は志士の会であり、政党公約の出典を確認できていない",
+      "mapping_checked_at": "2026-12-25",
+      "note": "衆議院の会派「志士」は志士の会です。政党公約の出典を割り当てていません。"
+    },
+    "みら": {
+      "party": "チームみらい",
+      "url": "https://policy.team-mir.ai/policies",
+      "url_label": "チームみらい 公式政策ページ「声が届くマニフェスト」",
+      "source_kind": "マニフェスト（公式政策ページ）",
+      "source_period": "版・公表日は確認できず",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "参議院の会派「みら」はチームみらい・無所属の会に対応するため、チームみらいを対応する政党として扱い、公式政策ページを確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "参議院の会派「みら」はチームみらい・無所属の会に対応します。政策集に示していない論点では原則として党議拘束せず自由投票とする旨が政策ページに明記されています。記載がないことを反対と読まないでください。"
+    },
+    "沖縄": {
+      "party": null,
+      "url": null,
+      "url_label": null,
+      "no_url_kind": "no_party_source",
+      "source_kind": null,
+      "source_period": null,
+      "checked_at": "2026-12-25",
+      "mapping_basis": "参議院の会派「沖縄」は沖縄の風であり、政党の公式政策ページを確認できていない",
+      "mapping_checked_at": "2026-12-25",
+      "note": "参議院の会派「沖縄」は沖縄の風です。政党公約の出典を割り当てていません。"
+    },
+    "保守": {
+      "party": "日本保守党",
+      "url": "https://hoshuto.jp/policy/",
+      "url_label": "日本保守党 公式サイト 重点政策項目",
+      "source_kind": "重点政策項目",
+      "source_period": "公開2023年10月18日・更新2026年8月6日（ページメタデータ）",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "参議院の会派「保守」は日本保守党に対応するため、日本保守党を対応する政党として扱い、重点政策項目を確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "参議院の会派「保守」は日本保守党に対応します。"
+    },
+    "社民": {
+      "party": "社会民主党",
+      "url": "https://sdp.or.jp/27th-hce-sdp/",
+      "url_label": "社会民主党 第27回参議院議員通常選挙特設ページ「7つの提言」",
+      "source_kind": "参議院議員通常選挙特設ページの提言（常設の政策ページではありません）",
+      "source_period": "2025年参議院議員通常選挙向け",
+      "checked_at": "2026-12-25",
+      "mapping_basis": "公式議員一覧の会派略称「社民」に対応する政党として社会民主党を扱い、参議院議員通常選挙特設ページを確認した",
+      "mapping_checked_at": "2026-12-25",
+      "note": "2025年参議院議員通常選挙向けの特設ページであり、常設の政策ページではありません。現在の主張と時期がずれる場合があります。"
+    }
+  },
+  "is_sample": false,
+  "note": "会派（公式議員一覧の略称）から、対応する政党として扱う政党の公式政策ページへの入口だけを置く。各会派に、対応の根拠（mapping_basis）とその確認日（mapping_checked_at）を持たせる。主張の要約文は載せていない。出典の種類と時期が党ごとに揃わないため、要約は出典を揃えて別の担当が原典と照合してから載せる。会派と政党は一致しない場合がある（無所属議員を含む会派など）。政党の公式ページは会派全体や議員個人の約束ではない。"
+}
