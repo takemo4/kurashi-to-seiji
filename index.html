@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261225-3">
+<link rel="stylesheet" href="assets/styles.css?v=20261225-4">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -36,7 +36,7 @@
   <div class="hero home-hero">
     <div>
       <h1>政治は、あなたの<span class="hl">生活</span>のどこに触れている？</h1>
-      <p class="note home-sample-note">試作です。サンプルの数字や関係図には、その場所に「サンプル」と書きます。政治家一覧は公式の議員一覧から作っています。</p>
+      <p class="note home-sample-note">試作です。サンプルの数字には、その場所に「サンプル」と書きます。政治家一覧は公式の議員一覧から作っています。</p>
     </div>
     <figure class="hero-art">
       <svg viewBox="0 0 420 270" role="img" aria-label="家と給与明細から国会議事堂へ点線がつながる図">
@@ -1244,7 +1244,7 @@
   <button type="button" class="back" data-go="home">← トップへ</button>
   <p class="section-label">政治家一覧</p>
   <h2 class="page-title">誰がいて、何を主張しているか</h2>
-  <p>名前を押すと、所属会派の政党の公式政策への入口、国会での発言の探し方、賛否がまだ出せない理由を、全員同じ形で見られます。一覧の行に主張の要約を付けていないのは、出典の種類と時期が党ごとに揃わないためです。</p>
+  <p>名前を押すと、同じ会派・同じ地域の議員、所属会派の政党の公式政策への入口、国会での発言の探し方、賛否がまだ出せない理由を、全員同じ形で見られます。一覧の行に主張の要約を付けていないのは、出典の種類と時期が党ごとに揃わないためです。</p>
   <p class="note" id="peopleMeta">公式の議員一覧を読み込んでいます。</p>
   <div class="people-tools">
     <div>
@@ -1285,24 +1285,10 @@
       <button type="button" class="chip people-more" id="peopleMore" hidden>もっと見る</button>
     </div>
     <div>
-      <div class="panel" id="personDetail"><h3>議員を選んでください</h3><p>名前を押すと、基本情報／所属会派の政党の主張／国会で何を言ったか／何に賛成・反対したか／分からないこと、の順で全員同じ形の詳細が出ます。主張の要約は、出典を揃えて照合してから載せるため、まだ出していません。</p></div>
-      <h2>関係図 <span class="sample">サンプル</span></h2>
-      <div class="relation"><svg viewBox="0 0 420 280" width="100%" role="img" aria-label="政治家の関係図の試作">
-        <line x1="110" y1="80" x2="300" y2="70" stroke="#211a16" stroke-width="2.5"/>
-        <line x1="110" y1="80" x2="210" y2="210" stroke="#655c55" stroke-width="2" stroke-dasharray="7 5"/>
-        <line x1="300" y1="70" x2="210" y2="210" stroke="#a89c92" stroke-width="2" stroke-dasharray="5 5"/>
-        <circle cx="110" cy="80" r="4" fill="#c93a12"/><circle cx="300" cy="70" r="4" fill="#c93a12"/><circle cx="210" cy="210" r="4" fill="#c93a12"/>
-        <text x="110" y="60" text-anchor="middle" font-size="15" font-weight="700">議員A</text>
-        <text x="300" y="50" text-anchor="middle" font-size="15" font-weight="700">議員B</text>
-        <text x="210" y="238" text-anchor="middle" font-size="15" font-weight="700">議員C</text>
-        <text x="205" y="92" text-anchor="middle" font-size="12" fill="#211a16">同じ政党（実線）</text>
-        <text x="96" y="155" font-size="12" fill="#211a16">同じ委員会（破線）</text>
-        <text x="262" y="150" font-size="12" fill="#655c55">共同提出（点線）</text>
-      </svg></div>
-
+      <div class="panel" id="personDetail"><h3>議員を選んでください</h3><p>名前を押すと、基本情報／同じ会派・同じ地域の議員／所属会派の政党の主張／国会で何を言ったか／何に賛成・反対したか／分からないこと、の順で全員同じ形の詳細が出ます。主張の要約は、出典を揃えて照合してから載せるため、まだ出していません。</p></div>
     </div>
   </div>
-  <p class="note">写真は載せていません。両院とも公式写真の無断転載を認めておらず、許諾が要るためです。一部だけ写真があると見え方に差が出るため、全員なしにします。会派は公式一覧の略称で、所属政党とは一致しない場合があります。関係図は形を示すサンプルで、実際の議員同士の関係ではありません。コメントはこのページ全体へのものだけを置き、議員個人ごとには付けません。公約や制度への意見は、各トピックのコメント欄で受け付けます。</p>
+  <p class="note">写真は載せていません。両院とも公式写真の無断転載を認めておらず、許諾が要るためです。一部だけ写真があると見え方に差が出るため、全員なしにします。会派は公式一覧の略称で、所属政党とは一致しない場合があります。「同じ会派・同じ地域の議員」は、公式議員一覧で会派・選挙区・比例ブロックが同じ人を集めたもので、仲の良さや意見の一致を示すものではありません。コメントはこのページ全体へのものだけを置き、議員個人ごとには付けません。公約や制度への意見は、各トピックのコメント欄で受け付けます。</p>
   <section class="comments" data-comments="politicians" aria-label="政治家一覧ページへのコメント"></section>
 </section>
 </main>
@@ -1313,6 +1299,6 @@
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字は試作サンプルです。政治家一覧は公式の議員一覧の事実項目で、基準日と取得日をページに書きます。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261225-3" defer></script>
+<script src="assets/app.js?v=20261225-4" defer></script>
 </body>
 </html>
