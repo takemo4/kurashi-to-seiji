@@ -1345,3 +1345,13 @@ td{line-height:1.65}
   .people-tools .pref-select,.people-search{max-width:none}
 }
 .person{gap:10px}.person-icon{width:30px;height:30px}.person-icon svg{width:26px;height:26px}
+
+/* 議員詳細の節構成（?v=20261225-1）: 全員同じ順番。囲わず区切り線だけ、
+   影・枠線・札なし。リンクは朱色の既存作法（detail-link）に揃える。 */
+#personDetail p{margin:0 0 10px}
+#personDetail h3{overflow-wrap:anywhere}
+.person-section{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:14px}
+.person-section h4{font-family:var(--head-font);font-size:18px;margin:0 0 8px;overflow-wrap:anywhere}
+.person-section p{overflow-wrap:anywhere}
+.person-unknowns{margin:0 0 10px;padding-left:1.4em}
+.person-unknowns li{margin:0 0 6px;overflow-wrap:anywhere}

@@ -1362,7 +1362,7 @@ function loadPoliticians() {
   if (politiciansScriptLoading) return;
   politiciansScriptLoading = true;
   const script = document.createElement('script');
-  script.src = 'assets/politicians.js?v=20261224-3';
+  script.src = 'assets/politicians.js?v=20261225-3';
   script.onload = () => { if (window.__loadPoliticiansData) window.__loadPoliticiansData(); };
   script.onerror = () => {
     politiciansScriptLoading = false;
