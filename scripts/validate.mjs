@@ -278,6 +278,68 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
   }
 }
 
+/* --- 政党の公式政策への入口（party-positions.json）の検証 ---
+   会派略称ごとに、対応政党・公式URL・出典の種類と時期・確認日・注意を
+   持つ。主張の要約文は持たない（出典を揃えて照合する次段階まで）。
+   出典が無い会派は url: null ＋理由（note）を必須にし、議員データの
+   全会派を網羅していないもの・余分な会派があるものは公開しない。 */
+{
+  const errs = [];
+  try {
+    const d = JSON.parse(await readFile(new URL('../data/party-positions.json', import.meta.url), 'utf8'));
+    const people = JSON.parse(await readFile(new URL('../data/politicians.json', import.meta.url), 'utf8')).people ?? [];
+    if (d.is_sample !== false) errs.push('party-positions is_sample は false です（実データ）');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.checked_at ?? '')) errs.push('party-positions checked_at（確認日）が日付ではありません');
+    const groups = d.groups ?? {};
+    const inData = new Set(people.map((x) => x.group));
+    for (const g of inData) {
+      if (!(g in groups)) errs.push(`party-positions 会派「${g}」がありません（全会派の網羅が必要）`);
+    }
+    for (const [g, e] of Object.entries(groups)) {
+      const where = `party-positions 会派「${g}」`;
+      if (!inData.has(g)) errs.push(`${where} 議員データに無い会派です（古い対応表の可能性）`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(e.checked_at ?? '')) errs.push(`${where} checked_at（確認日）が日付ではありません`);
+      if (!e.note) errs.push(`${where} note（揃わない理由・注意）がありません`);
+      if (!e.mapping_basis) errs.push(`${where} mapping_basis（会派と政党の対応の根拠）がありません`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(e.mapping_checked_at ?? '')) {
+        errs.push(`${where} mapping_checked_at（対応の確認日）が日付ではありません`);
+      }
+      if (e.party !== null && !e.party) errs.push(`${where} party（対応政党名か null）がありません`);
+      for (const key of ['summary', 'pledge_summary', 'claims']) {
+        if (key in e) errs.push(`${where} ${key} は持たない方針です（要約は照合体制で次段階）`);
+      }
+      const urls = e.url === null ? [] : [{ label: e.url_label, url: e.url }, ...(e.extra_urls ?? [])];
+      if (e.url === null) {
+        if (e.source_kind !== null || e.source_period !== null) {
+          errs.push(`${where} url が null なのに出典の種類・時期があります`);
+        }
+        // リンクが無い理由の種類: 所属政党なし / 政党公約の出典なし / 特定できていない
+        if (!['no_party', 'no_party_source', 'not_identified'].includes(e.no_url_kind)) {
+          errs.push(`${where} no_url_kind（リンクが無い理由の種類）が不正です: ${e.no_url_kind}`);
+        }
+      } else {
+        if (e.no_url_kind) errs.push(`${where} URLがあるのに no_url_kind があります`);
+        if (!e.party) errs.push(`${where} URLがあるのに対応政党名がありません`);
+        if (!e.source_kind) errs.push(`${where} source_kind（出典の種類）がありません`);
+        if (!e.source_period) errs.push(`${where} source_period（出典の時期）がありません`);
+        for (const l of urls) {
+          if (!l.label) errs.push(`${where} リンクの表示名がありません`);
+          let ok = false;
+          try { ok = new URL(l.url).protocol === 'https:'; } catch { ok = false; }
+          if (!ok) errs.push(`${where} URLが https の形式ではありません: ${l.url}`);
+        }
+      }
+    }
+    console.log(`政党公式政策への入口の検証OK（${Object.keys(groups).length}会派、確認日 ${d.checked_at}）`);
+  } catch (e) {
+    errs.push(`data/party-positions.json が読めません: ${e.message}`);
+  }
+  if (errs.length) {
+    console.error('政党公式政策への入口の検証で止めました:\n- ' + errs.join('\n- '));
+    process.exit(1);
+  }
+}
+
 /* --- JSの構文検査 ---
    遅延読み込みの politicians.js も含め、構文エラーで公開しない。 */
 {
