@@ -132,7 +132,7 @@ async function loadPoliticiansData() {
     // 入口の読み込みに失敗しても一覧は出し、詳細で失敗したことを書く。
     const [peopleResult, partyResult] = await Promise.allSettled([
       fetchJson('data/politicians.json'),
-      fetchJson('data/party-positions.json?v=20261225-3'),
+      fetchJson('data/party-positions.json?v=20261225-4'),
     ]);
     if (partyResult.status === 'fulfilled' && partyResult.value && partyResult.value.groups) {
       partyPositions = partyResult.value;
@@ -159,6 +159,291 @@ async function loadPoliticiansData() {
     peopleLoading = false;
   }
 }
+/* --- 同じ会派・同じ地域の議員（関係図・第1段階） ---
+   「仲良し図」ではなく、人物がどの集団・地域にいるかを示す。
+   線は個人ではなく集合（枝）へ引き、枝を開くと五十音順の一覧が出る。
+   同じ会派は最大314人いるため、人を点で全部描く図は作らない。
+   根拠は枝ごとに定義と基準日を書き、線の太さ・距離で近さを表さない。
+   委員会・政府役職・共同提出・選挙の相手は、公式名簿・記録を全員分
+   そろえてから足す（第2段階）。賛否一致率・親子・秘書経歴・派閥や
+   仲良しの噂は、事実で裏が取れない／計算指標になるため載せない
+   （理由は docs/architecture.md と tasks.md）。 */
+/* 関係節のCSSはトップ初回を重くしないため、遅延読み込みされる
+   このファイルから入れる。影・枠線・カード・丸囲い・ピルなし、
+   朱色は押せる文字（開く／閉じる・矢印・導線）だけ。
+   線の太さは全枝同じで、近さを表さない。枝の行全体が押せて高さ48px以上。 */
+const relStyle = document.createElement('style');
+relStyle.textContent = `
+#personDetail{scroll-margin-top:84px}
+#peopleCount{scroll-margin-top:84px}
+.rel-back{min-height:48px}
+.rel-center{display:flex;align-items:center;gap:10px;margin:0 0 4px;overflow-wrap:anywhere}
+.rel-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.rel-branches{border-left:2px solid #a89c92;margin:0 0 12px 4px;padding-left:18px}
+.rel-branch{position:relative;border-top:1px solid var(--line);padding:0 0 10px}
+.rel-branch::before{content:"";position:absolute;left:-18px;top:24px;width:14px;border-top:2px solid #a89c92}
+.rel-summary{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  width:100%;min-height:48px;padding:8px 0;background:none;border:0;
+  text-align:left;font-weight:800;
+}
+.rel-label{min-width:0;overflow-wrap:anywhere}
+.rel-count{white-space:nowrap}
+.rel-static-label{
+  display:flex;align-items:center;min-height:48px;margin:0;font-weight:800;
+  overflow-wrap:anywhere;
+}
+.rel-toggle{flex:none;color:var(--accent-deep);font-weight:800;font-size:14px}
+.rel-summary .rel-toggle-close{display:none}
+.rel-summary[aria-expanded="true"] .rel-toggle-open{display:none}
+.rel-summary[aria-expanded="true"] .rel-toggle-close{display:inline}
+.rel-basis{margin:0 0 8px}
+.rel-search-label{display:block;font-weight:700;font-size:14px;margin:6px 0 4px}
+.rel-search{
+  font:inherit;width:100%;padding:12px;min-height:48px;margin:6px 0 8px;
+  border:0;border-bottom:2px solid #a89c92;background:#faf7f4;color:var(--ink);
+  border-radius:8px 8px 0 0;box-sizing:border-box;
+}
+.rel-person{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  width:100%;min-height:48px;padding:8px 0;background:none;border:0;
+  border-top:1px solid var(--line);text-align:left;
+}
+.rel-person-main{min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.rel-kana,.rel-person-meta{color:var(--muted);font-size:14px}
+.rel-arrow{flex:none;color:var(--accent-deep);font-weight:800}
+.rel-person:hover b{text-decoration:underline;text-underline-offset:4px}
+.rel-more,.rel-listlink{min-height:48px;text-align:left}
+.rel-pref-links{display:flex;flex-wrap:wrap;gap:0 18px}
+.rel-pref-link{min-height:48px;text-align:left}
+`;
+document.head.appendChild(relStyle);
+
+const REL_PAGE_SIZE = 20;
+let currentPersonId = null;
+let relHistory = []; // 関係の枝から辿った時の「前の議員に戻る」用（議員idの積み重ね）
+let relBranches = new Map(); // 枝キー -> { people, shown, query, links }
+const UNAFFILIATED_GROUPS = ['無', '無所属'];
+
+function houseMetaOf(house) {
+  return house === '衆議院'
+    ? PEOPLE_META.houses.representatives : PEOPLE_META.houses.councillors;
+}
+function relDatesText(houses) {
+  return houses.map((h) => h + 'は' + fmtDate(houseMetaOf(h).source_as_of) + '現在').join('、') +
+    'の公式議員一覧によります。';
+}
+function buildRelBranches(p) {
+  const others = PEOPLE.filter((x) => x.id !== p.id);
+  const branches = [];
+  if (p.seat_type === 'district') {
+    const sameSeat = others.filter((x) =>
+      x.seat_type === 'district' && x.seat_name === p.seat_name);
+    branches.push({
+      key: 'seat', label: '同じ選挙区の議員', people: sameSeat,
+      basis: '選挙区名が「' + p.seat_name + '」と同じ議員です。' + relDatesText([p.house]),
+      zeroReason: p.house === '衆議院'
+        ? '衆議院の小選挙区は1つの選挙区から1人だけが選ばれるため、同じ選挙区の現職議員はいません。' +
+          '同じ選挙区で競った相手は、落選した人が現在の議員一覧にいないため、ここには出ていません。'
+        : 'この選挙区の現職議員は、公式一覧では本人だけです。',
+      links: sameSeat.length ? [{
+        label: '政治家一覧でこの選挙区の議員を全員見る（本人も含む）→',
+        filter: { query: p.seat_name },
+      }] : [],
+    });
+    const codes = p.prefecture_codes || [];
+    const prefNames = codes.map((c) => prefByCode(c).name);
+    branches.push({
+      key: 'prefecture', label: prefNames.join('・') + 'の選挙区の議員',
+      people: others.filter((x) => x.seat_type === 'district' &&
+        (x.prefecture_codes || []).some((c) => codes.includes(c))),
+      basis: prefNames.join('・') + 'の選挙区から選ばれた衆議院・参議院の議員です。' +
+        '比例代表は含みません。' + relDatesText(['衆議院', '参議院']),
+      links: codes.map((c) => ({
+        label: '政治家一覧で' + prefByCode(c).name + 'の選挙区の議員を見る' +
+          (codes.length > 1 ? '' : '（本人も含む）') + '→',
+        filter: { prefectureCode: c },
+      })),
+    });
+  } else if (p.seat_type === 'proportional_block') {
+    branches.push({
+      key: 'block', label: '同じ比例ブロックの議員',
+      people: others.filter((x) =>
+        x.seat_type === 'proportional_block' && x.block === p.block),
+      basis: '衆議院の比例代表・' + p.block + 'ブロックから選ばれた議員です。' +
+        relDatesText(['衆議院']),
+      blockPrefs: REP_BLOCK_PREFS[p.block] || [],
+      links: [{
+        label: '政治家一覧でこのブロックの議員を全員見る（本人も含む）→',
+        filter: { query: p.block + 'ブロック' },
+      }],
+    });
+  } else {
+    // 参議院の全国比例は、地域の枝を作らず理由を書く。
+    branches.push({
+      key: 'region-none', label: '同じ地域の議員', people: null,
+      reason: '参議院の比例代表は全国単位で、特定の都道府県の選挙区ではありません。' +
+        'そのため、同じ地域の議員という枝はありません。' +
+        '全国の比例代表の議員を「同じ地域」とは呼びません。',
+    });
+  }
+  if (UNAFFILIATED_GROUPS.includes(p.group)) {
+    // 無所属同士を線で結ぶと、事実でない関係を捏造することになる。
+    branches.push({
+      key: 'group-none', label: '同じ会派の議員', people: null,
+      reason: '公式一覧の会派が「' + p.group + '」で、会派に属していないため、' +
+        '同じ会派の議員はいません。「' + p.group + '」の議員同士が集まっているわけではありません。',
+    });
+  } else {
+    const otherHouse = p.house === '衆議院' ? '参議院' : '衆議院';
+    branches.push({
+      key: 'group', label: '同じ会派の議員',
+      people: others.filter((x) => x.house === p.house && x.group === p.group),
+      basis: p.house + 'の公式議員一覧で、会派の略称が「' + p.group + '」と同じ議員です（' +
+        fmtDate(houseMetaOf(p.house).source_as_of) + '現在）。' +
+        '会派は国会の中で一緒に活動する議員の集まりで、政党とは一致しない場合があります。',
+      links: [{
+        label: '政治家一覧で' + p.house + '・会派「' + p.group + '」の議員を全員見る（本人も含む）→',
+        filter: { house: p.house, group: p.group },
+      }],
+    });
+    const otherHousePeople = others.filter((x) =>
+      x.house === otherHouse && x.group === p.group);
+    if (otherHousePeople.length) {
+      branches.push({
+        key: 'other-house', label: otherHouse + 'で同じ略称の会派の議員',
+        people: otherHousePeople,
+        basis: '会派は院ごとに分かれています。' + otherHouse + 'で略称が「' + p.group +
+          '」と同じ会派の議員です。同じ略称でも、同じ政党とは限らず、この一覧だけでは分かりません。' +
+          relDatesText([otherHouse]),
+        links: [{
+          label: '政治家一覧で' + otherHouse + '・会派「' + p.group + '」の議員を全員見る→',
+          filter: { house: otherHouse, group: p.group },
+        }],
+      });
+    } else {
+      branches.push({
+        key: 'other-house-none', label: 'もう一方の院で同じ略称の会派の議員', people: null,
+        reason: otherHouse + 'に、略称が「' + p.group + '」と同じ会派はありません。' +
+          '略称が違う会派が同じ政党に対応する場合もありますが、この一覧だけでは分かりません。',
+      });
+    }
+  }
+  return branches;
+}
+function relFilteredPeople(branch) {
+  const q = (branch.query || '').trim().replace(/\s+/g, '')
+    .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  if (!q) return branch.people;
+  return branch.people.filter((x) =>
+    [x.name, x.name_kana].join('').replace(/\s+/g, '').includes(q));
+}
+function relListHtml(branch) {
+  const filtered = relFilteredPeople(branch);
+  const shown = filtered.slice(0, branch.shown);
+  let html = '';
+  if (branch.query) {
+    html += '<p class="note">この枝の中で条件に合う議員は' + filtered.length + '人です。</p>';
+  }
+  if (!shown.length) {
+    html += '<p class="note">この条件の議員は見つかりませんでした。</p>';
+  }
+  html += shown.map((x) =>
+    '<button type="button" class="rel-person" data-rel-person="' + esc(x.id) + '">' +
+    '<span class="rel-person-main"><b>' + esc(x.name) + '</b> ' +
+    '<span class="rel-kana">' + esc(x.name_kana) + '</span><br>' +
+    '<span class="rel-person-meta">' + esc(x.house) + '・' + esc(x.seat_name) +
+    '・会派「' + esc(x.group) + '」</span></span>' +
+    '<span class="rel-arrow" aria-hidden="true">→</span></button>'
+  ).join('');
+  if (filtered.length > shown.length) {
+    html += '<button type="button" class="detail-link rel-more" data-rel-more="' +
+      esc(branch.key) + '">もっと見る（あと' + (filtered.length - shown.length) + '人）↓</button>';
+  }
+  html += (branch.links || []).map((l, i) =>
+    '<br><button type="button" class="detail-link rel-listlink" data-rel-link="' +
+    esc(branch.key) + ':' + i + '">' + esc(l.label) + '</button>').join('');
+  return html;
+}
+function relBranchHtml(branch) {
+  if (!branch.people || !branch.people.length) {
+    const count = branch.people ? ' <span class="rel-count">0人</span>' : '';
+    return '<div class="rel-branch"><p class="rel-static-label"><span>' +
+      esc(branch.label) + count + '</span></p>' +
+      '<p class="note rel-basis">' + esc(branch.zeroReason || branch.reason || branch.basis) +
+      '</p></div>';
+  }
+  let extra = '';
+  if (branch.blockPrefs) {
+    extra = '<p class="note rel-basis">このブロックに含まれる県です。' +
+      '議員個人がどの県を代表するかは決まっていません。</p>' +
+      '<div class="rel-pref-links">' + branch.blockPrefs.map((c) =>
+        '<button type="button" class="detail-link rel-pref-link" data-rel-pref="' + c + '">' +
+        esc(prefByCode(c).name) + 'の選挙区の議員を見る→</button>').join('') + '</div>';
+  }
+  const search = branch.people.length > 30
+    ? '<label class="rel-search-label">この枝の中で名前・読みで絞る' +
+      '<input type="search" class="rel-search" data-rel-search="' + esc(branch.key) +
+      '" placeholder="例：あいさわ" autocomplete="off"></label>'
+    : '';
+  return '<div class="rel-branch">' +
+    '<button type="button" class="rel-summary" data-rel-toggle="' + esc(branch.key) +
+    '" aria-expanded="false" aria-controls="rel-body-' + esc(branch.key) + '">' +
+    '<span class="rel-label">' + esc(branch.label) +
+    ' <span class="rel-count">' + branch.people.length + '人</span></span>' +
+    '<span class="rel-toggle"><span class="rel-toggle-open">開く ↓</span>' +
+    '<span class="rel-toggle-close">閉じる ↑</span></span></button>' +
+    '<p class="note rel-basis">' + esc(branch.basis) + '</p>' +
+    '<div class="rel-body" id="rel-body-' + esc(branch.key) + '" hidden>' + extra + search +
+    '<div class="rel-list">' + relListHtml(branch) + '</div></div></div>';
+}
+function relationshipSection(p, fetched) {
+  const branches = buildRelBranches(p);
+  relBranches = new Map(branches.map((b) => [b.key,
+    { ...b, shown: REL_PAGE_SIZE, query: '' }]));
+  const reps = PEOPLE_META.houses.representatives;
+  const cous = PEOPLE_META.houses.councillors;
+  return '<h4>同じ会派・同じ地域の議員</h4>' +
+    '<p>同じ会派・同じ地域にいるという事実だけで、仲が良い・意見が同じという意味ではありません。' +
+    '人数は本人を除き、並びは読みの五十音順です。</p>' +
+    '<p class="rel-center"><span class="rel-dot" aria-hidden="true"></span>' +
+    '<span><b>' + esc(p.name) + '</b>（' + esc(p.house) + '・' + esc(p.seat_name) +
+    '・会派「' + esc(p.group) + '」）</span></p>' +
+    '<div class="rel-branches">' +
+    branches.map((b) => relBranchHtml(relBranches.get(b.key))).join('') + '</div>' +
+    '<p class="note">まだ出していない関係があります。同じ委員会の議員と委員長・理事、' +
+    '首相・大臣・副大臣・大臣政務官などの政府役職は、公式の名簿を全員分そろえて' +
+    '基準日・出典つきで確認する作業が済んでいないため、まだ出していません。次の段階で足す予定です。' +
+    '法案を共同で提出した議員と、同じ選挙区で競った相手（落選した人は現在の議員一覧にいません）も、' +
+    '公式記録の取得と現職への対応付けが済んでいないため、まだ出していません。</p>' +
+    '<p class="note">出典：<a href="' + esc(reps.source_url) + '" target="_blank" rel="noopener">' +
+    '衆議院「議員一覧」（公式）↗</a>（' + fmtDate(reps.source_as_of) + '現在）／' +
+    '<a href="' + esc(cous.source_url) + '" target="_blank" rel="noopener">' +
+    '参議院「議員一覧（50音順）」（公式）↗</a>（' + fmtDate(cous.source_as_of) +
+    '現在）。取得日は' + fetched + 'です。基準日より後の辞職・補欠選挙・会派の異動は、' +
+    '次回の取得まで反映されません。</p>';
+}
+function applyRelListFilter(filter) {
+  peopleFilter.query = filter.query || '';
+  $('peopleSearch').value = peopleFilter.query;
+  peopleFilter.house = filter.house || 'すべて';
+  document.querySelectorAll('#houseChips .chip').forEach((c) =>
+    c.setAttribute('aria-pressed', String(c.textContent === peopleFilter.house)));
+  peopleFilter.group = filter.group || 'すべて';
+  $('groupSelect').value = peopleFilter.group;
+  peopleFilter.includeProportional = false;
+  $('propToggle').setAttribute('aria-pressed', 'false');
+  selectPrefecture(filter.prefectureCode ? Number(filter.prefectureCode) : 'all');
+  $('peopleCount').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function showPersonFromRelation(p) {
+  renderPersonDetail(p);
+  const detail = $('personDetail');
+  detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const heading = detail.querySelector('h3');
+  if (heading) heading.focus({ preventScroll: true });
+}
+
 /* 議員詳細は全員同じ節構成にする。節が無い人が「情報が少ない人」に
    見えないよう、出せないものは理由を書いて節自体は残す。 */
 function partyPositionSection(p) {
@@ -217,6 +502,7 @@ function renderPersonDetail(p) {
     '主張の要約はまだ出していません（出典の種類と時期が党ごとに揃わないため）。公式ページへの入口だけを置いています。',
     '国会での発言は、このサイトに取り込んでいません。会議録の収録の遅れ（本会議で1〜2か月ほど）で、直近の発言が公式検索にもまだ載っていない場合があります。',
     '個人の賛否は、衆議院では原則として記録に残らず、衆参で条件が揃わないため、まだ出していません。',
+    '同じ委員会の議員、政府役職、法案を共同で提出した議員、同じ選挙区で競った相手との関係は、まだ出していません（理由は「同じ会派・同じ地域の議員」の節に書いています）。',
     '基本情報は' + fmtDate(houseMeta.source_as_of) + '現在の公式一覧に基づきます。' +
       (lagNote || 'それより後の辞職・補欠選挙・会派の異動は、次回の取得まで反映されません。'),
   ];
@@ -226,8 +512,15 @@ function renderPersonDetail(p) {
     no_party_source: 'この会派については政党公約の出典がありません（理由は上の節に書いています）。',
     not_identified: '対応する政党の公式政策ページを特定できていません（理由は上の節に書いています）。',
   }[entry.no_url_kind] || '政党の公式政策への入口を出していません（理由は上の節に書いています）。');
+  currentPersonId = p.id;
+  const previous = relHistory.length
+    ? PEOPLE.find((x) => x.id === relHistory[relHistory.length - 1]) : null;
   $('personDetail').innerHTML =
-    '<h3>' + esc(p.name) + '（' + esc(p.name_kana) + '）</h3>' +
+    (previous
+      ? '<button type="button" class="detail-link rel-back" data-rel-back="1">' +
+        '← 前の議員（' + esc(previous.name) + '）に戻る</button>'
+      : '') +
+    '<h3 tabindex="-1">' + esc(p.name) + '（' + esc(p.name_kana) + '）</h3>' +
     '<section class="person-section"><h4>基本情報</h4>' +
     '<p>' + esc(p.house) + '・会派「' + esc(p.group) + '」（公式一覧の略称）<br>' +
     esc(p.seat_name) + '<br>任期満了：' + fmtDate(p.term_end) +
@@ -236,6 +529,7 @@ function renderPersonDetail(p) {
     esc(p.house) + '公式のプロフィール ↗</a></p>' +
     '<p class="note">出典：' + esc(p.house) + 'の公式議員一覧（' + fmtDate(houseMeta.source_as_of) +
     '現在、取得日' + fetched + '）。' + lagNote + '</p></section>' +
+    '<section class="person-section">' + relationshipSection(p, fetched) + '</section>' +
     '<section class="person-section">' + partyPositionSection(p) + '</section>' +
     '<section class="person-section"><h4>国会で何を言ったか</h4>' +
     '<p>発言の本文はこのサイトに保存していません。国立国会図書館の公式検索で読めます。</p>' +
@@ -260,8 +554,64 @@ $('personList').addEventListener('click', (e) => {
   if (!btn) return;
   const p = PEOPLE.find((x) => x.id === btn.dataset.person);
   if (!p) return;
+  relHistory = [];
   renderPersonDetail(p);
   if (window.innerWidth < 820) $('personDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+$('personDetail').addEventListener('click', (e) => {
+  const toggle = e.target.closest('[data-rel-toggle]');
+  if (toggle) {
+    const body = toggle.closest('.rel-branch').querySelector('.rel-body');
+    const opening = body.hidden;
+    body.hidden = !opening;
+    toggle.setAttribute('aria-expanded', String(opening));
+    return;
+  }
+  const more = e.target.closest('[data-rel-more]');
+  if (more) {
+    const branch = relBranches.get(more.dataset.relMore);
+    if (!branch) return;
+    branch.shown += REL_PAGE_SIZE;
+    const list = more.closest('.rel-list');
+    list.innerHTML = relListHtml(branch);
+    const next = list.querySelector('[data-rel-more]') || list.querySelector('[data-rel-link]');
+    if (next) next.focus({ preventScroll: true });
+    return;
+  }
+  const personBtn = e.target.closest('[data-rel-person]');
+  if (personBtn) {
+    const p = PEOPLE.find((x) => x.id === personBtn.dataset.relPerson);
+    if (!p) return;
+    if (currentPersonId) relHistory.push(currentPersonId);
+    showPersonFromRelation(p);
+    return;
+  }
+  const back = e.target.closest('[data-rel-back]');
+  if (back) {
+    const id = relHistory.pop();
+    const p = PEOPLE.find((x) => x.id === id);
+    if (p) showPersonFromRelation(p);
+    return;
+  }
+  const link = e.target.closest('[data-rel-link]');
+  if (link) {
+    const [key, index] = link.dataset.relLink.split(':');
+    const branch = relBranches.get(key);
+    const target = branch && (branch.links || [])[Number(index)];
+    if (target) applyRelListFilter(target.filter);
+    return;
+  }
+  const pref = e.target.closest('[data-rel-pref]');
+  if (pref) applyRelListFilter({ prefectureCode: Number(pref.dataset.relPref) });
+});
+$('personDetail').addEventListener('input', (e) => {
+  const input = e.target.closest('[data-rel-search]');
+  if (!input) return;
+  const branch = relBranches.get(input.dataset.relSearch);
+  if (!branch) return;
+  branch.query = input.value;
+  branch.shown = REL_PAGE_SIZE;
+  input.closest('.rel-body').querySelector('.rel-list').innerHTML = relListHtml(branch);
 });
 $('peopleMore').addEventListener('click', () => {
   peopleShownLimit += PEOPLE_PAGE_SIZE;

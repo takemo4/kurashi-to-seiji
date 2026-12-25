@@ -183,7 +183,6 @@ th{width:130px;color:var(--accent-deep)}
 .person-icon svg{width:36px;height:36px}
 .person .who{flex:1;min-width:0}
 .party{color:var(--muted);font-size:14px}
-.relation{background:var(--paper);border-radius:var(--radius);padding:10px}
 svg text{font-family:inherit}
 
 footer{
@@ -372,7 +371,7 @@ h1{font-size:clamp(42px,6vw,72px)}
 
 /* 本人訂正: カード自体は良い。AIっぽいのは枠線が見えることと謎の影。
    カードは薄い面の違いだけで示し、枠線と影は付けない。 */
-.metric,.topic,.person,.cat,.home-sim,.panel,.diet-card,.bars,.relation{
+.metric,.topic,.person,.cat,.home-sim,.panel,.diet-card,.bars{
   background:#faf7f4;border:0;border-radius:12px;
   padding:18px;margin:0 0 12px;
 }
@@ -742,7 +741,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 /* 2026-12-20 ペルソナ批評1巡目（高校生）の修正と、地図の追加。
    薄い面は「面全体が押せるもの」専用にする。押せない説明・グラフ・コメントは
    白地＋線だけにし、面があるのに押せない誤認をなくす。 */
-.panel,.bars,.relation,.compare-block,.comment{
+.panel,.bars,.compare-block,.comment{
   background:none;border:0;border-top:1px solid var(--line);border-radius:0;
   padding:16px 2px;margin:0 0 12px;
 }
@@ -1355,3 +1354,4 @@ td{line-height:1.65}
 .person-section p{overflow-wrap:anywhere}
 .person-unknowns{margin:0 0 10px;padding-left:1.4em}
 .person-unknowns li{margin:0 0 6px;overflow-wrap:anywhere}
+
