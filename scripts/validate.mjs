@@ -200,6 +200,35 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
   if (/box-shadow\s*:/.test(html)) htmlErrors.push('index.html に box-shadow があります（影ゼロの方針）');
   const css = await readFile(new URL('../assets/styles.css', import.meta.url), 'utf8');
   if (/box-shadow\s*:/.test(css)) htmlErrors.push('styles.css に box-shadow があります（影ゼロの方針）');
+  // 特性テスト: スクロール・開閉・読み上げの行き先 id が実在すること。
+  // リファクタリングで属性や id を消しても、押して初めて気づく形にしない。
+  for (const attr of ['data-scroll-to', 'data-open-method', 'data-scroll-home']) {
+    for (const m of html.matchAll(new RegExp('\\b' + attr + '="([^"]+)"', 'g'))) {
+      if (!seen.has(m[1])) htmlErrors.push(`${attr}="${m[1]}" の行き先 id がありません`);
+    }
+  }
+  for (const m of html.matchAll(/\baria-labelledby="([^"]+)"/g)) {
+    for (const id of m[1].trim().split(/\s+/)) {
+      if (!seen.has(id)) htmlErrors.push(`aria-labelledby="${id}" の行き先 id がありません`);
+    }
+  }
+  // 特性テスト: キャッシュ回避の版番号 ?v= は機能する4箇所で一致すること。
+  // 1箇所だけ古いと、古いJS/CSS/データと新しい画面が混ざって表示が壊れる。
+  const appJs = await readFile(new URL('../assets/app.js', import.meta.url), 'utf8');
+  const politiciansJs = await readFile(new URL('../assets/politicians.js', import.meta.url), 'utf8');
+  const versions = [
+    ['index.html の styles.css', [...html.matchAll(/assets\/styles\.css\?v=([0-9A-Za-z-]+)/g)]],
+    ['index.html の app.js', [...html.matchAll(/assets\/app\.js\?v=([0-9A-Za-z-]+)/g)]],
+    ['app.js の politicians.js 遅延読み込み', [...appJs.matchAll(/assets\/politicians\.js\?v=([0-9A-Za-z-]+)/g)]],
+    ['politicians.js の party-positions.json', [...politiciansJs.matchAll(/data\/party-positions\.json\?v=([0-9A-Za-z-]+)/g)]],
+  ];
+  for (const [where, found] of versions) {
+    if (found.length !== 1) htmlErrors.push(`版番号 ?v= が ${where} に ${found.length}件あります（1件のはず）`);
+  }
+  const versionValues = new Set(versions.flatMap(([, found]) => found.map((m) => m[1])));
+  if (versionValues.size > 1) {
+    htmlErrors.push(`版番号 ?v= が4箇所で一致していません: ${[...versionValues].join(' / ')}`);
+  }
   if (htmlErrors.length) {
     console.error('index.html の構造検査で止めました:\n- ' + htmlErrors.join('\n- '));
     process.exit(1);
