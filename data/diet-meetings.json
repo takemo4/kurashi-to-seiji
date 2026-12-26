@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-12-25T01:45:48.440Z",
+  "fetched_at": "2026-12-26T03:55:10.940Z",
   "range": {
-    "from": "2026-12-04",
-    "until": "2026-12-25"
+    "from": "2026-12-05",
+    "until": "2026-12-26"
   },
   "source": "国会会議録検索システム（国立国会図書館）",
   "source_url": "https://kokkai.ndl.go.jp/",
-  "count": 17,
+  "count": 12,
   "meetings": [
     {
       "session": 222,
@@ -15,14 +15,6 @@
       "issue": "第12号",
       "date": "2026-12-11",
       "meeting_url": "https://kokkai.ndl.go.jp/txt/122205254X01220261211"
-    },
-    {
-      "session": 222,
-      "house": "衆議院",
-      "meeting": "安全保障委員会",
-      "issue": "第4号",
-      "date": "2026-12-04",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122203815X00420261204"
     },
     {
       "session": 222,
@@ -74,14 +66,6 @@
     },
     {
       "session": 222,
-      "house": "衆議院",
-      "meeting": "議院運営委員会国会法改正等及び国会改革に関する小委員会",
-      "issue": "第7号",
-      "date": "2026-12-04",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122204033X00720261204"
-    },
-    {
-      "session": 222,
       "house": "参議院",
       "meeting": "経済産業委員会",
       "issue": "第10号",
@@ -107,14 +91,6 @@
     {
       "session": 222,
       "house": "参議院",
-      "meeting": "災害対策及び東日本大震災復興特別委員会",
-      "issue": "第4号",
-      "date": "2026-12-04",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122215384X00420261204"
-    },
-    {
-      "session": 222,
-      "house": "参議院",
       "meeting": "総務委員会",
       "issue": "第5号",
       "date": "2026-12-08",
@@ -127,22 +103,6 @@
       "issue": "第3号",
       "date": "2026-12-15",
       "meeting_url": "https://kokkai.ndl.go.jp/txt/122205007X00320261215"
-    },
-    {
-      "session": 222,
-      "house": "衆議院",
-      "meeting": "法務委員会",
-      "issue": "第6号",
-      "date": "2026-12-04",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205206X00620261204"
-    },
-    {
-      "session": 222,
-      "house": "衆議院",
-      "meeting": "文部科学委員会",
-      "issue": "第6号",
-      "date": "2026-12-04",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205124X00620261204"
     }
   ]
 }
