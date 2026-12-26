@@ -309,11 +309,11 @@ function loadComments(pageId) {
     const raw = localStorage.getItem(COMMENT_PREFIX + pageId);
     const list = raw ? JSON.parse(raw) : [];
     return Array.isArray(list) ? list.filter((c) => c && typeof c.body === 'string') : [];
-  } catch (e) { return []; }
+  } catch { return []; }
 }
 function saveComments(pageId, list) {
   try { localStorage.setItem(COMMENT_PREFIX + pageId, JSON.stringify(list)); return true; }
-  catch (e) { return false; }
+  catch { return false; }
 }
 function renderComments(box, pageId) {
   const list = loadComments(pageId);
@@ -418,11 +418,11 @@ async function renderDietDay() {
   try {
     const res = await fetch('data/diet-meetings.json', { signal: AbortSignal.timeout(4000) });
     if (res.ok) data = await res.json();
-  } catch (e) { /* 取得できない時は確認済み抜粋を表示する */ }
+  } catch { /* 取得できない時は確認済み抜粋を表示する */ }
   try {
     const res = await fetch('data/diet-summaries.json', { signal: AbortSignal.timeout(4000) });
     if (res.ok) summaries = (await res.json()).summaries || {};
-  } catch (e) { /* 要約ファイルがなければ全件「まだありません」 */ }
+  } catch { /* 要約ファイルがなければ全件「まだありません」 */ }
   const isFallback = !data || !Array.isArray(data.meetings) || !data.meetings.length;
   if (isFallback) data = DIET_DAY_FALLBACK;
   const meetings = [...data.meetings].sort((a, b) =>
@@ -477,6 +477,11 @@ function parseHash() {
   return { name: VIEWS.includes(name) ? name : 'home', param: param || null };
 }
 
+// 見出しへフォーカスを移す（画面遷移・目次ジャンプで読み上げ位置を合わせる）。
+function focusHeading(el) {
+  el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+}
 function go(name, { focus = true, param = null, push = true } = {}) {
   if (name === 'diet') name = 'ledger';
   if (!VIEWS.includes(name)) name = 'home';
@@ -508,7 +513,7 @@ function go(name, { focus = true, param = null, push = true } = {}) {
   if (push && location.hash !== hash) history.pushState(null, '', hash);
   if (focus) {
     const heading = document.querySelector('#view-' + name + ' h1, #view-' + name + ' .page-title');
-    if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+    if (heading) focusHeading(heading);
   }
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -550,7 +555,7 @@ document.addEventListener('click', (e) => {
     if (el) {
       el.scrollIntoView({ block: 'start' });
       const heading = el.querySelector('h2');
-      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+      if (heading) focusHeading(heading);
     }
     return;
   }
@@ -606,7 +611,7 @@ document.addEventListener('click', (e) => {
         criteria.open = true;
         criteria.scrollIntoView({ block: 'start' });
         const summary = criteria.querySelector('summary');
-        if (summary) { summary.setAttribute('tabindex', '-1'); summary.focus({ preventScroll: true }); }
+        if (summary) focusHeading(summary);
       }
       return;
     }
@@ -629,8 +634,11 @@ const CAT_NAME_HTML = {
   '環境とエネルギー': '環境と<wbr>エネルギー', '選挙と参加': '選挙と<wbr>参加',
   '外交と戦争・平和': '外交と<wbr>戦争・平和', '憲法と国の仕組み': '憲法と<wbr>国の仕組み',
 };
+function wbrHtml(table, text) {
+  return table[text] || esc(text);
+}
 function catNameHtml(name) {
-  return CAT_NAME_HTML[name] || esc(name);
+  return wbrHtml(CAT_NAME_HTML, name);
 }
 /* サブ表示は「・」の後でのみ折れるよう、語＋「・」を折れない単位にする */
 function subHtml(sub) {
@@ -653,7 +661,7 @@ const TITLE_HTML = {
   '家賃と住まいの支援をどうするか': '家賃と住まいの<wbr>支援をどうするか',
 };
 function titleHtml(title) {
-  return TITLE_HTML[title] || esc(title);
+  return wbrHtml(TITLE_HTML, title);
 }
 const THEME_NAME_HTML = {
   '借金と国のお金（国の予算はどこにいくら配られるか）': '借金と国のお金（国の予算は<wbr>どこにいくら配られるか）',
@@ -667,7 +675,7 @@ const THEME_NAME_HTML = {
   '戦争と平和（何が決められているか）': '戦争と平和（何が<wbr>決められているか）',
 };
 function themeNameHtml(name) {
-  return THEME_NAME_HTML[name] || esc(name);
+  return wbrHtml(THEME_NAME_HTML, name);
 }
 function renderCats(id) {
   /* 12分類すべて同じ見た目・同じ矢印にする。優先は並び順だけで示し、
@@ -1258,7 +1266,7 @@ $('ledgerScopeJump').addEventListener('click', () => {
   criteria.open = true;
   scope.scrollIntoView({ block: 'start' });
   const summary = scope.querySelector('summary');
-  if (summary) { summary.setAttribute('tabindex', '-1'); summary.focus({ preventScroll: true }); }
+  if (summary) focusHeading(summary);
 });
 
 /* --- トピック詳細（固定した型） --- */
@@ -1331,7 +1339,6 @@ function renderTopic(id) {
 
     '<section class="topic-section" id="topic-sec-sources"><h3 tabindex="-1">出典</h3>' +
     '<p>原文へのリンクはまだ置けていません。理由は、国会の公式情報とまだつながっていないからです。つながったら、国会公式（議案・会議録・委員会資料）、省庁公式、政党公式発表、議員本人の公式発信、報道の順に置きます。</p>' +
-    '' +
     '<button type="button" class="detail-link" data-go="ledger">国会の議論の一覧を見る →</button></section>';
   const commentsBox = $('topicComments');
   commentsBox.querySelector('h2')?.removeAttribute('id');
@@ -1360,7 +1367,7 @@ function loadPoliticians() {
   if (politiciansScriptLoading) return;
   politiciansScriptLoading = true;
   const script = document.createElement('script');
-  script.src = 'assets/politicians.js?v=20261226-1';
+  script.src = 'assets/politicians.js?v=20261226-2';
   script.onload = () => { if (window.__loadPoliticiansData) window.__loadPoliticiansData(); };
   script.onerror = () => {
     politiciansScriptLoading = false;
@@ -1421,6 +1428,7 @@ loadExternalData();
    本番は1日1回の審査で承認されたものだけ公開し、不承認も理由つきで公開する。
    攻撃的・個人情報・宣伝は本文を伏せ、重複など安全なものだけ内容を出す。 */
 const TOPICBOX_KEY = 'kurashi-topicbox-v1';
+const TOPICBOX_STANCES = ['賛成', '反対', '分からない', '知りたい'];
 const TOPICBOX_SAMPLE_TOPICS = [
   { id: 'sample-pay', question: '給料から引かれるお金は、なぜこんなに多いの？',
     reason: '明細を見ても、何に使われているのか分からなかったから。', name: 'サンプル投稿者', date: '2026年12月19日承認',
@@ -1463,11 +1471,11 @@ function loadTopicbox() {
              account: (data.account && typeof data.account === 'object') ? data.account : null,
              loggedIn: !!data.loggedIn,
              myTopics: Array.isArray(data.myTopics) ? data.myTopics : [] };
-  } catch (e) { return { pending: [], opinions: {}, corrections: [], account: null, loggedIn: false, myTopics: [] }; }
+  } catch { return { pending: [], opinions: {}, corrections: [], account: null, loggedIn: false, myTopics: [] }; }
 }
 function saveTopicbox(data) {
   try { localStorage.setItem(TOPICBOX_KEY, JSON.stringify(data)); return true; }
-  catch (e) { return false; }
+  catch { return false; }
 }
 function topicboxUser(data) { return (data.account && data.loggedIn) ? data.account : null; }
 function renderTopicboxAccount(data) {
@@ -1576,7 +1584,7 @@ function renderTopicbox() {
         (user && !t.withdrawn
           ? '<form class="comment-form topicbox-my-opinion" data-my-topic="' + ti + '" novalidate>' +
             '<fieldset class="topicbox-stances"><legend>あなたの立場</legend>' +
-            ['賛成', '反対', '分からない', '知りたい'].map((x) =>
+            TOPICBOX_STANCES.map((x) =>
               '<label><input type="radio" name="stance" value="' + x + '"' + (x === '分からない' ? ' checked' : '') + '> ' + x + '</label>').join('') +
             '</fieldset><label>理由（300文字まで）<textarea name="body" maxlength="300" rows="3" required></textarea></label>' +
             '<p class="note comment-error" role="alert" hidden></p>' +
@@ -1592,7 +1600,7 @@ function renderTopicbox() {
     topicsBox.innerHTML = myHtml + TOPICBOX_SAMPLE_TOPICS.map((t) => {
       const mine = Array.isArray(data.opinions[t.id]) ? data.opinions[t.id] : [];
       const all = t.opinions.concat(mine);
-      const counts = ['賛成', '反対', '分からない', '知りたい'].map((s) =>
+      const counts = TOPICBOX_STANCES.map((s) =>
         s + ' ' + all.filter((o) => o.stance === s).length + '件').join('／');
       return '<article class="topicbox-topic"><h4>' + esc(t.question) + '</h4>' +
         '<p>' + esc(t.reason) + '</p>' +
@@ -1609,7 +1617,7 @@ function renderTopicbox() {
           esc(o.name || '名前なし') + '</span></p><p class="comment-body">' + esc(o.body) + '</p></article>').join('') + '</div>' +
         (user ? '<form class="comment-form topicbox-opinion" data-topic="' + esc(t.id) + '" novalidate>' : '<p class="note">議論に投稿するにはアカウントが必要です。見るだけなら不要です。</p><form class="comment-form topicbox-opinion" data-topic="' + esc(t.id) + '" novalidate hidden>') +
         '<fieldset class="topicbox-stances"><legend>あなたの立場</legend>' +
-        ['賛成', '反対', '分からない', '知りたい'].map((s) =>
+        TOPICBOX_STANCES.map((s) =>
           '<label><input type="radio" name="stance" value="' + s + '"' + (s === '分からない' ? ' checked' : '') + '> ' + s + '</label>').join('') +
         '</fieldset>' +
         '<label>理由（300文字まで）<textarea name="body" maxlength="300" rows="3" required></textarea></label>' +

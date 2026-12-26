@@ -36,10 +36,13 @@ function personMatchesPrefecture(p) {
   }
   return false;
 }
-function filteredPeople() {
-  // 読みはひらがなで持っているため、カタカナで打たれても当たるように寄せる。
-  const q = peopleFilter.query.trim().replace(/\s+/g, '')
+// 読みはひらがなで持っているため、カタカナで打たれても当たるように寄せる。
+function normalizeKanaQuery(query) {
+  return query.trim().replace(/\s+/g, '')
     .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+}
+function filteredPeople() {
+  const q = normalizeKanaQuery(peopleFilter.query);
   return PEOPLE.filter((p) =>
     (peopleFilter.house === 'すべて' || p.house === peopleFilter.house) &&
     (peopleFilter.group === 'すべて' || p.group === peopleFilter.group) &&
@@ -130,7 +133,7 @@ async function loadPoliticiansData() {
     // 入口の読み込みに失敗しても一覧は出し、詳細で失敗したことを書く。
     const [peopleResult, partyResult] = await Promise.allSettled([
       fetchJson('data/politicians.json'),
-      fetchJson('data/party-positions.json?v=20261226-1'),
+      fetchJson('data/party-positions.json?v=20261226-2'),
     ]);
     if (partyResult.status === 'fulfilled' && partyResult.value && partyResult.value.groups) {
       partyPositions = partyResult.value;
@@ -331,8 +334,7 @@ function buildRelBranches(p) {
   return branches;
 }
 function relFilteredPeople(branch) {
-  const q = (branch.query || '').trim().replace(/\s+/g, '')
-    .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  const q = normalizeKanaQuery(branch.query || '');
   if (!q) return branch.people;
   return branch.people.filter((x) =>
     [x.name, x.name_kana].join('').replace(/\s+/g, '').includes(q));
@@ -484,8 +486,7 @@ function partyPositionSection(p) {
     '。確認日：' + fmtDate(entry.checked_at) + '。' + esc(entry.note) + '</p>' + mapping + common;
 }
 function renderPersonDetail(p) {
-  const houseMeta = p.house === '衆議院'
-    ? PEOPLE_META.houses.representatives : PEOPLE_META.houses.councillors;
+  const houseMeta = houseMetaOf(p.house);
   const fetchedIso = new Date(PEOPLE_META.fetched_at)
     .toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
   const fetched = fmtDate(fetchedIso);
