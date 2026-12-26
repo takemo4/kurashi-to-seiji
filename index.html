@@ -7,7 +7,7 @@
 <meta name="kurashi-api-base" content="">
 <meta name="description" content="政治で決まったことが自分の生活にどう影響するかを、生活の言葉と出典つきで分かるようにする試作サイトです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='24' r='14' fill='%23c93a12'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%23f5b921' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='24' r='3.2' fill='%23c93a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261225-4">
+<link rel="stylesheet" href="assets/styles.css?v=20261226-1">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -36,7 +36,7 @@
   <div class="hero home-hero">
     <div>
       <h1>政治は、あなたの<span class="hl">生活</span>のどこに触れている？</h1>
-      <p class="note home-sample-note">試作です。サンプルの数字には、その場所に「サンプル」と書きます。政治家一覧は公式の議員一覧から作っています。</p>
+      <p class="note home-sample-note">試作です。サンプルの数字には「サンプル」と書きます。</p>
     </div>
     <figure class="hero-art">
       <svg viewBox="0 0 420 270" role="img" aria-label="家と給与明細から国会議事堂へ点線がつながる図">
@@ -80,7 +80,7 @@
       <div class="sim-links">
         <button type="button" class="detail-link" data-go="tax" data-scroll-to="budgetUse">国の予算の使い道 →</button>
         <button type="button" class="detail-link" data-go="tax" data-scroll-to="outsideRange">150万未満・1,200万超 →</button>
-        <button type="button" class="detail-link" data-go="tax" data-scroll-to="incomeMeasure">内訳と物差し →</button>
+        <button type="button" class="detail-link" data-go="tax" data-scroll-to="incomeMeasure">内訳と平均・中央値 →</button>
         <button type="button" class="detail-link" data-go="tax" data-scroll-to="taxSources">出典と前提 →</button>
       </div>
     </div>
@@ -104,7 +104,6 @@
 
   <section class="home-topics" aria-labelledby="homeTopicsTitle">
     <div class="section-head"><h2 id="homeTopicsTitle">今決まる・決まったこと</h2><span class="rule" aria-hidden="true"></span><span class="home-checked">12月23日確認</span></div>
-    <p class="note home-topics-note">国民の話題から、生活への影響で選んだ3件です。</p>
     <button type="button" class="home-topic" data-go="publictopics" data-scroll-to="ptFood">
       <span class="home-topic-head"><span class="home-topic-status">決まったこと・2027年4月から</span><span class="card-open" aria-hidden="true">→</span></span>
       <h3>食品の消費税が、2年間だけ8%から1%になる</h3>
@@ -151,7 +150,7 @@
 
   <div class="section home-categories" id="homeCategories">
     <div class="section-head"><h2>生活テーマ<wbr>12分類</h2><span class="rule" aria-hidden="true"></span></div>
-    <p class="note">身近なものから並べています。重要さの順位ではありません。準備中もあります。</p>
+    <p class="note">重要さの順位ではありません。準備中もあります。</p>
     <div class="grid10" id="catGrid"></div>
   </div>
 </section>
@@ -159,7 +158,6 @@
 <!-- TAX -->
 <section id="view-tax" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">お金と仕事</p>
   <h2 class="page-title">今、自分が払っている<wbr>税金と社会保険料</h2>
   <p class="lead">給料から引かれるものは、全部が税金ではありません。所得税・住民税は税金、健康保険料・厚生年金保険料・雇用保険料は社会保険料です。</p>
   <div class="panel">
@@ -253,19 +251,19 @@
     </div>
   </div>
   <div class="section" id="incomeMeasure">
-    <h2>年収の物差し</h2>
+    <h2>年収の平均と中央値</h2>
     <p class="note">開始値の420万円は試作で決めた金額で、平均や中央値ではありません。平均と中央値は違う物差しです。全世帯では、平均以下の世帯が61.5%です（厚生労働省「2025年 国民生活基礎調査」）。</p>
     <table class="measure-table">
-      <tr><th scope="row">個人の平均給与</th><td>平均給与は478万円です（2024年分、1年を通じて勤務した給与所得者、国税庁「民間給与実態統計調査」）。平均は、高い年収の人に引っ張られます。内訳は、男性587万円／女性333万円、正社員（正職員）545万円／正社員（正職員）以外206万円です（いずれも2024年分、1年を通じて勤務した給与所得者、国税庁）。<br><a href="https://www.nta.go.jp/publication/statistics/kokuzeicho/minkan/gaiyou/2024.htm" target="_blank" rel="noopener">出典：国税庁「令和6年分 民間給与実態統計調査」→</a></td></tr>
-      <tr><th scope="row">世帯の所得</th><td>世帯の所得の中央値は451万円、18歳未満の子どもがいる世帯では766万円です（2024年の1年間の所得、税金や社会保険料を引く前、厚生労働省「2025年 国民生活基礎調査」）。世帯の所得は、家族全員の収入を合わせたものです。このページの年収バーの計算（会社員1人・独身・扶養なし）とは単位が違います。全世帯の451万円には高齢者世帯（全世帯の31.9%）が含まれるため低く見えます。だから、子どもがいる世帯の766万円と並べて示しています。<br><a href="https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/" target="_blank" rel="noopener">出典：厚生労働省「2025年 国民生活基礎調査の<span class="keep-tail">概況」→</span></a></td></tr>
+      <tr><th scope="row">個人の平均給与</th><td>平均給与は478万円です（2024年分、1年を通じて勤務した給与所得者、国税庁「民間給与実態統計調査」）。平均は、高い年収の人に引っ張られます。内訳は、男性587万円／女性333万円、正社員（正職員）545万円／正社員（正職員）以外206万円です（いずれも2024年分、1年を通じて勤務した給与所得者、国税庁）。<br><a href="https://www.nta.go.jp/publication/statistics/kokuzeicho/minkan/gaiyou/2024.htm" target="_blank" rel="noopener">出典：国税庁「令和6年分 民間給与実態統計調査」↗</a></td></tr>
+      <tr><th scope="row">世帯の所得</th><td>世帯の所得の中央値は451万円、18歳未満の子どもがいる世帯では766万円です（2024年の1年間の所得、税金や社会保険料を引く前、厚生労働省「2025年 国民生活基礎調査」）。世帯の所得は、家族全員の収入を合わせたものです。このページの年収バーの計算（会社員1人・独身・扶養なし）とは単位が違います。全世帯の451万円には高齢者世帯（全世帯の31.9%）が含まれるため低く見えます。だから、子どもがいる世帯の766万円と並べて示しています。<br><a href="https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/" target="_blank" rel="noopener">出典：厚生労働省「2025年 国民生活基礎調査の<span class="keep-tail">概況」↗</span></a></td></tr>
     </table>
   </div>
   <div class="section" id="outsideRange">
     <h2>年収150万円未満の人へ</h2>
     <p class="note">この概算は会社員の給与（年収150万円〜1,200万円）を前提にしています。150万円未満では前提そのものが変わるため、同じ式では数字を出しません。代わりに、状況ごとの入口を用意します。</p>
     <div class="two">
-      <div class="panel"><h3>学生・パートで働く人</h3><p>「年収の壁」は1つではありません。税金がかかり始める目安、家族の健康保険の扶養に入れる範囲、勤務先の社会保険に入る条件は、それぞれ別の制度で、金額と条件は年によって変わります。そのため、ここでは金額を固定して書きません。働く前に、次の3つを確認してください。①自分は家族の扶養に入っているか　②週に何時間働くか　③勤務先の条件はどうなっているか。金額は、勤務先と公式の案内で「いつの時点の、どの制度の金額か」を確かめてください。<br>社会保険の範囲では、19歳以上23歳未満（配偶者を除く）の扶養の年間収入要件は150万円未満で、106万円の賃金要件は2026年10月に撤廃されています（厚生労働省、2026年12月23日確認）。税金の「年収の壁」の金額はこの案内の範囲外で、ここでは確認できていないため書きません。<br><a href="https://www.mhlw.go.jp/stf/taiou_001_00002.html" target="_blank" rel="noopener">出典：厚生労働省「『年収の壁』への対応」→</a></p></div>
-      <div class="panel"><h3>年金で暮らす人</h3><p>年金で暮らす場合、税金と保険料の関係は給与とは前提が違います。年金の目安（2026年度、日本年金機構）：老齢基礎年金は、40年間保険料を納めた場合の満額で月70,608円です（昭和31年4月1日以前生まれは月70,408円）。納めた期間などで実際の額は変わります。自分の年金額は、年金事務所や公式の案内で確認できます。<br><a href="https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html" target="_blank" rel="noopener">出典：日本年金機構「令和8年4月分からの年金額等に<span class="keep-tail">ついて」→</span></a></p></div>
+      <div class="panel"><h3>学生・パートで働く人</h3><p>「年収の壁」は1つではありません。税金がかかり始める目安、家族の健康保険の扶養に入れる範囲、勤務先の社会保険に入る条件は、それぞれ別の制度で、金額と条件は年によって変わります。そのため、ここでは金額を固定して書きません。働く前に、次の3つを確認してください。①自分は家族の扶養に入っているか　②週に何時間働くか　③勤務先の条件はどうなっているか。金額は、勤務先と公式の案内で「いつの時点の、どの制度の金額か」を確かめてください。<br>社会保険の範囲では、19歳以上23歳未満（配偶者を除く）の扶養の年間収入要件は150万円未満で、106万円の賃金要件は2026年10月に撤廃されています（厚生労働省、2026年12月23日確認）。税金の「年収の壁」の金額はこの案内の範囲外で、ここでは確認できていないため書きません。<br><a href="https://www.mhlw.go.jp/stf/taiou_001_00002.html" target="_blank" rel="noopener">出典：厚生労働省「『年収の壁』への対応」↗</a></p></div>
+      <div class="panel"><h3>年金で暮らす人</h3><p>年金で暮らす場合、税金と保険料の関係は給与とは前提が違います。年金の目安（2026年度、日本年金機構）：老齢基礎年金は、40年間保険料を納めた場合の満額で月70,608円です（昭和31年4月1日以前生まれは月70,408円）。納めた期間などで実際の額は変わります。自分の年金額は、年金事務所や公式の案内で確認できます。<br><a href="https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html" target="_blank" rel="noopener">出典：日本年金機構「令和8年4月分からの年金額等に<span class="keep-tail">ついて」↗</span></a></p></div>
       <div class="panel"><h3>育児・介護・休職などで収入が下がった／ない期間の人</h3><p>育児・介護・休職・失業などで収入が下がった期間に使える制度は、理由や、雇用保険に入っていたかどうか、住む自治体によって違います。使える制度と相談先への導線はまだ置けていません。理由は、間違った案内をしないよう、公式案内を確認してから置くためです。</p></div>
     </div>
     <p class="note">年収1,200万円を超える場合は、この概算の範囲外です。社会保険料には上限があり、前提が変わるため、同じ式では数字を出しません。</p>
@@ -276,7 +274,6 @@
 <!-- HOUSING -->
 <section id="view-housing" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">住まいと暮らし</p>
   <h2 class="page-title">家賃と土地の値段</h2>
   <p class="filter-label" id="rentMapLabel">都道府県を選ぶ（地図か一覧から）</p>
   <div class="pref-picker">
@@ -306,7 +303,6 @@
 <!-- HEALTH -->
 <section id="view-health" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">健康と安心</p>
   <h2 class="page-title">病院の窓口で、何割払う？</h2>
   <p class="filter-label">年齢を選ぶ</p>
   <div class="controls" id="ageChips" role="group" aria-label="年齢区分を選ぶ"></div>
@@ -345,7 +341,7 @@
     <div id="ledgerScope"></div>
   </details>
   <details class="criteria" id="selectionCriteria">
-    <summary>サンプル12件の選び方（選定基準）</summary>
+    <summary>サンプル12件の選び方</summary>
     <p>試作では、サンプル12件を次の基準で選んでいます。本番では、国会公式ページから取得した範囲（対象の会期・種別を明記します）の中から、同じ基準で選びます。分類できないものは「その他・まだ分類していないもの」として表示します。</p>
     <p>①生活への影響の範囲が広い、または影響を受ける人の生活が大きく変わる　②直近に動きがあった（提出・審議・決定など日付のある動き）　③決まる時期が近い、または決まったばかりで手続きが始まる　④分類の偏りを避けるため、生活テーマだけでなく外交・憲法・選挙制度なども候補に入れる。</p>
     <p>特定の政党・政治家を推したり批判したりする目的で選ぶことはしません。選んだ理由は各トピックに一文で書きます。生活の言葉で見出しを付けられない国会運営の事項は、台帳にのみ載せます。誤りがあれば訂正し、訂正履歴を残します。</p>
@@ -357,7 +353,6 @@
 <!-- DIET DAY -->
 <section id="view-dietday" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">国会を見る</p>
   <h2 class="page-title">国会の1日：<wbr>中継と、会議ごとの要約</h2>
   <p>その日に開かれた会議（本会議＝議員全員が集まる会議、委員会＝分野ごとの小さい会議）を、1日分ずつ並べます。今開いている会議は公式中継でそのまま見られます。要約は、会議録が公開されてから付けます。</p>
   <div class="section-head"><h3>今開いている会議を見る（公式中継）</h3><span class="rule" aria-hidden="true"></span></div>
@@ -381,7 +376,6 @@
 <!-- PUBLIC TOPICS -->
 <section id="view-publictopics" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">今、決まりかけていること</p>
   <h2 class="page-title">国民の話題</h2>
   <p>話題になっている法案を、生活の言葉でまとめます。報道の量やSNSの盛り上がりでは選びません。並び順は、決まる時期が近いものからです。</p>
   <nav class="page-toc" aria-label="このページの話題">
@@ -390,7 +384,7 @@
     <button type="button" data-scroll-home="ptSports">スポーツの試合操作を禁じる ↓</button>
   </nav>
   <details class="criteria">
-    <summary>選び方の基準（選定基準）↓</summary>
+    <summary>選び方の基準</summary>
     <p>次の4つのうち、原則として2つ以上に当てはまるものを候補にします。①生活への影響の範囲が広い、または一部の人の生活が大きく変わる　②決まる時期が近い、または決まったばかりで実施の準備が始まる　③賛成と反対で意見が分かれていることが、公式の採決や討論で確認できる　④分類の偏りを避ける（お金だけでなく、選挙の仕組みや安全なども候補に入れる）。</p>
     <p>会議で扱われた回数と、トピック箱への提案数は、候補を見つける手がかりとしてだけ使います。それだけで選ぶことはしません。理由は、声の大きい話題だけが残り、静かに決まる大事な変更を見落とすからです。各話題には「選んだ理由」と確認日を書きます。</p>
     <p class="note">役割の分け方：トップの3件は入口、一覧（台帳）は探すための全体、このページは「今の話題を深く読む」場所です。同じ法案が複数に出る時は、詳しい説明はこのページに置き、他からはここへ案内します。</p>
@@ -398,7 +392,7 @@
   </details>
 
   <article class="topic-section" aria-labelledby="ptFood">
-    <p class="section-label">お金と仕事／決まったこと</p>
+    <p class="note article-meta">お金と仕事／決まったこと</p>
     <h3 id="ptFood">食品の消費税が、2年間だけ8%から1%になる</h3>
     <p class="ledger-formal">正式な名前：租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律（閣法第1号、2026年12月18日公布・法律第102号）</p>
     <p class="note">選んだ理由：食品を買う全員に関わり（①）、2027年4月から実施の準備が始まり（②）、参議院では委員会で否決・本会議で可決と意見が分かれたため（③）。2026年12月23日確認。</p>
@@ -426,7 +420,7 @@
   </article>
 
   <article class="topic-section" aria-labelledby="ptElection">
-    <p class="section-label">選挙と参加／決まったこと（いつからかは未定）</p>
+    <p class="note article-meta">選挙と参加／決まったこと（いつからかは未定）</p>
     <h3 id="ptElection">衆議院議員の人数が、465人から434人になる</h3>
     <p class="ledger-formal">正式な名前：現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案（衆法第3号）</p>
     <p class="note">選んだ理由：投票する全員に関わり（①）、2026年12月23日に参議院本会議で可決され成立し、施行日の決定がこれからで（②）、賛成と反対の会派が公式記録で分かれているため（③）。2026年12月25日確認。</p>
@@ -461,7 +455,7 @@
   </article>
 
   <article class="topic-section" aria-labelledby="ptSports">
-    <p class="section-label">健康と安心／決まったと報道</p>
+    <p class="note article-meta">健康と安心／決まったと報道</p>
     <h3 id="ptSports">スポーツの試合を、賭けのために操作することが禁じられる</h3>
     <p class="ledger-formal">正式な名前：スポーツ競技不正対策の推進に関する法律案（衆法第7号）</p>
     <p class="note">選んだ理由：選手や試合を見る人に関わり（①）、2026年12月23日に参議院本会議で可決・成立したと報じられ、2027年4月1日の施行に向けた準備が始まる段階で（②）、お金や選挙以外の分類として偏りを避けるため（④）。2026年12月25日確認。</p>
@@ -505,9 +499,8 @@
 <!-- CATEGORIES -->
 <section id="view-categories" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">分類から探す</p>
   <h2 class="page-title">生活テーマ12分類</h2>
-  <p class="note">身近なものから並べています。重要さの順位ではありません。分類はどれも開けますが、中のテーマにはまだ作れていないものがあります。理由は、公式情報を確認して説明を作る作業が終わっていないからです。</p>
+  <p class="note">重要さの順位ではありません。分類はどれも開けますが、中のテーマにはまだ作れていないものがあります。理由は、公式情報を確認して説明を作る作業が終わっていないからです。</p>
   <div class="grid10" id="catGrid2"></div>
   <div class="panel"><h3>どのページも同じ順番</h3><p>何が起きているか → 生活への影響 → どこまで進んだか → 誰が何と言っているか（同じ条件で並べる）→ 次に何が起きるか → 参加の入口 → 出典。</p></div>
   <section class="comments" data-comments="categories" aria-label="生活テーマ一覧へのコメント"></section>
@@ -516,7 +509,7 @@
 <!-- CATEGORY -->
 <section id="view-category" class="view">
   <button type="button" class="back" data-go="categories">← 生活テーマ12分類へ</button>
-  <p class="section-label" id="catDetailSub"></p>
+  <p class="note article-meta" id="catDetailSub"></p>
   <h2 class="page-title" id="catDetailTitle"></h2>
   <div id="catRelated"></div>
   <h3>この分類のテーマ</h3>
@@ -530,7 +523,7 @@
 <!-- VOTING GUIDE -->
 <section id="view-voting" class="view">
   <button type="button" class="back" data-go="category" data-cat="9">← 選挙と参加へ</button>
-  <p class="section-label">選挙と参加／決まっている仕組み</p>
+  <p class="note article-meta">選挙と参加／決まっている仕組み</p>
   <h2 class="page-title">投票の仕組み</h2>
   <p class="lead">投票できる人の仕組みと、選挙ごとの確認先をまとめています。</p>
   <div class="topic-summary" aria-label="要点">
@@ -572,11 +565,10 @@
 <!-- RECORDS -->
 <section id="view-records" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">裁判と公式記録</p>
   <h2 class="page-title">確定したこと、<wbr>していないこと</h2>
   <p class="lead page-subtitle">政治のお金・選挙・国の文書について、分かったことと、分からないことを分けます。</p>
   <p>ニュースで「疑い」が報じられても、裁判で決まったことと、まだ決まっていないことは違います。このページでは、人ごとに「どうなったか」を分け、決まったことと決まっていないことを同じ大きさで並べます。噂だけでは載せません。</p>
-  <details class="glossary-details"><summary>言葉の意味（有罪が確定・不起訴・控訴など）↓</summary><dl class="route-dl glossary" aria-label="言葉の意味">
+  <details class="glossary-details"><summary>言葉の意味（有罪が確定・不起訴・控訴など）</summary><dl class="route-dl glossary" aria-label="言葉の意味">
     <div><dt>有罪が確定</dt><dd>裁判で有罪が決まり、それ以上争えなくなったこと。</dd></div>
     <div><dt>無罪</dt><dd>裁判所が「有罪とは認められない」と判断したこと。</dd></div>
     <div><dt>不起訴</dt><dd>検察が裁判にかけなかったこと。無罪判決とは違います。</dd></div>
@@ -793,7 +785,7 @@
   </section>
 
   <details class="records-criteria">
-    <summary>掲載基準と、載せていないもの ↓</summary>
+    <summary>掲載基準と、載せていないもの</summary>
     <ul class="plain-list">
       <li>載せるもの：有罪が確定したもの、民事判決・認諾・和解、会計検査院の指摘、国会の調査・政治倫理審査会、第三者委員会・省庁の調査報告、検察審査会の議決。</li>
       <li>状態を明記して載せるもの：有罪判決・控訴中、起訴・公判中（検察の主張と被告側の主張を分け、推定無罪を明記します）。</li>
@@ -812,7 +804,6 @@
 <!-- PARTICIPATE -->
 <section id="view-participate" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">選挙と参加</p>
   <h2 class="page-title">政治への<wbr>関わり方</h2>
   <p class="lead page-subtitle">政治に関わる経路は、投票だけではありません。ここでは、法律や制度で決まっている経路と、そうでない経路を分けて並べます。</p>
   <div class="topic-summary" aria-label="このページの読み方">
@@ -1172,7 +1163,6 @@
 <!-- TOPIC BOX -->
 <section id="view-topicbox" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">トピック箱</p>
   <h2 class="page-title">話したいことを、<wbr>みんなの話題に</h2>
   <p class="page-subtitle">気になっていることを問いのかたちで送ってください。1日1回まとめて見て、翌日に、話題（トピック）になったものと、ならなかったものと、その理由を公開します。</p>
   <p class="note">試作のため、投稿はこの端末にだけ保存され、他の人には見えません。審査する人もまだいません。下の承認・不承認の例は、仕組みの形を示すサンプルです。</p>
@@ -1217,7 +1207,7 @@
   </section>
 
   <details class="records-criteria">
-    <summary>審査の基準（承認するもの・しないもの）↓</summary>
+    <summary>審査の基準（承認するもの・しないもの）</summary>
     <div class="record-body">
       <p><b>承認する条件</b>：政治や暮らしの決めごとに関わる問いであること。賛成・反対・分からないのどれでも理由を書けること。特定の政党や人を推したり落としたりする形になっていないこと。</p>
       <dl>
@@ -1242,9 +1232,8 @@
 <!-- POLITICIANS -->
 <section id="view-politicians" class="view">
   <button type="button" class="back" data-go="home">← トップへ</button>
-  <p class="section-label">政治家一覧</p>
   <h2 class="page-title">誰がいて、何を主張しているか</h2>
-  <p>名前を押すと、同じ会派・同じ地域の議員、所属会派の政党の公式政策への入口、国会での発言の探し方、賛否がまだ出せない理由を、全員同じ形で見られます。一覧の行に主張の要約を付けていないのは、出典の種類と時期が党ごとに揃わないためです。</p>
+  <p>名前を押すと、主張への入口・国会での発言の探し方・賛否をまだ出せない理由を、全員同じ形で見られます。主張の要約は、出典の種類と時期が党ごとに揃わないため、まだ載せていません。</p>
   <p class="note" id="peopleMeta">公式の議員一覧を読み込んでいます。</p>
   <div class="people-tools">
     <div>
@@ -1257,7 +1246,7 @@
     </div>
     <div>
       <label class="filter-label" for="groupSelect">会派で絞る（公式一覧の略称）</label>
-      <select id="groupSelect" class="pref-select"></select>
+      <select id="groupSelect" class="pref-select"><option>読み込み中</option></select>
     </div>
   </div>
   <p class="filter-label" id="prefMapLabel">都道府県で絞る（地図か一覧から）</p>
@@ -1268,7 +1257,7 @@
     </div>
     <div>
       <label class="filter-label" for="prefSelect">一覧から選ぶ</label>
-      <select id="prefSelect" class="pref-select"></select>
+      <select id="prefSelect" class="pref-select"><option>読み込み中</option></select>
       <div class="controls filter-chips">
         <button type="button" class="chip" id="propToggle" aria-pressed="false">比例代表の議員も表示</button>
         <button type="button" class="chip" id="prefClear">すべての都道府県</button>
@@ -1282,13 +1271,13 @@
       <h2>一覧</h2>
       <p class="note" id="peopleCount" aria-live="polite"></p>
       <div id="personList"></div>
-      <button type="button" class="chip people-more" id="peopleMore" hidden>もっと見る</button>
+      <button type="button" class="chip people-more" id="peopleMore" hidden>もっと見る ↓</button>
     </div>
     <div>
-      <div class="panel" id="personDetail"><h3>議員を選んでください</h3><p>名前を押すと、基本情報／同じ会派・同じ地域の議員／所属会派の政党の主張／国会で何を言ったか／何に賛成・反対したか／分からないこと、の順で全員同じ形の詳細が出ます。主張の要約は、出典を揃えて照合してから載せるため、まだ出していません。</p></div>
+      <div class="panel" id="personDetail"><h3>議員を選んでください。</h3></div>
     </div>
   </div>
-  <p class="note">写真は載せていません。両院とも公式写真の無断転載を認めておらず、許諾が要るためです。一部だけ写真があると見え方に差が出るため、全員なしにします。会派は公式一覧の略称で、所属政党とは一致しない場合があります。「同じ会派・同じ地域の議員」は、公式議員一覧で会派・選挙区・比例ブロックが同じ人を集めたもので、仲の良さや意見の一致を示すものではありません。コメントはこのページ全体へのものだけを置き、議員個人ごとには付けません。公約や制度への意見は、各トピックのコメント欄で受け付けます。</p>
+  <p class="note">写真は載せていません。両院とも公式写真の無断転載を認めておらず、許諾が要るためです。一部だけ写真があると見え方に差が出るため、全員なしにします。会派は公式一覧の略称で、所属政党とは一致しない場合があります。コメントはこのページ全体へのものだけを置き、議員個人ごとには付けません。公約や制度への意見は、各トピックのコメント欄で受け付けます。</p>
   <section class="comments" data-comments="politicians" aria-label="政治家一覧ページへのコメント"></section>
 </section>
 </main>
@@ -1299,6 +1288,6 @@
   出典を必ず示し、要約と原文を分け、誤りの訂正履歴を残す設計にします。公式情報とまだつながっていない数字は試作サンプルです。政治家一覧は公式の議員一覧の事実項目で、基準日と取得日をページに書きます。理由は各ページに書きます。
 </div></footer>
 
-<script src="assets/app.js?v=20261225-4" defer></script>
+<script src="assets/app.js?v=20261226-1" defer></script>
 </body>
 </html>
