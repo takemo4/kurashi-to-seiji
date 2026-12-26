@@ -6,7 +6,6 @@
    主張の要約は載せない）、国会会議録の探し方、賛否をまだ出していない
    理由、分からないことを出す。写真なし（両院とも無断転載不可）。
    データはどちらもこのページを開いた時だけ読み込む（トップを重くしない）。 */
-const PERSON_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="6"/><path d="M10 42c2-8 7-12 14-12s12 4 14 12"/></svg>';
 /* 衆議院の比例ブロックと含まれる都道府県（取得スクリプトと同じ表）。 */
 const REP_BLOCK_PREFS = {
   '北海道': [1], '東北': [2, 3, 4, 5, 6, 7], '北関東': [8, 9, 10, 11],
@@ -58,7 +57,7 @@ function renderPeople() {
     : '';
   $('peopleMore').hidden = list.length <= shown.length;
   if (!PEOPLE.length) {
-    $('personList').innerHTML = '<p class="note">公式の議員一覧を読み込んでいます。</p>';
+    $('personList').innerHTML = '';
     return;
   }
   if (!list.length) {
@@ -67,11 +66,10 @@ function renderPeople() {
   }
   $('personList').innerHTML = shown.map((p) =>
     '<button type="button" class="person" data-person="' + esc(p.id) + '">' +
-    '<span class="person-icon" aria-hidden="true">' + PERSON_ICON + '</span>' +
     '<span class="who"><b>' + esc(p.name) + '</b><br>' +
-     '<span class="party">' + esc(p.name_kana) + '<br>' + esc(p.house) + '・' + esc(p.seat_name) + '</span><br>' +
-     '<span class="person-open">主張・発言・賛否を見る ↓</span></span>' +
-    '<span>' + esc(p.group) + '</span></button>'
+     '<span class="party">' + esc(p.name_kana) + '<br>' + esc(p.house) + '・' + esc(p.seat_name) + '</span></span>' +
+    '<span>' + esc(p.group) + '</span>' +
+    '<span class="person-open" aria-hidden="true">↓</span></button>'
   ).join('');
 }
 function applyPeopleFilter() {
@@ -132,7 +130,7 @@ async function loadPoliticiansData() {
     // 入口の読み込みに失敗しても一覧は出し、詳細で失敗したことを書く。
     const [peopleResult, partyResult] = await Promise.allSettled([
       fetchJson('data/politicians.json'),
-      fetchJson('data/party-positions.json?v=20261225-4'),
+      fetchJson('data/party-positions.json?v=20261226-1'),
     ]);
     if (partyResult.status === 'fulfilled' && partyResult.value && partyResult.value.groups) {
       partyPositions = partyResult.value;
@@ -201,9 +199,10 @@ relStyle.textContent = `
 .rel-search-label{display:block;font-weight:700;font-size:14px;margin:6px 0 4px}
 .rel-search{
   font:inherit;width:100%;padding:12px;min-height:48px;margin:6px 0 8px;
-  border:0;border-bottom:2px solid #a89c92;background:#faf7f4;color:var(--ink);
-  border-radius:8px 8px 0 0;box-sizing:border-box;
+  border:0;border-bottom:2px solid #a89c92;background:#fff;color:var(--ink);
+  border-radius:0;box-sizing:border-box;
 }
+.rel-search:focus{border-bottom-color:var(--accent)}
 .rel-person{
   display:flex;justify-content:space-between;align-items:center;gap:12px;
   width:100%;min-height:48px;padding:8px 0;background:none;border:0;
