@@ -56,18 +56,13 @@ header{position:sticky;top:0;background:rgba(255,255,255,.97);border-bottom:2px 
 
 main{max-width:1220px;margin:0 auto;padding:0 22px 72px}
 .view{display:none}
-.view.active{display:block;animation:rise .35s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view.active{display:block}
 
 /* ---------- hero ---------- */
 .hero{
   display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:34px;align-items:center;
   padding:46px 0 36px;
 }
-.section-label{
-  display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:800;font-size:14px;margin:0 0 10px;
-}
-.section-label::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--coral)}
 h1,.page-title{font-family:var(--head-font);letter-spacing:.005em}
 h1{font-size:clamp(38px,5.6vw,66px);line-height:1.22;margin:0 0 16px;font-weight:800}
 h1 .hl{
@@ -135,7 +130,6 @@ h3{font-size:18.5px;margin:0 0 4px;line-height:1.45}
   transition:transform .16s ease;overflow:hidden;
 }
 .cat:hover{transform:translateY(-3px) rotate(-.4deg)}
-.cat .cat-no{font-family:var(--head-font);font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.08em}
 .cat b{display:block;font-size:17.5px;margin-top:6px;line-height:1.4}
 .cat span{color:var(--muted);font-size:13.5px;line-height:1.5;display:block;margin-top:3px}
 
@@ -145,15 +139,14 @@ h3{font-size:18.5px;margin:0 0 4px;line-height:1.45}
   background:var(--paper);border-radius:12px;padding:8px 16px;font-weight:700;
   transition:transform .14s ease;
 }
-.chip:hover{transform:translateY(-2px) rotate(-.6deg)}
 .chip[aria-pressed="true"]{background:var(--accent);color:#fff;}
 input[type=range]{width:min(540px,100%);accent-color:var(--coral);height:32px}
 .big{font-family:var(--head-font);font-size:52px;font-weight:800;line-height:1.15;color:var(--accent-deep)}
 .bars{margin:20px 0;background:var(--paper);border-radius:var(--radius);padding:8px 20px}
 .bar-row{display:grid;grid-template-columns:210px 1fr 124px;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .bar-row:first-child{border-top:0}
-.track{height:16px;background:var(--soft);border-radius:999px;overflow:hidden}
-.fill{height:100%;background:var(--accent);border-radius:999px;transition:width .35s ease}
+.track{height:16px;background:var(--soft);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:6px;transition:width .35s ease}
 .fill.tax{background:var(--coral)}
 .note{color:var(--muted);font-size:14px}
 .panel{
@@ -179,8 +172,6 @@ th{width:130px;color:var(--accent-deep)}
   
 }
 .person:hover{transform:translate(-2px,-2px)}
-.person-icon{flex:none;width:44px;height:44px;display:grid;place-items:center}
-.person-icon svg{width:36px;height:36px}
 .person .who{flex:1;min-width:0}
 .party{color:var(--muted);font-size:14px}
 svg text{font-family:inherit}
@@ -240,18 +231,16 @@ footer{
 .view .lead{margin-bottom:8px}
 @media(max-width:480px){
   .person{gap:10px}
-  .person-icon{width:38px;height:38px}
   .grid10{gap:10px}
   .metric,.topic{gap:12px}
 }
 
 h1 .hl-coral{background:none;padding:0}
-.chip:hover{transform:translateY(-1px)}
 
 /* ラウンド5: 外部批評のP0対応（スマホヘッダー・色の意味・記事の体裁） */
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #siteNav button{min-height:44px}
-.metric .num,.big,.bar-row,.cat-no{font-variant-numeric:tabular-nums}
+.metric .num,.big,.bar-row{font-variant-numeric:tabular-nums}
 .meta{display:block;color:var(--muted);font-size:13px;margin-top:6px}
 .page-title{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
@@ -499,7 +488,6 @@ h1{font-size:clamp(42px,6vw,72px)}
 .comment-submit{min-height:44px}
 @media(max-width:820px){
   .hero{padding:16px 0 10px}
-  .section-label{margin-bottom:6px}
   h1{font-size:30px;line-height:1.32;margin-bottom:6px}
   .home-sim{padding:16px;gap:6px}
   .home-sim h2{font-size:24px}
@@ -575,7 +563,6 @@ h1,h2,h3,h4,.page-title,.theme-name,.ledger-row h4,.topic h3,.metric .q{
 
 /* 戻る導線・分類ラベル・見出しは行ごとに分ける */
 .back{display:block}
-.section-label{display:flex}
 .page-title{max-width:100%}
 
 /* --- トップ第一画面 --- */
@@ -677,8 +664,6 @@ summary.theme-row:hover{color:var(--accent-deep);text-decoration:underline;text-
   .ledger-row{padding:13px 15px}
   .ledger-formal{margin:0 0 4px}
 }
-.section-label{display:block}
-.section-label::before{display:inline-block;vertical-align:middle;margin-right:8px}
 h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
 .topic-summary + .topic-section{border-top:0;margin-top:12px;padding-top:6px}
 @media(max-width:820px){
@@ -763,19 +748,24 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 /* チップ: 未選択も押せると分かる濃さの下線。選択中は朱色＋太字で区別する */
 .chip{color:var(--ink);border-bottom:2px solid #a89c92}
 .chip[aria-pressed="true"]{color:var(--accent-deep);font-weight:800;border-bottom:3px solid var(--accent)}
-/* 朱色の文字は押せるもの専用。分類ラベルは墨色にし、左の短い棒だけ朱色に残す */
-.section-label{color:var(--ink)}
 /* ナビ: 政治家一覧の優先は常時表示と位置で示し、文字色は他と揃える */
 #siteNav button.cta{color:var(--ink)!important}
 .header-politicians{color:var(--ink)}
 /* 開閉は「↓」の型に揃える（ページ移動の「→」と分ける） */
-.criteria summary,.status-meanings summary,.constitution-note summary,.term summary{list-style:none}
+.criteria summary,.status-meanings summary,.constitution-note summary,.term summary,
+.glossary-details summary,.records-criteria summary,.topicbox-correction summary{list-style:none}
 .criteria summary::-webkit-details-marker,.status-meanings summary::-webkit-details-marker,
-.constitution-note summary::-webkit-details-marker,.term summary::-webkit-details-marker{display:none}
+.constitution-note summary::-webkit-details-marker,.term summary::-webkit-details-marker,
+.glossary-details summary::-webkit-details-marker,.records-criteria summary::-webkit-details-marker,
+.topicbox-correction summary::-webkit-details-marker{display:none}
 .criteria summary::after,.status-meanings summary::after,
-.constitution-note summary::after,.term summary::after{content:" ↓";color:var(--accent-deep);font-weight:800}
+.constitution-note summary::after,.term summary::after,
+.glossary-details summary::after,.records-criteria summary::after,
+.topicbox-correction summary::after{content:" ↓";color:var(--accent-deep);font-weight:800}
 .criteria[open] summary::after,.status-meanings[open] summary::after,
-.constitution-note[open] summary::after,.term[open] summary::after{content:" ↑"}
+.constitution-note[open] summary::after,.term[open] summary::after,
+.glossary-details[open] summary::after,.records-criteria[open] summary::after,
+.topicbox-correction[open] summary::after{content:" ↑"}
 .person-open{color:var(--accent-deep);font-weight:800;font-size:14px}
 @media(max-width:820px){
   .sim-links .detail-link{font-size:13.5px}
@@ -924,7 +914,6 @@ a.detail-link{display:inline-flex;align-items:center;text-decoration:none}
 
 /* 見出し階層（裁判と公式記録・政治への関わり方）: 主見出し1つ、副題は小さく1〜2行、
    テーマ見出し＞事例見出し＞状態表示の順に大きさと太さで差を付ける */
-#view-records .section-label,#view-participate .section-label{font-size:12.5px;color:var(--muted);margin-bottom:4px}
 #view-records .page-title,#view-participate .page-title{display:block;font-size:clamp(30px,4.4vw,44px);margin:0 0 6px}
 .page-subtitle{font-size:15.5px;line-height:1.6;color:#453b34;max-width:720px}
 .glossary{margin:14px 0 4px}
@@ -978,7 +967,6 @@ input[type=range]{margin:0}
 }
 
 /* トピック箱: 説明面は線だけ。承認・不承認で色や大きさに差を付けない */
-#view-topicbox .section-label{font-size:12.5px;color:var(--muted);margin-bottom:4px}
 #view-topicbox .page-title{display:block;font-size:clamp(30px,4.4vw,44px);margin:0 0 6px}
 .topicbox-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:22px 0 4px}
 .topicbox-flow p{border-top:2px solid var(--line);padding-top:10px;margin:0;min-width:0;overflow-wrap:anywhere}
@@ -1030,7 +1018,6 @@ input[type=range]{margin:0}
 .view table{max-width:58em}
 th{color:var(--ink);width:11em}
 td{line-height:1.65}
-.section-label{color:var(--ink)}
 .metric .num{color:var(--ink)}
 .col-head .no{color:var(--ink)}
 .page-toc{display:flex;flex-wrap:wrap;gap:4px 20px;border-top:2px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:14px 0 6px}
@@ -1108,7 +1095,6 @@ td{line-height:1.65}
 
 /* 次点A+: 今、決まりかけていること（国民の話題3件） */
 #view-home .home-topics{margin:40px 0 6px}
-#view-home .home-topics-note{margin:8px 0 14px;font-size:13.5px}
 #view-home .home-topic{
   display:block;width:100%;text-align:left;border:0;border-radius:12px;
   background:#faf7f4;padding:16px 18px;margin:0 0 10px;min-width:0;
@@ -1236,7 +1222,6 @@ td{line-height:1.65}
 /* P0-3: 国民の話題の面積を主役より小さく（898px→600px以下）。
    カードは状態＋見出し＋影響1行だけ。「選んだ理由」は詳細ページ側に置く。 */
 #view-home .home-topics{margin:28px 0 4px}
-#view-home .home-topics-note{margin:6px 0 10px;font-size:13px}
 #view-home .home-topic{padding:12px 16px 11px;margin:0 0 8px}
 #view-home .home-topic h3{font-size:18px;line-height:1.42;margin:3px 0 3px}
 #view-home .home-topic .impact{font-size:14.5px;line-height:1.55}
@@ -1258,7 +1243,6 @@ td{line-height:1.65}
    番号は名前と同じ行。全12件・同じ面・同じ矢印は維持する。 */
 .cat .cat-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .cat .cat-top b{display:block;margin:0;line-height:1.4;min-width:0}
-.cat .cat-no{font-size:12px;margin-right:2px}
 #view-home .home-categories{padding:26px 0 6px}
 #view-home .home-categories .note{margin:6px 0 2px;font-size:13px}
 #view-home .grid10{gap:8px;margin:10px 0 6px}
@@ -1285,7 +1269,7 @@ td{line-height:1.65}
 
 /* 2巡目の詰め: 番号・矢印のspanがブロック化して分類カードが伸びていたのを直す。
    見出し行は確認日まで1行に収め、リンク列は2行以内にする。 */
-.cat .cat-no,.cat .cat-open{display:inline;margin-top:0}
+.cat .cat-open{display:inline;margin-top:0}
 #view-home .section-head .rule{min-width:16px}
 #view-home .home-checked{font-size:12px}
 #view-home .home-stack-top{font-size:12px;gap:2px 10px}
@@ -1343,7 +1327,7 @@ td{line-height:1.65}
   .people-tools{grid-template-columns:1fr;gap:6px}
   .people-tools .pref-select,.people-search{max-width:none}
 }
-.person{gap:10px}.person-icon{width:30px;height:30px}.person-icon svg{width:26px;height:26px}
+.person{gap:10px}
 
 /* 議員詳細の節構成（?v=20261225-1）: 全員同じ順番。囲わず区切り線だけ、
    影・枠線・札なし。リンクは朱色の既存作法（detail-link）に揃える。 */
@@ -1355,3 +1339,33 @@ td{line-height:1.65}
 .person-unknowns{margin:0 0 10px;padding-left:1.4em}
 .person-unknowns li{margin:0 0 6px;overflow-wrap:anywhere}
 
+/* デザイン点検の修正（2026-12-26、?v=20261226-1）。薄い面は押せるカード専用、
+   朱色は押せるもの＋エラー＋ロゴだけ。読み込み表示は1つ、場所は先に確保する。 */
+.person{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 2px;margin:0;min-height:118px}
+#personList .person:last-child{border-bottom:1px solid var(--line)}
+.person:hover{background:none;transform:none}
+.person:hover .who b{text-decoration:underline;text-underline-offset:4px}
+.person-open{flex:none;color:var(--accent-deep);font-weight:800;font-size:17px;line-height:1}
+#view-home .home-sim{background:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:22px 2px 16px}
+#view-home .home-legend-details summary,#view-home .sim-links .detail-link{color:var(--ink)}
+#view-home .sim-links .detail-link:hover{text-decoration:underline;text-underline-offset:4px}
+.article-meta{margin:0 0 6px;font-weight:700}
+.page-title{display:block;background:none;padding:0;margin:0 0 10px}
+.page-title + *{margin-top:0}
+.stage-line .now,.progress li.current{color:var(--ink);text-decoration-color:var(--ink)}
+.progress li.current{font-weight:800}
+.comment-form input:not([type=checkbox]):not([type=radio]),.comment-form textarea,.pref-select,.ledger-search,.people-search{background:#fff;border-radius:0;border-bottom:2px solid #a89c92;padding-left:2px;padding-right:2px}
+.comment-form input:not([type=checkbox]):not([type=radio]):focus,.comment-form textarea:focus,.pref-select:focus,.ledger-search:focus,.people-search:focus{border-bottom-color:var(--accent)}
+#peopleMeta,#dietDayFreshness{min-height:3.4em}
+#peopleCount{min-height:1.7em}
+#personList{min-height:354px}
+#houseChips{min-height:44px}
+#prefMap{aspect-ratio:12/10}
+#dietDayList{min-height:320px}
+@media(max-width:820px){
+  #view-home .home-sim{padding:18px 2px 12px}
+  #peopleMeta{min-height:11.5em}
+  #peopleCount{min-height:3.4em}
+  #prefMap{aspect-ratio:auto;min-height:327px}
+  #dietDayFreshness{min-height:6.8em}
+}

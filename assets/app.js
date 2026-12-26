@@ -674,8 +674,7 @@ function renderCats(id) {
      ラベルや色の差で他を「ページがない」ように見せない（2026-12-20 本人指摘）。 */
   $(id).innerHTML = CATEGORIES.map((c, i) =>
     '<button type="button" class="cat" data-go="category" data-cat="' + i + '">' +
-    '<span class="cat-top"><b><span class="cat-no">' + String(i + 1).padStart(2, '0') + '</span> ' +
-    catNameHtml(c.name) + '</b></span>' +
+    '<span class="cat-top"><b>' + catNameHtml(c.name) + '</b></span>' +
     '<span class="cat-bottom"><span class="cat-sub">' + subHtml(c.sub) + '</span>' +
     '<span class="cat-open" aria-hidden="true">→</span></span>' +
     '</button>').join('');
@@ -704,18 +703,18 @@ const GUIDES = {
     body: '<p>国の制度では、利用の区分として1号・2号・3号の認定があります。保育の時間は標準時間で最長11時間、短時間で最長8時間です。2号・3号は、市区町村が希望と保育の必要性の程度を踏まえて利用調整をします。保育料は、認定の区分と保護者の所得に応じて、国が定める上限の範囲内で市区町村が定めます。</p>' +
       '<p>幼児教育・保育の無償化では、3〜5歳児クラスは無料（制度の対象外の幼稚園は月2.8万円まで）、0〜2歳児クラスは住民税非課税世帯が無料です。預かり保育は最大で月1.23万円、認可外の施設は3〜5歳で月4.03万円まで、0〜2歳（住民税非課税世帯）で月4.57万円までが上限です。条件があるため、自分の場合は市区町村の案内で確認してください。</p>' +
       '<p>保育園の申込みの時期、入れるかどうかの決め方、保育料の実額は、住んでいる市区町村ごとに違います。小学校入学の手続きも、お住まいの市区町村の教育委員会の案内で確認してください。時期は自治体で違うため、ここでは固定して書きません。</p>' +
-      '<p class="note">出典（2026年12月23日確認）：<a href="https://www.cfa.go.jp/policies/kokoseido/sukusuku" target="_blank" rel="noopener">こども家庭庁「よくわかる『子ども・子育て支援新制度』」→</a>　<a href="https://www.cfa.go.jp/policies/kokoseido/mushouka/about" target="_blank" rel="noopener">こども家庭庁「幼児教育・保育の無償化について」→</a></p>',
+      '<p class="note">出典（2026年12月23日確認）：<a href="https://www.cfa.go.jp/policies/kokoseido/sukusuku" target="_blank" rel="noopener">こども家庭庁「よくわかる『子ども・子育て支援新制度』」↗</a>　<a href="https://www.cfa.go.jp/policies/kokoseido/mushouka/about" target="_blank" rel="noopener">こども家庭庁「幼児教育・保育の無償化について」↗</a></p>',
   },
   scholarship: {
     title: '大学と奨学金の仕組み',
     body: '<p>高等教育の修学支援新制度は、授業料等の減免と給付型奨学金を組み合わせた制度です。高校生は、進学する前年の春頃から、在籍する学校を通じて日本学生支援機構へ予約採用を申し込みます。学力と家計の基準があり、時期と方法は学校で異なります。金額や年収の目安は区分と世帯の構成で変わるため、ここでは固定して書きません。学校の窓口で確認してください。</p>' +
-      '<p class="note">公式案内：<a href="https://www.mext.go.jp/kyufu/high-school/index.html" target="_blank" rel="noopener">文部科学省「高等教育の修学支援新制度（高校生の皆さんへ）」→</a></p>',
+      '<p class="note">公式案内：<a href="https://www.mext.go.jp/kyufu/high-school/index.html" target="_blank" rel="noopener">文部科学省「高等教育の修学支援新制度（高校生の皆さんへ）」↗</a></p>',
   },
   pension: {
     title: '年金の仕組み（決まっていること）',
     body: '<p>年金の目安（2026年度、日本年金機構）：老齢基礎年金は、40年間保険料を納めた場合の満額で月70,608円です（昭和31年4月1日以前生まれは月70,408円）。納めた期間などで実際の額は変わります。</p>' +
       '<p>夫婦2人分の標準的な年金額は月237,279円とされています（2026年度）。これは平均的な収入で40年間働いた場合のモデルで、受け取っている人の平均ではありません。</p>' +
-      '<p class="note">出典：<a href="https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html" target="_blank" rel="noopener">日本年金機構「令和8年4月分からの年金額等について」→</a></p>',
+      '<p class="note">出典：<a href="https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html" target="_blank" rel="noopener">日本年金機構「令和8年4月分からの年金額等について」↗</a></p>',
   },
 };
 function themeLedgerCount(themeId) {
@@ -767,7 +766,7 @@ function renderCategory(index) {
     if (theme.id === 'constitution') {
       row += '<details class="constitution-note"><summary>憲法を変える手続き（決まっていること）</summary>' +
         '<p>憲法を変えるには、国会の衆議院と参議院のそれぞれで、全議員の3分の2以上の賛成で発議し、国民投票で過半数の賛成が必要です。何をどう変えるかという論点は、台帳の議論で確認できます。</p>' +
-        '<p class="note">出典：日本国憲法第96条　<a href="https://laws.e-gov.go.jp/law/321CONSTITUTION?occasion_date=20250704" target="_blank" rel="noopener">e-Gov法令検索で原文を見る →</a></p></details>';
+        '<p class="note">出典：日本国憲法第96条　<a href="https://laws.e-gov.go.jp/law/321CONSTITUTION?occasion_date=20250704" target="_blank" rel="noopener">e-Gov法令検索で原文を見る ↗</a></p></details>';
     }
     return '<li>' + row + '</li>';
   }).join('');
@@ -847,7 +846,7 @@ function basicDeduction(totalIncome) {
 }
 const BREAKDOWN_COLORS = {
   incomeTax: '#b03310', residentTax: '#dd6538',
-  pension: '#6b5546', health: '#a89c92', childSupport: '#e89b00', employment: '#d8cfc7',
+  pension: '#6b5546', health: '#a89c92', childSupport: '#8a7360', employment: '#d8cfc7',
 };
 function calcTax(source) {
   const man = Number(source.value);
@@ -1236,7 +1235,7 @@ function renderLedger() {
       '<span class="impact">' + esc(item.impact) + '</span>' +
       '<span class="meta">分類：' + esc(catText) + '／委員会：' + esc(item.committee) +
       '／直近の動き：<span class="date-nowrap">' + esc(fmtDate(item.date)) + '</span></span>' +
-      '<span class="meta">サンプル表示。出典はまだ付けられていません。理由は、国会の公式ページとまだつながっていないからです。</span>';
+      '<span class="meta">サンプル</span>';
     html += item.topicId
       ? '<button type="button" class="ledger-row is-link" data-go="topic" data-topic-id="' + esc(item.topicId) + '">' +
         '<span class="ledger-body">' + body +
@@ -1287,7 +1286,6 @@ function renderTopic(id) {
   const toc = TOPIC_SECTIONS.map(([key, label]) =>
     '<button type="button" class="toc-link" data-toc="' + key + '">' + esc(label) + ' ↓</button>').join('');
   $('topicDetail').innerHTML =
-    '<p class="section-label">' + esc(catText) + '</p>' +
     '<h2 class="page-title">' + titleHtml(t.title) + '</h2>' +
     '<p class="ledger-formal">正式な名前：' + esc(t.formal) +
     '　<span class="status' + (t.status === '決まったこと' ? '' : ' discuss') + '">' + esc(t.status) + '</span></p>' +
@@ -1362,7 +1360,7 @@ function loadPoliticians() {
   if (politiciansScriptLoading) return;
   politiciansScriptLoading = true;
   const script = document.createElement('script');
-  script.src = 'assets/politicians.js?v=20261225-4';
+  script.src = 'assets/politicians.js?v=20261226-1';
   script.onload = () => { if (window.__loadPoliticiansData) window.__loadPoliticiansData(); };
   script.onerror = () => {
     politiciansScriptLoading = false;
@@ -1617,7 +1615,7 @@ function renderTopicbox() {
         '<label>理由（300文字まで）<textarea name="body" maxlength="300" rows="3" required></textarea></label>' +
         '<p class="note comment-error" role="alert" hidden></p>' +
         '<button type="submit" class="comment-submit">理由を保存する（試作・この端末のみ）</button></form>' +
-        '<details class="topicbox-correction"><summary>このページの間違いを知らせる（訂正受付）↓</summary>' +
+        '<details class="topicbox-correction"><summary>このページの間違いを知らせる（訂正受付）</summary>' +
         '<form class="comment-form topicbox-correct" data-topic="' + esc(t.id) + '" novalidate>' +
         '<label>どこが、どう違うか（300文字まで）<textarea name="body" maxlength="300" rows="3" required></textarea></label>' +
         '<p class="note">出典があれば一緒に書いてください。訂正したら、直した日と内容の履歴をページに残します。</p>' +
