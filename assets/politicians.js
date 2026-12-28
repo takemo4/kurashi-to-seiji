@@ -36,19 +36,13 @@ function personMatchesPrefecture(p) {
   }
   return false;
 }
-// 読みはひらがなで持っているため、カタカナで打たれても当たるように寄せる。
-function normalizeKanaQuery(query) {
-  return query.trim().replace(/\s+/g, '')
-    .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
-}
 function filteredPeople() {
-  const q = normalizeKanaQuery(peopleFilter.query);
   return PEOPLE.filter((p) =>
     (peopleFilter.house === 'すべて' || p.house === peopleFilter.house) &&
     (peopleFilter.group === 'すべて' || p.group === peopleFilter.group) &&
     personMatchesPrefecture(p) &&
-    (!q || [p.name, p.name_kana, p.seat_name, p.group, p.house]
-      .join('').replace(/\s+/g, '').includes(q)));
+    matchesSearch([p.name, p.name_kana, p.seat_name, p.group, p.house].join(' '),
+      peopleFilter.query));
 }
 function renderPeople() {
   const list = filteredPeople();
@@ -64,7 +58,8 @@ function renderPeople() {
     return;
   }
   if (!list.length) {
-    $('personList').innerHTML = '<p class="note">この条件の議員は見つかりませんでした。条件を減らすか、読み方（ひらがな）で探してみてください。</p>';
+    $('personList').innerHTML = '<p class="note">この条件の議員は見つかりませんでした。条件を減らすか、読み方（ひらがな）で探してみてください。' +
+      '　<button type="button" class="inline-link" data-people-reset="1">条件をすべて戻す</button></p>';
     return;
   }
   $('personList').innerHTML = shown.map((p) =>
@@ -88,6 +83,21 @@ function applyPeopleFilter() {
         ? '（比例代表も含む：衆議院は' + pref.name + 'を含むブロック、参議院は全国）。'
         : '（比例代表は含みません）。');
   }
+}
+/* 0件の時の戻し口。条件と画面の表示（入力欄・チップ・選択・地図）を
+   すべて初期に戻し、フォーカスは検索欄へ移す。 */
+function resetPeopleFilter() {
+  peopleFilter.query = '';
+  $('peopleSearch').value = '';
+  peopleFilter.house = 'すべて';
+  document.querySelectorAll('#houseChips .chip').forEach((c) =>
+    c.setAttribute('aria-pressed', String(c.textContent === 'すべて')));
+  peopleFilter.group = 'すべて';
+  $('groupSelect').value = 'すべて';
+  peopleFilter.includeProportional = false;
+  $('propToggle').setAttribute('aria-pressed', 'false');
+  selectPrefecture('all');
+  $('peopleSearch').focus();
 }
 function selectPrefecture(code) {
   peopleFilter.prefectureCode = code === 'all' ? 'all' : Number(code);
@@ -133,7 +143,7 @@ async function loadPoliticiansData() {
     // 入口の読み込みに失敗しても一覧は出し、詳細で失敗したことを書く。
     const [peopleResult, partyResult] = await Promise.allSettled([
       fetchJson('data/politicians.json'),
-      fetchJson('data/party-positions.json?v=20261226-2'),
+      fetchJson('data/party-positions.json?v=20261228-2'),
     ]);
     if (partyResult.status === 'fulfilled' && partyResult.value && partyResult.value.groups) {
       partyPositions = partyResult.value;
@@ -334,10 +344,9 @@ function buildRelBranches(p) {
   return branches;
 }
 function relFilteredPeople(branch) {
-  const q = normalizeKanaQuery(branch.query || '');
-  if (!q) return branch.people;
+  if (!branch.query) return branch.people;
   return branch.people.filter((x) =>
-    [x.name, x.name_kana].join('').replace(/\s+/g, '').includes(q));
+    matchesSearch(x.name + ' ' + x.name_kana, branch.query));
 }
 function relListHtml(branch) {
   const filtered = relFilteredPeople(branch);
@@ -384,7 +393,7 @@ function relBranchHtml(branch) {
   }
   const search = branch.people.length > 30
     ? '<label class="rel-search-label">この枝の中で名前・読みで絞る' +
-      '<input type="search" class="rel-search" data-rel-search="' + esc(branch.key) +
+      '<input type="search" class="rel-search" enterkeyhint="search" data-rel-search="' + esc(branch.key) +
       '" placeholder="例：あいさわ" autocomplete="off"></label>'
     : '';
   return '<div class="rel-branch">' +
@@ -550,6 +559,7 @@ function renderPersonDetail(p) {
     unknowns.map((u) => '<li>' + esc(u) + '</li>').join('') + '</ul></section>';
 }
 $('personList').addEventListener('click', (e) => {
+  if (e.target.closest('[data-people-reset]')) { resetPeopleFilter(); return; }
   const btn = e.target.closest('[data-person]');
   if (!btn) return;
   const p = PEOPLE.find((x) => x.id === btn.dataset.person);
