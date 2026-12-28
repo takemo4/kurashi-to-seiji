@@ -301,6 +301,31 @@ const fmtDate = (iso) => {
   const [y, m, d] = iso.split('-').map(Number);
   return y + '年' + m + '月' + d + '日';
 };
+/* 検索の共通部品（政治家・台帳・関係図）。空白で分けた言葉すべてが
+   含まれる場合に一致し、カタカナはひらがなに寄せて比べる。 */
+const normalizeKanaQuery = (s) => String(s)
+  .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+function matchesSearch(haystack, query) {
+  const tokens = String(query || '').split(/[\s　]+/).filter(Boolean)
+    .map(normalizeKanaQuery);
+  if (!tokens.length) return true;
+  const text = normalizeKanaQuery(String(haystack).replace(/\s+/g, ''));
+  return tokens.every((t) => text.includes(t));
+}
+/* 保存の完了は浮く表示にせず、送信ボタンの直前に通常の文で残す
+   （フォームの直上だと、ボタンから離れて画面の外になるため）。 */
+function showSaveNotice(form, text) {
+  if (!form) return;
+  const btn = form.querySelector('button[type="submit"]');
+  const anchor = btn || form;
+  const prev = anchor.previousElementSibling;
+  if (prev && prev.classList.contains('save-notice')) prev.remove();
+  const p = document.createElement('p');
+  p.className = 'note save-notice';
+  p.setAttribute('aria-live', 'polite');
+  anchor.before(p);
+  requestAnimationFrame(() => { p.textContent = text; });
+}
 
 /* --- コメント欄（試作: この端末の localStorage のみに保存） --- */
 const COMMENT_PREFIX = 'kurashi-comments-v1:';
@@ -369,13 +394,23 @@ function renderComments(box, pageId) {
       return;
     }
     renderComments(box, pageId);
+    const form2 = box.querySelector('.comment-form');
+    showSaveNotice(form2, '保存しました（この端末のみ）。');
+    form2.querySelector('button[type="submit"]').focus({ preventScroll: true });
   });
   box.querySelectorAll('[data-delete]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      const index = Number(btn.dataset.delete);
       const next = loadComments(pageId);
-      next.splice(Number(btn.dataset.delete), 1);
-      saveComments(pageId, next);
+      next.splice(index, 1);
+      const ok = saveComments(pageId, next);
       renderComments(box, pageId);
+      const form2 = box.querySelector('.comment-form');
+      showSaveNotice(form2, ok ? '削除しました（この端末のみ）。'
+        : '削除できませんでした。この端末の保存領域を確認してください。');
+      const deletes = box.querySelectorAll('[data-delete]');
+      (deletes[Math.min(index, deletes.length - 1)] ||
+        form2.querySelector('button[type="submit"]')).focus({ preventScroll: true });
     });
   });
 }
@@ -589,6 +624,7 @@ document.addEventListener('click', (e) => {
     ledgerFilter.themeName = '';
     renderLedgerFilters();
     renderLedger();
+    $('ledgerFilterToggle').focus({ preventScroll: true });
     return;
   }
   const resetBtn = e.target.closest('[data-reset-ledger]');
@@ -1181,10 +1217,17 @@ function resetLedgerFilters() {
   $('ledgerSearch').value = '';
   renderLedgerFilters();
   renderLedger();
+  $('ledgerSearch').focus();
 }
 $('ledgerFilters').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-filter]');
-  if (btn) setLedgerFilter(btn.dataset.filter, btn.dataset.value);
+  if (!btn) return;
+  const { filter, value } = btn.dataset;
+  setLedgerFilter(filter, value);
+  // 再描画で消えたチップと同じ条件のチップへフォーカスを戻す。
+  const next = [...document.querySelectorAll('#ledgerFilters [data-filter]')]
+    .find((c) => c.dataset.filter === filter && c.dataset.value === value);
+  if (next) next.focus({ preventScroll: true });
 });
 $('ledgerFilterToggle').addEventListener('click', () => {
   const panel = $('ledgerFilters');
@@ -1206,11 +1249,9 @@ function ledgerMatches(item) {
   if (ledgerFilter.committee !== 'all' && item.committee !== ledgerFilter.committee) return false;
   if (ledgerFilter.status !== 'all' && item.status !== ledgerFilter.status) return false;
   if (ledgerFilter.month !== 'all' && item.date.slice(0, 7) !== ledgerFilter.month) return false;
-  if (ledgerFilter.query) {
-    const haystack = [item.title, item.formal, item.committee, item.status,
-      ...item.cats.map(catName)].join(' ');
-    if (!haystack.includes(ledgerFilter.query)) return false;
-  }
+  if (ledgerFilter.query && !matchesSearch(
+    [item.title, item.formal, item.committee, item.status,
+      ...item.cats.map(catName)].join(' '), ledgerFilter.query)) return false;
   return true;
 }
 
@@ -1367,7 +1408,7 @@ function loadPoliticians() {
   if (politiciansScriptLoading) return;
   politiciansScriptLoading = true;
   const script = document.createElement('script');
-  script.src = 'assets/politicians.js?v=20261226-2';
+  script.src = 'assets/politicians.js?v=20261228-2';
   script.onload = () => { if (window.__loadPoliticiansData) window.__loadPoliticiansData(); };
   script.onerror = () => {
     politiciansScriptLoading = false;
@@ -1478,6 +1519,16 @@ function saveTopicbox(data) {
   catch { return false; }
 }
 function topicboxUser(data) { return (data.account && data.loggedIn) ? data.account : null; }
+/* 再描画後の同じフォームに完了文を残し、送信ボタンへフォーカスを戻す。 */
+const TOPICBOX_SAVED = '保存しました（試作のため、この端末にだけ保存されています）。';
+function topicboxSaved(formSelector, ok) {
+  renderTopicbox();
+  const form = document.querySelector(formSelector);
+  if (!form) return;
+  showSaveNotice(form, ok ? TOPICBOX_SAVED
+    : '保存できませんでした。この端末の保存領域を確認してください。');
+  form.querySelector('button[type="submit"]').focus({ preventScroll: true });
+}
 function renderTopicboxAccount(data) {
   const box = $('topicboxAccount'); if (!box) return;
   const user = topicboxUser(data);
@@ -1549,7 +1600,8 @@ function renderTopicbox() {
         if (!item) return;
         if (!Array.isArray(item.supplements)) item.supplements = [];
         item.supplements.push(body.slice(0, 300));
-        saveTopicbox(next); renderTopicbox();
+        topicboxSaved('.topicbox-supplement[data-pending="' + form.dataset.pending + '"]',
+          saveTopicbox(next));
       });
     });
     pendingBox.querySelectorAll('[data-topicbox-approve]').forEach((btn) => {
@@ -1642,7 +1694,7 @@ function renderTopicbox() {
         next.opinions[id].push({ stance: form.elements.stance.value, body: body.slice(0, 300),
           name: (topicboxUser(next) || {}).name || '名前なし' });
         if (!saveTopicbox(next)) { error.textContent = '保存できませんでした。'; error.hidden = false; return; }
-        renderTopicbox();
+        topicboxSaved('.topicbox-opinion[data-topic="' + id + '"]', true);
       });
     });
   }
@@ -1658,7 +1710,8 @@ function renderTopicbox() {
         if (!Array.isArray(t.opinions)) t.opinions = [];
         t.opinions.push({ stance: form.elements.stance.value, body: body.slice(0, 300),
           name: (topicboxUser(next) || {}).name || '名前なし' });
-        saveTopicbox(next); renderTopicbox();
+        topicboxSaved('.topicbox-my-opinion[data-my-topic="' + form.dataset.myTopic + '"]',
+          saveTopicbox(next));
       });
     });
     topicsBox.querySelectorAll('.topicbox-my-supplement').forEach((form) => {
@@ -1669,7 +1722,8 @@ function renderTopicbox() {
         if (!t) return;
         if (!Array.isArray(t.supplements)) t.supplements = [];
         t.supplements.push(body.slice(0, 300));
-        saveTopicbox(next); renderTopicbox();
+        topicboxSaved('.topicbox-my-supplement[data-my-topic="' + form.dataset.myTopic + '"]',
+          saveTopicbox(next));
       });
     });
     topicsBox.querySelectorAll('[data-my-resolve]').forEach((btn) => {
@@ -1748,6 +1802,8 @@ function mountTopicbox() {
       error.hidden = false; return;
     }
     error.hidden = true; form.reset(); renderTopicbox();
+    showSaveNotice(form, '審査待ちとして保存しました（試作のため、この端末にだけ保存されています）。');
+    form.querySelector('button[type="submit"]').focus({ preventScroll: true });
   });
   renderTopicbox();
 }
