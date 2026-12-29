@@ -11,26 +11,18 @@
     {
       "session": 222,
       "house": "衆議院",
-      "meeting": "本会議",
-      "issue": "第12号",
-      "date": "2026-12-11",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205254X01220261211"
+      "meeting": "農林水産委員会",
+      "issue": "第3号",
+      "date": "2026-12-15",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205007X00320261215"
     },
     {
       "session": 222,
       "house": "衆議院",
-      "meeting": "沖縄及び北方問題に関する特別委員会",
-      "issue": "第3号",
-      "date": "2026-12-09",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122203895X00320261209"
-    },
-    {
-      "session": 222,
-      "house": "参議院",
-      "meeting": "環境委員会",
-      "issue": "第5号",
-      "date": "2026-12-08",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214006X00520261208"
+      "meeting": "本会議",
+      "issue": "第12号",
+      "date": "2026-12-11",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205254X01220261211"
     },
     {
       "session": 222,
@@ -43,10 +35,10 @@
     {
       "session": 222,
       "house": "参議院",
-      "meeting": "議院運営委員会",
-      "issue": "第10号",
-      "date": "2026-12-09",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214024X01020261209"
+      "meeting": "決算委員会",
+      "issue": "第1号",
+      "date": "2026-12-11",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214103X00120261211"
     },
     {
       "session": 222,
@@ -55,6 +47,38 @@
       "issue": "第9号",
       "date": "2026-12-10",
       "meeting_url": "https://kokkai.ndl.go.jp/txt/122204033X00920261210"
+    },
+    {
+      "session": 222,
+      "house": "参議院",
+      "meeting": "経済産業委員会",
+      "issue": "第10号",
+      "date": "2026-12-10",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214080X01020261210"
+    },
+    {
+      "session": 222,
+      "house": "衆議院",
+      "meeting": "沖縄及び北方問題に関する特別委員会",
+      "issue": "第3号",
+      "date": "2026-12-09",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122203895X00320261209"
+    },
+    {
+      "session": 222,
+      "house": "参議院",
+      "meeting": "議院運営委員会",
+      "issue": "第10号",
+      "date": "2026-12-09",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214024X01020261209"
+    },
+    {
+      "session": 222,
+      "house": "参議院",
+      "meeting": "環境委員会",
+      "issue": "第5号",
+      "date": "2026-12-08",
+      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214006X00520261208"
     },
     {
       "session": 222,
@@ -68,25 +92,9 @@
       "session": 222,
       "house": "参議院",
       "meeting": "経済産業委員会",
-      "issue": "第10号",
-      "date": "2026-12-10",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214080X01020261210"
-    },
-    {
-      "session": 222,
-      "house": "参議院",
-      "meeting": "経済産業委員会",
       "issue": "第9号",
       "date": "2026-12-08",
       "meeting_url": "https://kokkai.ndl.go.jp/txt/122214080X00920261208"
-    },
-    {
-      "session": 222,
-      "house": "参議院",
-      "meeting": "決算委員会",
-      "issue": "第1号",
-      "date": "2026-12-11",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122214103X00120261211"
     },
     {
       "session": 222,
@@ -95,14 +103,6 @@
       "issue": "第5号",
       "date": "2026-12-08",
       "meeting_url": "https://kokkai.ndl.go.jp/txt/122214601X00520261208"
-    },
-    {
-      "session": 222,
-      "house": "衆議院",
-      "meeting": "農林水産委員会",
-      "issue": "第3号",
-      "date": "2026-12-15",
-      "meeting_url": "https://kokkai.ndl.go.jp/txt/122205007X00320261215"
     }
   ]
 }
