@@ -475,29 +475,84 @@ async function renderDietDay() {
     if (!byDate.has(m.date)) byDate.set(m.date, []);
     byDate.get(m.date).push(m);
   }
-  const days = [...byDate.entries()].slice(0, 3);
-  list.innerHTML = days.map(([date, items]) =>
-    '<div class="diet-day"><h4>' + fmtDate(date) + 'の会議（' + items.length + '件）</h4>' +
-    items.map((m) => {
-      const sum = summaries[m.meeting_url];
-      const live = DIET_LIVE_URL[m.house];
-      return '<article class="diet-meeting">' +
-        '<p class="diet-meeting-name">' + esc(m.house || '') + '　' + esc(m.meeting || '') +
-        (m.issue ? '（' + esc(m.issue) + '）' : '') + '</p>' +
-        (sum
-          ? '<p class="note">要約（AI作成・' + esc(sum.created || '') + '作成・' +
+  /* 収録した全日分を保持し、直近3日から「もっと前の日を見る」で
+     3日ずつ遡れるようにする。収録の始まりより前は無いことを、
+     最古の日付と件数で正直に示す（遡及取得はしていない）。 */
+  const days = [...byDate.entries()];
+  const oldest = days[days.length - 1][0];
+  let shownDays = 0;
+  let unsummarizedShown = false;
+  const dayHtml = ([date, items]) => {
+    const summarized = items.filter((m) => summaries[m.meeting_url]).length;
+    return '<div class="diet-day"><h4>' + fmtDate(date) + 'の会議（' + items.length +
+      '件・要約あり' + summarized + '件）</h4>' +
+      items.map((m) => {
+        const sum = summaries[m.meeting_url];
+        const live = DIET_LIVE_URL[m.house];
+        let summaryHtml;
+        if (sum) {
+          summaryHtml = '<p class="note">要約（AI作成・' + esc(sum.created || '') + '作成・' +
             (sum.checked
               ? '別の担当が原典と照合済み' + (sum.checked_at ? '・照合日' + esc(sum.checked_at) : '')
               : '照合はまだ') + '）</p>' +
             '<ul class="plain-list">' + sum.points.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
-            (sum.unknown ? '<p class="note">分からないこと：' + esc(sum.unknown) + '</p>' : '')
-          : '<p class="note">要約はまだありません。理由は、要約は会議録の公開後に作り、公開前に書いた担当とは別の担当が原典と照合するためです（数字・固有名詞・出典・討論者の立場）。</p>') +
-        '<div class="guide-links">' +
-        (m.meeting_url ? '<a class="detail-link" href="' + esc(m.meeting_url) + '" target="_blank" rel="noopener">会議録の原文 ↗</a>' : '') +
-        (live ? '<a class="detail-link" href="' + live + '" target="_blank" rel="noopener">' + esc(m.house) + 'の中継・過去の映像（公式）↗</a>' : '') +
-        '</div></article>';
-    }).join('') + '</div>').join('') +
-    '<p class="note">出典：国会会議録検索システム（国立国会図書館）の公式API。表示は直近3日分です。それより前は公式サイトで探せます。</p>';
+            (sum.unknown ? '<p class="note">分からないこと：' + esc(sum.unknown) + '</p>' : '');
+        } else if (!unsummarizedShown) {
+          // 理由の全文は最初の1件だけ。以降は同じ文の繰り返しを避けて短くする。
+          unsummarizedShown = true;
+          summaryHtml = '<p class="note">要約はまだありません。理由は、要約は会議録の公開後に作り、公開前に書いた担当とは別の担当が原典と照合するためです（数字・固有名詞・出典・討論者の立場）。</p>';
+        } else {
+          summaryHtml = '<p class="note">要約はまだありません。</p>';
+        }
+        return '<article class="diet-meeting">' +
+          '<p class="diet-meeting-name">' + esc(m.house || '') + '　' + esc(m.meeting || '') +
+          (m.issue ? '（' + esc(m.issue) + '）' : '') + '</p>' +
+          summaryHtml +
+          '<div class="guide-links">' +
+          (m.meeting_url ? '<a class="detail-link" href="' + esc(m.meeting_url) + '" target="_blank" rel="noopener">会議録の原文 ↗</a>' : '') +
+          (live ? '<a class="detail-link" href="' + live + '" target="_blank" rel="noopener">' + esc(m.house) + 'の中継・過去の映像（公式）↗</a>' : '') +
+          '</div></article>';
+      }).join('') + '</div>';
+  };
+  const endNote = '<p class="note">収録しているのはここまでです（' + fmtDate(oldest) +
+    '〜）。それより前は公式サイトで探せます。</p>';
+  const sourceNote = isFallback
+    ? '<p class="note">出典：国会会議録検索システム（国立国会図書館）の公式API。表示は2026年12月23日に確認した抜粋です。</p>'
+    : '<p class="note">出典：国会会議録検索システム（国立国会図書館）の公式API。収録範囲は' +
+      fmtDate(oldest) + '〜' + fmtDate(latest) + 'の全' + days.length + '日・' + meetings.length + '件です。</p>';
+  shownDays = Math.min(3, days.length);
+  list.innerHTML = days.slice(0, shownDays).map(dayHtml).join('') +
+    (isFallback || shownDays >= days.length ? (isFallback ? '' : endNote) : '') +
+    sourceNote;
+  if (!isFallback && shownDays < days.length) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'detail-link';
+    const updateMore = () => {
+      more.textContent = 'もっと前の日を見る（残り' + (days.length - shownDays) +
+        '日分、最古は' + fmtDate(oldest) + '）↓';
+    };
+    updateMore();
+    // 出典注記の直前に置き、追加分はボタンの直前に差し込む。
+    list.lastElementChild.before(more);
+    more.addEventListener('click', () => {
+      const next = days.slice(shownDays, shownDays + 3);
+      const firstNewIndex = shownDays;
+      shownDays += next.length;
+      more.insertAdjacentHTML('beforebegin', next.map(dayHtml).join(''));
+      if (shownDays >= days.length) {
+        more.insertAdjacentHTML('beforebegin', endNote);
+        more.remove();
+      } else {
+        updateMore();
+      }
+      const heading = list.querySelectorAll('.diet-day h4')[firstNewIndex];
+      if (heading) {
+        heading.scrollIntoView({ block: 'start' });
+        focusHeading(heading);
+      }
+    });
+  }
 }
 
 /* --- 画面遷移（ハッシュで深いリンクと戻るボタンに対応） ---
@@ -1408,7 +1463,7 @@ function loadPoliticians() {
   if (politiciansScriptLoading) return;
   politiciansScriptLoading = true;
   const script = document.createElement('script');
-  script.src = 'assets/politicians.js?v=20261228-2';
+  script.src = 'assets/politicians.js?v=20261229-1';
   script.onload = () => { if (window.__loadPoliticiansData) window.__loadPoliticiansData(); };
   script.onerror = () => {
     politiciansScriptLoading = false;
