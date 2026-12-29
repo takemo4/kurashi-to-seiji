@@ -22,10 +22,43 @@ jobs:
         run: npm test
       - name: ビルド（ハッシュ版番号）
         run: node scripts/build.mjs
-      - name: 重さ予算（段階B実施までは警告）
-        run: node scripts/check-weight.mjs --warn
+      - name: 重さラチェット（トップ初回は基準値以下、追加は各50KB以下）
+        run: node scripts/check-weight.mjs
+      # 基準値を上げる変更は、理由がPR本文にある時だけ通す。
+      # PR本文とbase_refはenv経由で渡し、シェルに直接展開しない。
+      - name: 基準値引き上げの検知
+        if: always() && github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if ! git show "origin/$BASE_REF:scripts/weight-baseline.json" > /tmp/base-baseline.json 2>/dev/null; then
+            echo "baseにscripts/weight-baseline.jsonが無いため、引き上げ検知をスキップします（初回導入）"
+            exit 0
+          fi
+          if [ ! -f scripts/weight-baseline.json ]; then
+            echo "::error::scripts/weight-baseline.jsonが削除されています。重さラチェットの基準値は消さないでください"
+            exit 1
+          fi
+          base=$(node --input-type=module -e "import {readFileSync} from 'node:fs'; console.log(JSON.parse(readFileSync('/tmp/base-baseline.json','utf8')).top_gzip_bytes)")
+          head=$(node --input-type=module -e "import {readFileSync} from 'node:fs'; console.log(JSON.parse(readFileSync('scripts/weight-baseline.json','utf8')).top_gzip_bytes)")
+          case "$base" in ''|*[!0-9]*) echo "::error::baseの基準値が数値ではありません: $base"; exit 1;; esac
+          case "$head" in ''|*[!0-9]*) echo "::error::このPRの基準値が数値ではありません: $head"; exit 1;; esac
+          echo "基準値: base ${base}B → このPR ${head}B"
+          if [ "$head" -gt "$base" ]; then
+            echo "::warning::トップ初回の基準値が上がっています: ${base}B → ${head}B"
+            case "$PR_BODY" in
+              *"基準値を上げる理由"*)
+                echo "PR本文に「基準値を上げる理由」があるため通します"
+                ;;
+              *)
+                echo "::error::基準値を上げる場合は、PR本文に「基準値を上げる理由」を書いてください。なおPR本文を後から編集してもCIは自動で再実行されません。本文を直した後、空コミットを積むかCIを手動で再実行してください"
+                exit 1
+                ;;
+            esac
+          fi
       - name: 変更ファイル一覧をPRにコメント
-        if: github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
