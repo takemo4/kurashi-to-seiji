@@ -1,0 +1,20 @@
+{
+  "top_gzip_bytes": 112572,
+  "target_bytes": 102400,
+  "tolerance_bytes": 512,
+  "measured_with": {
+    "node": "v24.22.1",
+    "zlib": "1.3.2.1-motley-285e94b",
+    "root": "_site",
+    "gzip_level": 9
+  },
+  "parts": {
+    "index.html": 53848,
+    "assets/styles.css": 14500,
+    "assets/app.js": 36831,
+    "data/numbers.json": 7393
+  },
+  "reason": "過去の要約・話題履歴を取り込んだ後の実測に合わせる",
+  "tolerance_reason": "ローカルはNode 24、CIはNode 22でzlibの版が違い、同じ内容でもgzipサイズが数百バイトずれる恐れがあるため512B。帯の範囲で忍び寄っても最大512Bで頭打ちになる。Node 22で測れる環境が揃ったら256Bへ締める",
+  "updated_at": "2026-12-29"
+}
