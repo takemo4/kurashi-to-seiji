@@ -633,10 +633,14 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeMenu();
+  if (e.key === 'Escape' && siteNav.classList.contains('open')) {
+    closeMenu();
+    menuToggle.focus({ preventScroll: true });
+  }
 });
 
 document.addEventListener('click', (e) => {
+  if (siteNav.classList.contains('open') && !e.target.closest('header')) closeMenu();
   const navBtn = e.target.closest('#siteNav button[data-view]');
   if (navBtn) { go(navBtn.dataset.view); return; }
   const scrollHome = e.target.closest('[data-scroll-home]');
@@ -954,6 +958,8 @@ function calcTax(source) {
   $('homeIncome').value = man;
   $('incomeLabel').textContent = man + '万円';
   $('homeIncomeLabel').textContent = man + '万円';
+  $('income').setAttribute('aria-valuetext', man + '万円');
+  $('homeIncome').setAttribute('aria-valuetext', man + '万円');
   const P = NUMBERS.parameters;
   const health = yen * P.health_insurance_employee_rate;
   const childSupport = yen * P.child_support_employee_rate;
@@ -991,21 +997,20 @@ function calcTax(source) {
     '%、社会保険料などが' + pct(total - taxTotal, total) + '%です。';
   const stackHtml = rows.map((r) =>
     '<span class="stack-seg" style="width:' + pct(r.value, total) + '%;background:' +
-    BREAKDOWN_COLORS[r.key] + '" title="' + esc(r.label) + ' 年 約' + fmt(r.value / 10000) +
-    '万円（合計の' + pct(r.value, total) + '%）"></span>').join('');
+    BREAKDOWN_COLORS[r.key] + '"></span>').join('');
   $('homeStackBar').innerHTML = stackHtml;
   $('taxStackBar').innerHTML = stackHtml;
   const legendHtml = rows.map((r) =>
-    '<span class="legend-item"><span class="legend-swatch" style="background:' +
+    '<li class="legend-item"><span class="legend-swatch" style="background:' +
     BREAKDOWN_COLORS[r.key] + '" aria-hidden="true"></span>' + esc(r.shortLabel || r.label) + ' ' +
-    pct(r.value, total) + '%（年収の' + pct(r.value, yen) + '%）</span>').join('');
+    pct(r.value, total) + '%（年収の' + pct(r.value, yen) + '%）</li>').join('');
   $('homeStackLegend').innerHTML = legendHtml;
   /* トップでは棒の色が開かなくても分かるよう、上位3件だけ色見本つきで出す（全件はdetails内）。 */
   const topLabels = { pension: '厚生年金', health: '健康保険', incomeTax: '所得税', residentTax: '住民税' };
   $('homeStackTop').innerHTML = [...rows].sort((a, b) => b.value - a.value).slice(0, 3).map((r) =>
-    '<span class="legend-item"><span class="legend-swatch" style="background:' +
+    '<li class="legend-item"><span class="legend-swatch" style="background:' +
     BREAKDOWN_COLORS[r.key] + '" aria-hidden="true"></span>' +
-    esc(topLabels[r.key] || r.shortLabel || r.label) + ' ' + Math.round(r.value / total * 100) + '%</span>').join('');
+    esc(topLabels[r.key] || r.shortLabel || r.label) + ' ' + Math.round(r.value / total * 100) + '%</li>').join('');
   const tsl = $('taxStackLegend'); if (tsl) tsl.innerHTML = legendHtml;
   const max = total || 1;
   $('taxBars').innerHTML = rows.map((r) =>
@@ -1023,7 +1028,7 @@ function calcTax(source) {
 function budgetStackHtml(items,total){
   return items.map((x)=>{
     const pct=x.amount_oku_yen/total*100;
-    return '<span class="stack-seg" style="width:'+pct+'%;background:'+x.color+'" title="'+esc(x.label)+' '+pct.toFixed(1)+'%"></span>';
+    return '<span class="stack-seg" style="width:'+pct+'%;background:'+x.color+'"></span>';
   }).join('');
 }
 function budgetLegendHtml(items,total){
@@ -1031,7 +1036,7 @@ function budgetLegendHtml(items,total){
     const pct=x.amount_oku_yen/total*100;
     const cho=(x.amount_oku_yen/10000).toFixed(1);
     const gloss={social_security:'（年金・医療・介護などへの国の負担）',debt_service:'（過去の借金の返済と利子）',local_allocation:'（自治体へ配るお金）',education_science:'（教育と科学）',other:'（予備費など）',tax_stamp:'（税金など）',public_bonds:'（国の借金）'}[x.id]||'';
-    return '<span class="legend-item"><span class="legend-swatch" style="background:'+x.color+'"></span>'+pct.toFixed(1)+'% '+esc(x.label)+gloss+'・'+cho+'兆円</span>';
+    return '<li class="legend-item"><span class="legend-swatch" style="background:'+x.color+'" aria-hidden="true"></span>'+pct.toFixed(1)+'% '+esc(x.label)+gloss+'・'+cho+'兆円</li>';
   }).join('');
 }
 function renderBudgetUse(){
@@ -1114,7 +1119,7 @@ const RENT_BINS = [
   { max: 4.5, label: '4.5万円未満', bg: '#fdeee7', fg: '#211a16' },
   { max: 5.5, label: '4.5〜5.5万円', bg: '#f6c9b3', fg: '#211a16' },
   { max: 6.5, label: '5.5〜6.5万円', bg: '#ee9a76', fg: '#211a16' },
-  { max: 7.5, label: '6.5〜7.5万円', bg: '#dd6538', fg: '#ffffff' },
+  { max: 7.5, label: '6.5〜7.5万円', bg: '#dd6538', fg: '#211a16' },
   { max: Infinity, label: '7.5万円以上', bg: '#b03310', fg: '#ffffff' },
 ];
 const rentBin = (value) => RENT_BINS.find((b) => value < b.max) || RENT_BINS[RENT_BINS.length - 1];
@@ -1135,8 +1140,8 @@ renderTileMap('rentMap', selectRentPref, (p) => {
 fillPrefSelect('rentPrefSelect', false);
 $('rentPrefSelect').addEventListener('change', (e) => selectRentPref(e.target.value));
 $('rentLegend').innerHTML = RENT_BINS.map((b) =>
-  '<span class="legend-item"><span class="legend-swatch" style="background:' + b.bg + '" aria-hidden="true"></span>' +
-  esc(b.label) + '</span>').join('');
+  '<li class="legend-item"><span class="legend-swatch" style="background:' + b.bg + '" aria-hidden="true"></span>' +
+  esc(b.label) + '</li>').join('');
 $('rentTable').innerHTML = '<table><tr><th scope="col">都道府県</th><th scope="col">家賃（サンプル）</th></tr>' +
   PREFECTURES.slice().sort((x, y) => y.rentSample - x.rentSample)
     .map((p) => '<tr><td>' + esc(p.name) + '</td><td>月 約' + p.rentSample.toFixed(1) + '万円</td></tr>').join('') +
@@ -1394,7 +1399,7 @@ function renderTopic(id) {
     '<p class="ledger-formal">正式な名前：' + esc(t.formal) +
     '　<span class="status' + (t.status === '決まったこと' ? '' : ' discuss') + '">' + esc(t.status) + '</span></p>' +
     '<p class="note">分からない言葉があっても、そのまま読んで大丈夫です。言葉はその場で開けます。</p>' +
-    '<div class="topic-summary" aria-label="要点">' +
+    '<div class="topic-summary" role="group" aria-label="要点">' +
     '<p><b>状態：</b>' + esc(t.summary.status) + '</p>' +
     '<p><b>影響：</b>' + esc(t.summary.impact) + '</p>' +
     '<p><b>次：</b>' + esc(t.summary.next) + '</p></div>' +
@@ -1463,7 +1468,7 @@ function loadPoliticians() {
   if (politiciansScriptLoading) return;
   politiciansScriptLoading = true;
   const script = document.createElement('script');
-  script.src = 'assets/politicians.js?v=20261229-1';
+  script.src = 'assets/politicians.js?v=20261229-2';
   script.onload = () => { if (window.__loadPoliticiansData) window.__loadPoliticiansData(); };
   script.onerror = () => {
     politiciansScriptLoading = false;

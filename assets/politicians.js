@@ -143,7 +143,7 @@ async function loadPoliticiansData() {
     // 入口の読み込みに失敗しても一覧は出し、詳細で失敗したことを書く。
     const [peopleResult, partyResult] = await Promise.allSettled([
       fetchJson('data/politicians.json'),
-      fetchJson('data/party-positions.json?v=20261229-1'),
+      fetchJson('data/party-positions.json?v=20261229-2'),
     ]);
     if (partyResult.status === 'fulfilled' && partyResult.value && partyResult.value.groups) {
       partyPositions = partyResult.value;
@@ -444,12 +444,12 @@ function applyRelListFilter(filter) {
   peopleFilter.includeProportional = false;
   $('propToggle').setAttribute('aria-pressed', 'false');
   selectPrefecture(filter.prefectureCode ? Number(filter.prefectureCode) : 'all');
-  $('peopleCount').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('peopleCount').scrollIntoView({ block: 'start' });
 }
 function showPersonFromRelation(p) {
   renderPersonDetail(p);
   const detail = $('personDetail');
-  detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  detail.scrollIntoView({ block: 'start' });
   const heading = detail.querySelector('h3');
   if (heading) heading.focus({ preventScroll: true });
 }
@@ -566,7 +566,7 @@ $('personList').addEventListener('click', (e) => {
   if (!p) return;
   relHistory = [];
   renderPersonDetail(p);
-  if (window.innerWidth < 820) $('personDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (window.innerWidth < 820) $('personDetail').scrollIntoView({ block: 'nearest' });
 });
 $('personDetail').addEventListener('click', (e) => {
   const toggle = e.target.closest('[data-rel-toggle]');
@@ -624,8 +624,13 @@ $('personDetail').addEventListener('input', (e) => {
   input.closest('.rel-body').querySelector('.rel-list').innerHTML = relListHtml(branch);
 });
 $('peopleMore').addEventListener('click', () => {
+  const firstNew = peopleShownLimit;
   peopleShownLimit += PEOPLE_PAGE_SIZE;
   renderPeople();
+  if ($('peopleMore').hidden) {
+    const btn = document.querySelectorAll('#personList .person')[firstNew];
+    if (btn) btn.focus({ preventScroll: true });
+  }
 });
 $('peopleSearch').addEventListener('input', (e) => {
   peopleFilter.query = e.target.value;
