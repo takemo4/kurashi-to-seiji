@@ -1,6 +1,7 @@
 /* 色の役割: 白（地）／墨色（文字）／朱色（基調・主要導線と現在地）／
    山吹色（未定と小さな強調だけ）。分類や政党ごとの色分けはしない。 */
 :root{
+  color-scheme:light;
   --ink:#211a16;
   --muted:#655c55;
   --line:#ddd5cf;
@@ -89,7 +90,7 @@ h3{font-size:18.5px;margin:0 0 4px;line-height:1.45}
 .cat{
   position:relative;
   text-align:left;
-  transition:transform .16s ease;overflow:hidden;
+  overflow:hidden;
 }
 .cat b{display:block;font-size:17.5px;margin-top:6px;line-height:1.4}
 .cat span{color:var(--muted);font-size:13.5px;line-height:1.5;display:block;margin-top:3px}
@@ -98,14 +99,13 @@ h3{font-size:18.5px;margin:0 0 4px;line-height:1.45}
 .controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:20px 0}
 .chip{
   padding:8px 16px;font-weight:700;
-  transition:transform .14s ease;
 }
 input[type=range]{width:min(540px,100%);accent-color:var(--coral);height:32px}
 .big{font-family:var(--head-font);font-size:52px;font-weight:800;line-height:1.15}
 .bar-row{display:grid;grid-template-columns:210px 1fr 124px;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .bar-row:first-child{border-top:0}
 .track{height:16px;background:var(--soft);border-radius:6px;overflow:hidden}
-.fill{height:100%;border-radius:6px;transition:width .35s ease}
+.fill{height:100%;border-radius:6px}
 .note{color:var(--muted);font-size:14px}
 .panel p{margin:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
@@ -115,7 +115,6 @@ th,td{text-align:left;padding:11px 12px;border-top:1px solid var(--line);vertica
 /* ---------- politicians ---------- */
 .person{
   display:flex;align-items:center;width:100%;text-align:left;
-  transition:transform .16s ease;
 }
 .person .who{flex:1;min-width:0}
 .party{color:var(--muted);font-size:14px}
@@ -616,7 +615,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
   border:0;color:var(--ink);
   min-height:48px;margin:6px 0 12px;
 }
-.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 4px;font-size:13.5px;font-weight:700}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 4px;padding:0;list-style:none;font-size:13.5px;font-weight:700}
 .legend-item{display:inline-flex;align-items:center;gap:6px}
 .legend-swatch{width:18px;height:18px;border-radius:4px;display:inline-block}
 @media(max-width:820px){
@@ -629,7 +628,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 .stack-bar{display:flex;width:100%;height:22px;border-radius:6px;overflow:hidden;background:var(--soft)}
 .stack-bar-large{height:34px;margin:12px 0 6px}
 .stack-seg{display:block;height:100%;min-width:2px}
-.stack-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:13px;font-weight:700}
+.stack-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;padding:0;list-style:none;font-size:13px;font-weight:700}
 .bar-kind{color:var(--muted);font-size:13px}
 .bar-pct{color:var(--muted);font-size:13px;font-weight:700}
 .source-list{margin:10px 0;padding-left:20px}
@@ -754,7 +753,7 @@ a.detail-link{display:inline-flex;align-items:center;text-decoration:none}
 /* スマホで年収シミュレーターが横に溢れないよう、結果行の折り返しを許可し最小幅を外す */
 .home-sim>*{min-width:0}
 .home-sim-control{min-width:0}
-.stack-legend{overflow-wrap:anywhere}
+.stack-legend{overflow-wrap:anywhere}#taxStackLegend{max-width:46em}
 @media(max-width:820px){
   .home-sim-result{white-space:normal}
   .home-sim{grid-template-columns:minmax(0,1fr)}
@@ -1123,4 +1122,9 @@ td{line-height:1.65}
   #peopleCount{min-height:3.4em}
   #prefMap{aspect-ratio:auto;min-height:327px}
   #dietDayFreshness{min-height:6.8em}
+}
+
+/* 強制カラー: 区画・見本・タイルの境目を線で示す */
+@media(forced-colors:active){
+  .stack-seg,.legend-swatch,.tile{outline:1px solid CanvasText;outline-offset:-1px}
 }
