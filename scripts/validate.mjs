@@ -262,8 +262,29 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
   try {
     const d = JSON.parse(await readFile(new URL('../data/diet-meetings.json', import.meta.url), 'utf8'));
     if (!Array.isArray(d.meetings)) errs.push('diet-meetings meetings が配列ではありません');
-    else for (const m of d.meetings) {
-      if (!m.date || !m.house || !m.meeting) errs.push(`diet-meetings 日付・院・会議名の欠落: ${JSON.stringify(m)}`);
+    else {
+      // 蓄積マージ（fetch-diet.mjs）の不変条件: count一致、meeting_url重複なし、
+      // 日付降順（同日は本会議先頭）。崩れたまま公開すると過去日が辿れなくなる。
+      if (d.count !== d.meetings.length) {
+        errs.push(`diet-meetings count ${d.count} と件数 ${d.meetings.length} が合いません`);
+      }
+      const urls = new Set();
+      for (const m of d.meetings) {
+        if (!m.date || !m.house || !m.meeting) errs.push(`diet-meetings 日付・院・会議名の欠落: ${JSON.stringify(m)}`);
+        if (m.meeting_url) {
+          if (urls.has(m.meeting_url)) errs.push(`diet-meetings meeting_url が重複しています: ${m.meeting_url}`);
+          urls.add(m.meeting_url);
+        }
+      }
+      for (let i = 1; i < d.meetings.length; i++) {
+        const a = d.meetings[i - 1];
+        const b = d.meetings[i];
+        if (a.date < b.date) {
+          errs.push(`diet-meetings 日付降順になっていません: ${a.date} の後に ${b.date}`);
+        } else if (a.date === b.date && a.meeting !== '本会議' && b.meeting === '本会議') {
+          errs.push(`diet-meetings 同日は本会議が先頭です: ${b.date} ${b.house} 本会議`);
+        }
+      }
     }
     console.log(`会議一覧の検証OK（${d.meetings?.length ?? 0}件、取得 ${d.fetched_at ?? '不明'}）`);
   } catch (e) {
