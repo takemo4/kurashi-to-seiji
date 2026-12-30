@@ -160,6 +160,9 @@ footer{
 }
 
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.comment-form input[type=checkbox]:focus-visible,.comment-form input[type=radio]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+.note a,.source-list a{padding:6px 0}
 #siteNav button{min-height:44px}
 .big,.bar-row{font-variant-numeric:tabular-nums}
 .meta{display:block;color:var(--muted);font-size:13px;margin-top:6px}
