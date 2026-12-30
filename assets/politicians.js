@@ -143,7 +143,7 @@ async function loadPoliticiansData() {
     // 入口の読み込みに失敗しても一覧は出し、詳細で失敗したことを書く。
     const [peopleResult, partyResult] = await Promise.allSettled([
       fetchJson('data/politicians.json'),
-      fetchJson('data/party-positions.json?v=20261229-2'),
+      fetchJson('data/party-positions.json?v=20261230-1'),
     ]);
     if (partyResult.status === 'fulfilled' && partyResult.value && partyResult.value.groups) {
       partyPositions = partyResult.value;
