@@ -461,3 +461,111 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
   }
   console.log('契約ロック検証OK（localStorageキー2種・画面ハッシュ15件＋旧#diet・トピックID5件）');
 }
+/* --- 特性テスト（2026-12-31、JSリファクタリング第2弾の前提） ---
+   renderTopicbox 分割・buildRelBranches 分割・fetchJson 統合の前に、
+   今の表示・挙動の約束を固定する。ここが守るのは「今そうなっている」
+   ことで、正しさの主張ではない。意図して文言・枝・挙動を変える時は、
+   期待値も同じPRで更新すること（無言で変わるのを止めるのが目的）。 */
+{
+  const errs = [];
+  const app = await readFile(new URL('../assets/app.js', import.meta.url), 'utf8');
+  const pol = await readFile(new URL('../assets/politicians.js', import.meta.url), 'utf8');
+  const has = (src, needle, label) => {
+    if (!src.includes(needle)) errs.push(`特性テスト: ${label} が見当たりません（${needle.slice(0, 40)}…）`);
+  };
+  const order = (src, needles, label) => {
+    let at = -1;
+    for (const n of needles) {
+      const i = src.indexOf(n, at + 1);
+      if (i < 0) { errs.push(`特性テスト: ${label} の順序が崩れています（${n.slice(0, 30)}…）`); return; }
+      at = i;
+    }
+  };
+  const count = (src, needle) => src.split(needle).length - 1;
+
+  // トピック箱: 立場リストの順序と既定選択（分からない）
+  has(app, "const TOPICBOX_STANCES = ['賛成', '反対', '分からない', '知りたい'];", '立場リスト');
+  if (count(app, "=== '分からない' ? ' checked'") < 2) {
+    errs.push('特性テスト: 立場の既定選択（分からない）が2フォーム分ありません');
+  }
+  // トピック箱: 状態別文言と優先順（取り下げ > 解決 > 議論中）
+  has(app, '<h4>審査待ち（この端末に保存）</h4>', '審査待ち見出し');
+  has(app, '審査待ち　受付番号 ', '受付番号の表示');
+  order(app, ['取り下げ済み（表示名は伏せています）',
+    '解決した（提案者が「知りたいことが分かった」と表示。議論は7日間続けられ、その後は新しい投稿だけ止まります）',
+    ": '議論中')"], 'トピック状態文言');
+  has(app, '本文は公開していません。理由は下のとおりです。', '不承認の本文を伏せる表示');
+  // トピック箱: 投稿件数の数え方（サンプル＋この端末）と世論調査でない旨
+  has(app, 'const all = t.opinions.concat(mine);', '投稿件数の合算');
+  has(app, "all.filter((o) => o.stance === s).length + '件'", '立場別件数');
+  has(app, '投稿件数（サンプル＋この端末）: ', '投稿件数の見出し');
+  has(app, '。世論調査ではありません。', '世論調査ではない旨');
+  // トピック箱: アカウント要否の出し分け（見るだけなら不要）
+  if (count(app, '議論に投稿するにはアカウントが必要です。見るだけなら不要です。') < 2) {
+    errs.push('特性テスト: アカウント要否の案内が2か所分ありません');
+  }
+  has(app, '(user && !t.withdrawn', '取り下げ済みでは投稿フォームを出さない条件');
+  has(app, 'novalidate hidden>', '未ログイン時に投稿フォームを隠す形');
+  has(app, 'トピックの提案にはアカウントが必要です。', '提案時のアカウント必須');
+  // トピック箱: 上限（問い80字・本文300字・提案1日1件）
+  has(app, 'question: question.slice(0, 80)', '問いの80字上限');
+  has(app, 'if (todays >= 1)', '提案1日1件の判定');
+  has(app, '提案は1日1件までです。', '提案1日1件の案内');
+  if (count(app, '.slice(0, 300)') < 5) {
+    errs.push('特性テスト: 本文300字上限の適用箇所が減っています');
+  }
+  // トピック箱: 利用者入力のエスケープ位置（分割で外れないこと）
+  for (const n of ['esc(p.question)', 'esc(t.question)', 'esc(o.body)', 'esc(o.stance)']) {
+    has(app, n, `エスケープ ${n}`);
+  }
+
+  // 関係図: 枝の種類と順序（地域の枝 → 会派の枝 → もう一方の院）
+  order(pol, ["key: 'seat'", "key: 'prefecture'", "key: 'block'", "key: 'region-none'",
+    "key: 'group-none'", "key: 'group'", "key: 'other-house'", "key: 'other-house-none'"],
+    '関係図の枝');
+  for (const n of ['同じ選挙区の議員', 'の選挙区の議員', '同じ比例ブロックの議員',
+    '同じ地域の議員', '同じ会派の議員', 'で同じ略称の会派の議員',
+    'もう一方の院で同じ略称の会派の議員']) {
+    has(pol, n, `関係図の枝ラベル「${n}」`);
+  }
+  // 関係図: 枝が無い時の理由文（無言で消さない）
+  has(pol, '衆議院の小選挙区は1つの選挙区から1人だけが選ばれるため、同じ選挙区の現職議員はいません。', '同じ選挙区0人の理由');
+  has(pol, '参議院の比例代表は全国単位で、特定の都道府県の選挙区ではありません。', '全国比例に地域の枝が無い理由');
+  has(pol, 'の議員同士が集まっているわけではありません。', '無所属同士を結ばない理由');
+  has(pol, '同じ略称でも、同じ政党とは限らず、この一覧だけでは分かりません。', '同じ略称でも同じ政党とは限らない旨');
+  has(pol, '会派は国会の中で一緒に活動する議員の集まりで、政党とは一致しない場合があります。', '会派と政党の違い');
+  has(pol, "const UNAFFILIATED_GROUPS = ['無', '無所属'];", '無所属の判定リスト');
+  if (count(pol, 'people: null') < 3) {
+    errs.push('特性テスト: 理由つきで枝を出さない形（people: null）が減っています');
+  }
+  // 関係図: 枝の絞り込み条件（本人除外・同院同会派・他院同略称）
+  has(pol, 'const others = PEOPLE.filter((x) => x.id !== p.id);', '本人の除外');
+  has(pol, 'x.house === p.house && x.group === p.group', '同じ会派の条件');
+  has(pol, 'x.house === otherHouse && x.group === p.group', 'もう一方の院の条件');
+  has(pol, "x.seat_type === 'proportional_block' && x.block === p.block", '同じ比例ブロックの条件');
+  has(pol, 'const REL_PAGE_SIZE = 20;', '枝の一覧の表示件数');
+
+  // fetchJson 2か所: タイムアウトの違いと失敗の扱い（統合で潰さない）
+  has(app, 'AbortSignal.timeout(2500)', 'app.js fetchJson のタイムアウト');
+  has(pol, 'AbortSignal.timeout(8000)', 'politicians.js fetchJson のタイムアウト');
+  if (count(app, 'if (!res.ok) throw new Error(String(res.status));') < 1 ||
+      count(pol, 'if (!res.ok) throw new Error(String(res.status));') < 1) {
+    errs.push('特性テスト: fetchJson のHTTPエラー判定がどちらかで消えています');
+  }
+  // app.js: 取得元の順序（API→JSON→内蔵サンプル）と数字だけ失敗を許す形
+  order(app, ["apiBase + '/api/v1/ledger'", "{ ledger: 'data/ledger.json'"], 'データ取得元の順序');
+  has(app, 'fetchJson(src.numbers).catch(() => null)', '数字の取得失敗を許す形');
+  has(app, '全部だめなら内蔵サンプルのまま', '取得失敗時のフォールバック');
+  // politicians.js: 政党入口の失敗で一覧を止めない／一覧失敗時の案内
+  has(pol, 'await Promise.allSettled([', '議員一覧と政党入口の並行取得');
+  has(pol, 'partyPositionsFailed = true;', '政党入口の失敗記録');
+  has(pol, '公式の議員一覧を読み込めませんでした。', '議員一覧の取得失敗案内');
+  has(pol, '一覧を表示できていません。議員がいないという意味ではありません。', '一覧失敗を不在と誤解させない旨');
+  has(pol, '読み込めていないことは、主張がないという意味ではありません。', '政党入口失敗を主張なしと誤解させない旨');
+
+  if (errs.length) {
+    console.error('特性テストで止めました:\n- ' + errs.join('\n- '));
+    process.exit(1);
+  }
+  console.log('特性テスト検証OK（トピック箱の状態・立場・件数・アカウント出し分け／関係図の枝8種と理由文／fetchJson2か所の失敗時表示）');
+}
