@@ -404,3 +404,60 @@ console.log('追加データ（台帳・議員・家賃）の検証OK');
   }
   console.log('JS構文の検証OK（app.js・politicians.js）');
 }
+
+
+/* --- 契約ロック（2026-12-31） ---
+   見た目の改善で裏側の約束が静かに壊れないよう固定する。
+   - localStorage キー: コメント kurashi-comments-v1:<pageId>、
+     トピック箱 kurashi-topicbox-v1。変えると利用者の端末に
+     保存されたコメント・提案が読めなくなる。
+   - URLハッシュ: 既存の画面名（#tax 等）、#topic/<id>、
+     #category/<1-12>、旧 #diet→台帳。変えると共有・ブックマーク
+     されたリンクが切れる。追加はよいが、既存の削除・改名は止める。
+   意図して変える時は、移行処理（旧キー・旧ハッシュの読み替え）を
+   入れた上で、ここの期待値も同じPRで更新すること。 */
+{
+  const errs = [];
+  const app = await readFile(new URL('../assets/app.js', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+
+  if (!app.includes("const COMMENT_PREFIX = 'kurashi-comments-v1:';")) {
+    errs.push('契約ロック: COMMENT_PREFIX（kurashi-comments-v1:）が変わっています');
+  }
+  if (!app.includes("const TOPICBOX_KEY = 'kurashi-topicbox-v1';")) {
+    errs.push('契約ロック: TOPICBOX_KEY（kurashi-topicbox-v1）が変わっています');
+  }
+  for (const m of app.matchAll(/localStorage\.(?:getItem|setItem|removeItem)\(([^,)]+)/g)) {
+    if (!/^(COMMENT_PREFIX|TOPICBOX_KEY)\b/.test(m[1].trim())) {
+      errs.push(`契約ロック: localStorage に定数以外のキーを使っています: ${m[1].trim()}`);
+    }
+  }
+  for (const field of ['createdAt', 'pending', 'opinions', 'corrections', 'account', 'loggedIn', 'myTopics']) {
+    if (!app.includes(field)) errs.push(`契約ロック: 保存形のフィールド ${field} が見当たりません`);
+  }
+  const commentIds = new Set([...html.matchAll(/data-comments="([^"]+)"/g)].map((m) => m[1]));
+  for (const id of ['categories', 'guide-voting', 'health', 'housing', 'ledger',
+    'participate', 'politicians', 'publictopics', 'tax']) {
+    if (!commentIds.has(id)) errs.push(`契約ロック: コメント欄 data-comments="${id}" が消えています`);
+  }
+  if (!app.includes("'category-' + (index + 1)")) {
+    errs.push('契約ロック: 分類コメントの pageId（category-<番号>）が変わっています');
+  }
+  const viewsMatch = app.match(/const VIEWS = \[([^\]]+)\]/);
+  const views = new Set(viewsMatch ? [...viewsMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]) : []);
+  for (const v of ['home', 'tax', 'housing', 'health', 'ledger', 'dietday', 'publictopics',
+    'topic', 'categories', 'category', 'politicians', 'voting', 'records', 'participate', 'topicbox']) {
+    if (!views.has(v)) errs.push(`契約ロック: 画面 #${v} が VIEWS から消えています`);
+  }
+  if (!app.includes("if (name === 'diet') return { name: 'ledger'")) {
+    errs.push('契約ロック: 旧ハッシュ #diet→台帳 の読み替えが消えています');
+  }
+  for (const id of ['topic-medical', 'topic-child', 'topic-payroll', 'topic-peace', 'topic-seats']) {
+    if (!app.includes(`'${id}':`)) errs.push(`契約ロック: トピックID ${id}（#topic/${id}）が消えています`);
+  }
+  if (errs.length) {
+    console.error('契約ロックで止めました:\n- ' + errs.join('\n- '));
+    process.exit(1);
+  }
+  console.log('契約ロック検証OK（localStorageキー2種・画面ハッシュ15件＋旧#diet・トピックID5件）');
+}
