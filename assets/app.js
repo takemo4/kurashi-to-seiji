@@ -1589,6 +1589,11 @@ function topicboxSaved(formSelector, ok) {
     : '保存できませんでした。この端末の保存領域を確認してください。');
   form.querySelector('button[type="submit"]').focus({ preventScroll: true });
 }
+function focusTopicboxAccount() {
+  const box = $('topicboxAccount'); if (!box) return;
+  const target = box.querySelector('input, button');
+  if (target) target.focus({ preventScroll: true });
+}
 function renderTopicboxAccount(data) {
   const box = $('topicboxAccount'); if (!box) return;
   const user = topicboxUser(data);
@@ -1597,11 +1602,11 @@ function renderTopicboxAccount(data) {
       '<p class="note">できること: トピックの提案（1日1件まで）、議論への投稿、自分のトピックの状態確認・補足・取り下げ・解決表示。</p>' +
       '<button type="button" class="comment-delete" id="topicboxLogout">ログアウト</button> ' +
       '<button type="button" class="comment-delete" id="topicboxDeleteAccount">アカウントを削除する（試作）</button>';
-    $('topicboxLogout').addEventListener('click', () => { const n = loadTopicbox(); n.loggedIn = false; saveTopicbox(n); renderTopicbox(); });
+    $('topicboxLogout').addEventListener('click', () => { const n = loadTopicbox(); n.loggedIn = false; saveTopicbox(n); renderTopicbox(); focusTopicboxAccount(); });
     $('topicboxDeleteAccount').addEventListener('click', () => {
       const n = loadTopicbox(); n.account = null; n.loggedIn = false;
       n.pending = []; n.myTopics.forEach((t) => { t.name = '（削除したアカウント）'; t.withdrawn = true; });
-      saveTopicbox(n); renderTopicbox();
+      saveTopicbox(n); renderTopicbox(); focusTopicboxAccount();
     });
     return;
   }
@@ -1623,7 +1628,7 @@ function renderTopicboxAccount(data) {
     }
     const n = loadTopicbox();
     n.account = { name: name, email: email, createdAt: new Date().toISOString() };
-    n.loggedIn = true; saveTopicbox(n); renderTopicbox();
+    n.loggedIn = true; saveTopicbox(n); renderTopicbox(); focusTopicboxAccount();
   });
 }
 function renderTopicbox() {
@@ -1811,7 +1816,8 @@ function renderTopicbox() {
         next.corrections.push({ topic: form.dataset.topic, body: body.slice(0, 300),
           createdAt: new Date().toISOString() });
         if (!saveTopicbox(next)) { error.textContent = '保存できませんでした。'; error.hidden = false; return; }
-        form.innerHTML = '<p>ありがとうございます。訂正を受け付けました（試作のため、この端末にだけ保存されています）。</p>';
+        form.innerHTML = '<p tabindex="-1">ありがとうございます。訂正を受け付けました（試作のため、この端末にだけ保存されています）。</p>';
+        form.querySelector('p').focus({ preventScroll: true });
       });
     });
   const rejBox = $('topicboxRejections');
