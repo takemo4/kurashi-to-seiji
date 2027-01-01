@@ -186,8 +186,8 @@
       "source_name": "国税庁 No.2260 所得税の税率",
       "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
       "source_update_frequency": "税制改正時（年1回確認）",
-      "last_checked": "2026-12-20",
-      "next_check": "2027-01",
+      "last_checked": "2027-01-01",
+      "next_check": "2027-04",
       "formula_location": "data/numbers.json income_tax_brackets → assets/app.js calcTax",
       "history": [
         {
@@ -206,8 +206,8 @@
       "source_name": "国税庁 No.1410 給与所得控除",
       "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
       "source_update_frequency": "税制改正時（年1回確認）",
-      "last_checked": "2026-12-20",
-      "next_check": "2027-01",
+      "last_checked": "2027-01-01",
+      "next_check": "2027-04",
       "formula_location": "data/numbers.json salary_deduction_brackets_2026 → assets/app.js calcTax",
       "history": [
         {
@@ -226,8 +226,8 @@
       "source_name": "国税庁 No.1199 基礎控除",
       "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
       "source_update_frequency": "税制改正時（年1回確認）",
-      "last_checked": "2026-12-20",
-      "next_check": "2027-01",
+      "last_checked": "2027-01-01",
+      "next_check": "2027-04",
       "formula_location": "data/numbers.json basic_deduction_2026 / parameters.resident_basic_deduction → assets/app.js calcTax",
       "history": [
         {
@@ -286,8 +286,8 @@
       "source_name": "財務省「令和8年度一般会計予算（補正後予算）歳出・歳入内訳」財政状況資料（2026年10月）",
       "source_url": "https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202610_01.pdf",
       "source_update_frequency": "予算・補正予算・決算の公表時。月1回確認",
-      "last_checked": "2026-12-20",
-      "next_check": "2027-01",
+      "last_checked": "2027-01-01",
+      "next_check": "2027-04",
       "formula_location": "data/numbers.json national_budget_2026 → assets/app.js renderBudgetUse（割合は金額÷総額で計算。個人の負担額には掛けない）",
       "history": [
         {
@@ -306,8 +306,8 @@
       "source_name": "財務省「令和8年度補正予算（第1号）について」／片山財務大臣閣議後記者会見（2026年11月27日）",
       "source_url": "https://www.mof.go.jp/public_relations/finance/202607/202607d.html",
       "source_update_frequency": "月1回確認",
-      "last_checked": "2026-12-20",
-      "next_check": "2027-01",
+      "last_checked": "2027-01-01",
+      "next_check": "2027-04",
       "formula_location": "index.html 税金ページ「分かっていないこと」",
       "history": [
         {
@@ -346,8 +346,8 @@
       "source_name": "総務省「政治資金収支報告書及び政党交付金使途等報告書」",
       "source_url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/index.html",
       "source_update_frequency": "年1回確認（リンク切れ確認は月1回の出典チェック）",
-      "last_checked": "2026-12-20",
-      "next_check": "2027-01",
+      "last_checked": "2027-01-01",
+      "next_check": "2027-04",
       "formula_location": "index.html 税金ページ「公式の文面だけでは分からないこと」",
       "history": [
         {
